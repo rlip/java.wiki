@@ -746,7 +746,13 @@ public class Logger {
     }
 }
 ```
-
+Można też jako 1 - elementowy singleton:
+```java
+public enum Elvis {
+   INSTANCE;
+   public void leaveTheBuilding() { ... }
+}
+```
 # Wzorce czynnościowe    
 
 Żeby dzielić duże klasy na mniejsze z 1 odpowiedzialnością i nimi zarządzać.
