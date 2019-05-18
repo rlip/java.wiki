@@ -966,7 +966,13 @@ public class RomanNumerals {
    }
 }
 ``` 
-
+#Wspólne metody dla obiektów
+### equals
+x.equals(x) musi zwracać true,
+x.equals(null) musi zwracać false,
+jak x.equals(y) to y.equals(x)
+jak x.equals(y) i y.equals(z) to x.equals(z) 
+Trzeba uważać z dziedziczeniem. Zamiast tego można stosować kompozycję - czyli w klasie zapisać obiekt, który miałby być dziedziczony
 
 
 
