@@ -1,0 +1,942 @@
+
+- [Skróty](#Skróty)
+- [Komendy](#Komendy)
+- [Biblioteki](#Biblioteki)
+- [Spring](#Spring)
+- [Hibernate](#Hibernate)
+- [Kolekcje](#Kolekcje)
+- [Wątki](#Wątki)
+- [Testy](#Testy)
+- [JDBC](#JDBC)
+> Programowanie funkcyjne
+- [Interfejsy funkcyjne](#JDBC)
+- [Predicate](#Predicate)
+- [Consumer](#Consumer)
+- [Supplier](#Supplier)
+- [Function](#Function)
+- [BiFunction](#BiFunction)
+- [BinaryOperator](#BinaryOperator)
+- [Interfejsy prymitywów](#Interfejsy-prymitywów)
+- [Optional](#Optional)
+>Operacje
+- [Stream](#Stream)
+- [Filter](#Filter)
+- [Map](#Map)
+- [forEach,findFirst,anyMatch,allMatch,noneMatch](#forEachfindFirstanyMatchallMatchnoneMatch)
+- [Reduce](#Reduce)
+- [Collect](#Collect)
+- [limit,skip,distinct,sorted,count](#limitskipdistinctsortedcount)
+- [Moduły](#Moduły)
+>Wzorce-kreacyjne
+- [Wzorzec budowniczy](#Wzorzec-budowniczy)
+- [Statyczna metoda wytwórcza](#Statyczna-metoda-wytwórcza)
+- [Singleton](#Singleton)
+>Wzorce-czynnościowe
+- [Obserwator](#Obserwator)
+- [Strategia](#Strategia)
+>Wzorce-strukturalne
+- [Adapter](#Adapter)
+- [Dekorator](#Dekorator)
+- [Fasada](#Fasada)
+>FAQ
+- [FAQ](#FAQ)
+- [Dobre praktyki](#Dobre-praktyki)
+
+# Skróty
+```
+alt + enter - tam gdzie błąd
+ctrl + alt + l - fromatowanie
+crtl + o - wybór metody klas wyższych do nadpisania
+crtl + alt + v - wydzielenie do zmiennej
+ctrl + alt + m - wydzielenie do metody
+ctrl + alt + c - wydzielenie stałej
+ctrl + alf + f - wydzielenie do zmiennej
+alt + shift + mouseclick lub ctrl + ctrl + up/down lub przytrzymanie środkowego klawisza myszy - można wszystko na raz zmieniać
+ctrl strzałka - przeskakiwanie całego wyrazu
+alt + f1 - select in
+ctrl + shit + z - powtórz
+ctrl + shift + j - join - jedna linia
+2x shift i builder w actions
+ctrl + y - delete line
+```
+# Komendy
+```
+C:\apache-maven-3.6.0-bin\apache-maven-3.6.0\bin\mvn package spring-boot:repackage
+```
+# Biblioteki
+```
+Lombok - biblioteka, żeby było szybciej przez adnotacje
+Guava - duuużo rzeczy
+Apache commons
+```
+# Spring
+``` java
+@Component - przed nazwą klasy - które klasy mają być zainicjowane przez Springa
+@Repository - działa jak wyżej, ale żeby programista wiedział że to klasa do peracji crud
+@Service - j.w. ale to klasa metody biznesowe dotyczące jakieś logiki
+@Scope("prototype")  -za każdyb razem jest tworzony nowy komponent, domyślnie jest singleton
+@Autowired - przed wartością, konstruktorem, bądź seterem, spring tam wszczyknie komponent 
+
+@Qualifier(value="lancelot") - podawany przed zmienną lub przed zmienną w konstruktorze,
+dzieki temu jak mamy więcej beenów o takiej samej klasie to wstrzykujemy bean o poddanej nazwie
+@Primary jeśli w konfigu to ustawimy dla jakiegoś beena których jest więcej, to wtedy ten bedzie wybrany
+
+@PropertySource("classpath:castle.properties") - przed klasą, ustawia źródło wartości
+@Value("${my.castle.name:Domyslna nazwa zamku}") - przed wartością - ustawienie jakiejś wartości przez springa w tym przypadku z konfiguracji 
+
+@SpringBootApplication - główna klasa aplikacji
+@ImportResource("classpath:config/spring-config.xml") - to jeśli używamy konfiguracji xml
+@ComponentScan - można dać przed główną klasą, żeby wypisać miejsca lub klasy, które ma spring zainicjować
+@ComponentScan(basePackageClasses = {Starter.class, Castle.class, Quest.class, Knight.class})
+@ComponentScan({"com.clockworkjava.kursspring", "com.clockworkjava.component"})
+
+@PostConstruct i @PreDestroy - wywołane po utworzeniu / przed usunięciem komponentu
+
+@Overrride - info dla kompilatora, że nadpsiujemy coś
+
+@RunWith(SpringRunner.class)
+@SpringBootTest - to i to wyżej nad klasą testującą dodaje kontekst springa, ale wtedy wczytuje się dużo dłużej niż jakby było bez tego
+
+@EnableScheduling - to nad klasą główną
+@Scheduled(fixedDelay = 1000) i to nad jakąś metodą pozwoli na wykonywanie tej metody co sekundę, fixRate - czas liczony od momentu uruchomienia, initialDelay - opóźnienie
+
+```    
+### WEB:
+``` java
+@Controller
+@RequestMapping("/knights")
+
+public String getKnight(@RequestParam("id") Integer id, Model model) { // jeśli robimy ?id=
+
+@RequestMapping("/knight/delete/{id}")
+ public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
+```
+
+# Hibernate
+``` java
+    persistence.xml w META-INF, lub hibernate.cfg.xml
+
+    EntityManagerFactory factory = Persistence.createEntityManagerFactory("MyPersistence");
+    EntityManager entityManager = factory.createEntityManager();
+```
+
+### Encje:    
+
+``` java
+    @Entity(name = "someThing") - nazwa nie potrzebna
+    @Table(name = "someThing") - zmiana domyślnej nazwy tabeli
+    
+    @Id    // to i to poniżej przed wartością - spring mapuje na pola, - przed geterem - mapuje przez getery i setery
+    @GeneratedValue(strategy = GenerationType.AUTO) 
+    
+    @Transient - nie będzie w bazie
+    @Embedded - dla wygody w innej klasie, będzie w tej samej tabeli
+    @Column(name = "Opis") // zmiana nazwy kolumny, można tak też inne rzeczy
+```
+### Inne:
+``` java    
+    @PersistenceContext 
+    private EntityManager entityManager;
+    
+    @Transactional - metoda jest bazodanową tranzakcją
+    entityManager.merge(quest); // zaktualizuje quest  - jeśli quest ma id, lub utworzy jeśli nie ma, i zwrocata obiekt zaktualizowany
+    entityManager.persist(aga); // persist nic nie zwraca
+    entityManager.detach(employee); // odłącza employee od zarządzania przez entityManager, merge może go dołączyć
+    
+    @Embedded // dołącza pola innej klasy do naszej encji
+    private Address address;
+    @Embeddable // to jeszcze można dać przed taką klasą
+    
+   @NamedQueries({
+       @NamedQuery(name="Student.getAll", query= "Select s From Student s"),
+       @NamedQuery(name="Student.byName", query= "Select s From Student s where s.name = :name"),
+   }) // coś takego można przed encją, potem takie odwołanie
+    entityManager.createNamedQuery("Student.byName", Student.class).setParameter("name", "Ania").getResultList().forEach(System.out::println);
+``` 
+# Kolekcje
+
+- Listy:
+``` java  
+ArrayList<String>(); // tylko jeśli będziemy co najwyżej usuwać elemeny z końca
+LinkedList<String>();
+```    
+- Sety - nie mogą mieć duplikatów
+``` java  
+HashSet - szybki, ale bez kolejności
+LinkedHashSet - zapamiątuje kolejnośc
+TreeSet - w kolejności naturalnej 
+```
+- Mapy - mapa 2 parametrów
+``` java  
+HashMap- bez gwarancji kolejności
+LinkedHashMap - zapamiątuje kolejnośc
+TreeMap - kolajność naturalna
+```
+# Wątki
+``` java
+Executors.newFixedThreadPool() // ExecutorService mające 2 wątki
+Executors.newScheduledThreadPool(2) // ScheduledExecutorService mające 2 wątki
+executorService.schedule(worker1, 5, TimeUnit.SECONDS); //odpali się po 5 sekundach
+executorService.scheduleAtFixedRate(worker3, 0, 6, TimeUnit.SECONDS); // będzie odpalał się co 6 sekund
+
+executorService.submit(worker1);
+executorService.shutdown();
+
+ Callable<Integer> answerToEverything = () -> { // może coś zwrócić
+ Future<Integer> result = executorService.submit(answerToEverything); // tak możemy przejąc to co zwraca -- taki javascriptowy promise
+ result.isDone() // czy już jest wynik
+ Integer integer = result.get(); // to zablokuje aplikację do momentu aż future bedzie miało wartość
+ result.get(4, TimeUnit.SECONDS) // poczeka 4 sekundy, jak nie będzie wyniku to timeoutException
+ 
+List<Future<Integer>> futures = executorService.invokeAll(callableList); // czeka na wszystkie wyniki i je zwraca
+Integer integer = executorService.invokeAny(callableList); // zwraca 1 wynik uzyskany wynik
+
+cfuture1.thenCombine(cfuture2, new BiFunction<Long, Long, Object>() { // przyjmuje 2 cfuture, wywołuje je i zwraca wynik
+synchronized public void increase() // dostęp do tej funkcji ma tylko 1 wątek na raz, można też tak jako blok w jakieś fukcji synchronized { ...
+i można też użyć zmiennych atomic
+```
+
+# Testy
+``` java
+@Test - metoda jest testem
+@RepetedTest(100) - wykonuje się 100 razy
+@ParameterizedTest - zparametryzowany
+
+@Mock - przed parametrem robi taką sztuczna klasę i przed klasą @RunWith(MockitoJUnitRunner.class)
+@Disabled("Not implemented yet") 
+@DisplayName("1 + 1 = 2") - zmieniaona nazwa
+
+ 
+    @BeforeAll
+    public static void init(){
+        //Computation expensive steps
+        ElectricityMeterTest.electricityMeter = new ElectricityMeter();
+    }
+
+    @BeforeEach
+    public void setUp(){
+        //assure deterministic start environment
+        electricityMeter.reset();
+    }
+    
+    @AfterAll
+    public void release(){
+        //release connections, files, etc.
+    }
+
+    @AfterEach
+    public void tearDown(){
+        electricityMeter.reset();
+    }
+
+    @Test
+    void addKwh_newMeter_properAction() {
+        ElectricityMeter electricityMeter = ElectricityMeterTest.electricityMeter;
+        electricityMeter.addKwh(1);
+        Assertions.assertEquals(1, electricityMeter.getKwh());
+    }
+----------------------------------------
+//mozna grupować testy
+@RunWith(JUnitPlatform.class)
+//@SelectPackages("electricity") // tak można cały pakiet
+@SelectClasses({
+        ElectricityMeterTest.class,
+        TwoElectricityMeterTest.class,
+})
+public class ElectricityMeterSuite {
+}
+----------------------------------------
+//Mocki:
+ testCompile "org.mockito:mockito-core:2.+"
+ 
+        electricityMeter = new ElectricityMeter();
+        // tak mock zastąpia wszystkie klasy pustym blokiem kodu i nie możemy wykonać żadnych funkcji:
+        electricityMeter = Mockito.mock(ElectricityMeter.class);
+        // tak można wykożystać istniejący obiekt i tylko nadpisać metody, które ustawimy, ale to nie jest zalecane!
+        electricityMeter = Mockito.spy(electricityMeter);
+        
+        //tak zaślepiamy:
+        Mockito.when(electricityMeter.isTariffNow()).thenReturn(true);
+----------------------------------------
+
+//testy parametryzowane
+@RunWith(Parameterized.class) - przed klasą
+// trzeba dodać te wszystkie parametry jako zmienne, konstruktor je ustawiające i metodę ktróra zwraca dane:
+
+    @Parameterized.Parameters
+    public static Collection inputData() {
+        return Arrays.asList(new Object[][]{{100, false, 100, 0}, ...
+        
+//a można też tak
+
+ @ParameterizedTest(name = "{0} + {1} = {2}") //inna nazwa
+	@CsvSource({
+			"0,    1,   1",
+			"1,    2,   3",
+			"49,  51, 100",
+			"1,  100, 101"
+	})
+ void add(int first, int second, int expectedResult) {  
+ 
+ //lub
+@ParameterizedTest
+@MethodSource("inputData")
+void GivenDependOnTariffWhenKwhAdditionThenTariffCounterIsIncreased(Integer kwhUsedInCase,
+                                                                        boolean isTariffInCase,
+                                                                        float sumKwhInCase,
+                                                                        float sumKwhTariffInCase) {
+--------------------------------
+ przechwytywanie błędów
+    void getHowMoreExpensiveNormalIs() {
+        ArithmeticException arithmeticException = Assertions.assertThrows(ArithmeticException.class, () -> {
+            ElectricityMeter electricityMeter = ExistElectricityMeterTest.electricityMeter;
+            electricityMeter.setCentsForKwh(90);
+            electricityMeter.getHowMoreExpensiveNormalIs();
+        });
+        Assertions.assertEquals(arithmeticException.getMessage(), "/ by zero");
+    }
+--------------------------------
+wielorotne - mamy kolekcję assercji do sprawdzenia
+
+Assertions.assertAll("Testing Tariff",
+                ()-> assertEquals(electricityMeter.getKwhTariff(), 0),
+                ()-> assertTrue(electricityMeter.getKwh()%50==0));
+--------------------------------
+dependencies {
+    testCompile group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.4.2'
+    testCompile group: 'org.junit.jupiter', name: 'junit-jupiter-params', version: '5.4.2'
+    testCompile group: 'org.junit.platform', name: 'junit-platform-suite-api', version: '1.3.2'
+    testCompile group: 'org.junit.platform', name: 'junit-platform-runner', version: '1.4.0'
+    testRuntime("org.junit.jupiter:junit-jupiter-engine:5.4.2")
+    testCompile("org.junit.jupiter:junit-jupiter-api:5.4.2")
+    testCompile "org.mockito:mockito-core:2.+"
+}
+
+ 
+```
+Powermock - rozszerzenie mokito, np. dodaje testowanie statycznych klas
+
+
+# JDBC
+``` java
+    Connection connection = DriverManager.getConnection("org.h2.Driver", "", "");
+    Statement statement = connection.createStatement();
+    
+    String insert = "INSERT INTO STUDENT VALUES(" + student.getId() + ",'" + student.getName() + "')";
+    statement.execute(insert); 
+    
+    ResultSet resultSet = statement.executeQuery(select);
+```    
+
+# Programowanie funkcyjne
+- klasy niemodyfikowalne (fą final, bez seterów, klasy zawierające są też niemodyfikowalne)
+- czyste funkcje (jak już cos musimy zmienić to zwracamy nowy obiekt)
+- unikamy nulli (przez zwracanie Optional)
+### Interfejsy funkcyjne
+to takie, które posiadają tylko 1 metodę, można go oznaczyć **@FunctionalInterface** i można do nich użyć lambdy:
+``` java           
+        Movable m1 = new Movable() {
+            @Override
+            public int move(String direction) {
+                return 11;
+            }
+        };
+        Movable m2 = (String direction) -> {
+            return 11;
+        };
+        Movable m3 = (String direction) -> 11; // jak jest 1 linijka to nie piszemy return
+        Movable m4 =  direction -> 11; // jak jest 1 argument to nie trzeba podawać jego typu
+```
+### Predicate
+taki interfejs, który zamienia jakiś obiekt na booleana
+``` java
+        Predicate<Student> isAnia = new Predicate<Student>() {
+            @Override
+            public boolean test(Student student) {
+                return student.getName().equals("Ania");
+            }
+        };
+        Predicate<Student> isUnder30 = student ->  student.getAge() < 30;
+        Predicate<Student> isAniaAndUnder30 = isAnia.and(isUnder30);
+        Predicate<Student> isAniaORUnder30 = isAnia.or(isUnder30);
+        Predicate<Student> isNotAnia = isAnia.negate();
+```
+### Consumer
+bierze jakiś obiekt, wykonuje jakąś operację i nic nie zwraca
+``` java
+        Consumer<Student> printStudentName = new Consumer<Student>() {
+            @Override
+            public void accept(Student student) {
+                System.out.println(student.getName());
+            }
+        };
+
+        Consumer<Student> printStudentName = (student) ->  System.out.println(student.getName());
+        //można je też łączyć
+        printStudentName.andThen(printStudentNameToUppercase))
+```
+### Supplier
+odwrotnie, nie bierze argumentów, coś zwraca
+``` java
+        Supplier<List<Student>> supplierPredefinedStudents = new Supplier<List<Student>>() {
+            @Override
+            public List<Student> get() {
+                return createData();
+            }
+        };
+        Supplier<List<Student>> supplierPredefinedStudents = () -> createData();
+        Supplier<List<Student>> supplierPredefinedStudents = App::createData;
+```
+### Function
+bierze 1 typ obiektu, modyfikuje go i zwraca inny typ obiektu
+``` java
+        Function<Student,String> getStudentName = new Function<Student, String>() {
+            @Override
+            public String apply(Student student) {
+                return student.getName();
+            }
+        };
+
+        Function<Student,String> getStudentName2 = student -> student.getName();
+        Function<Student,String> getStudentName3 = Student::getName;
+```
+### BiFunction
+bierze 2 typy i zwraca 3
+``` java
+        BiFunction<String, Student, Integer> bifunction = new BiFunction<String, Student, Integer>() {
+            @Override
+            public Integer apply(String s, Student student) {
+                return null;
+            }
+        };
+```
+### BinaryOperator
+bierze 2 obiekty i zwraca 1 
+``` java
+        BinaryOperator<Student> binaryOperator = new BinaryOperator<Student>() {
+            @Override
+            public Student apply(Student student, Student student2) {
+                return null;
+            }
+        };
+```
+### Interfejsy prymitywów
+żeby nie operować na klasach
+``` java
+        IntPredicate intPredicate = new IntPredicate() {  //są też inne, a odwrotnie działające mają przedrostek "To"
+            @Override
+            public boolean test(int value) {
+                return false;
+            }
+        };
+```
+### Optional
+opakowuje inny obiekt, które być, albo może go nie być
+``` java        
+        Tworzymy:
+         
+         Optional.ofNullable(zmienna); // tak można stowrzyć
+         Optional.of(zmienna) // to gdy jesteśmy pewni, że wartość nie jest nullem
+         Optional.empty() // pusty
+         Optional.get() - pobiera wartość, zwróci wyjątek, jesli bedzie to null
+         
+        Potem:
+        index.ifPresent(new Consumer<Index>() {
+            @Override
+            public void accept(Index index) {
+                System.out.println(index.getName());
+            }
+        });
+        
+        Index aa = index.orElse(new Index("aa")); // zwraca index, a jeśli nie ma to nowy index
+        Index aa2 = index.orElseGet(new Supplier<Index>() { // zwraca index, a jeśli go nie ma to zwraca suppliera
+            @Override
+            public Index get() {
+                return null;
+            }
+        });
+        index.filter(new Predicate<Index>() {
+            @Override
+            public boolean test(Index idx) {
+                return idx.getName().equals("1234");
+            }
+        });
+
+        index.filter(idx -> idx.getName().equals("1234")).ifPresent(new Consumer<Index>() {
+            @Override
+            public void accept(Index index) {
+                System.out.println("Znalazłem");
+            }
+        });
+        index.map(i -> i.getName()).filter(iName -> iName.equals("111")).ifPresent(indexNr -> System.out.println(indexNr));
+```
+# Operacje:
+### Stream
+Klasa, albo można też zrobić na kolekcjach, jednokrotnego użytku
+``` java
+        students.stream().filter(isAnia).map(getStudentName).forEach(print);
+        // z kolekcji wybieramy te które spełniają filter, następnie 
+        // mapujemy wybierając tylko imię i wyświetlamy imię
+        TWORZENIE:
+        Stream.of("A","B","C"); // wymienione
+        students.stream(); // z kolekcji
+        Stream.generate(() -> Math.random()).limit(10).forEach((v) -> System.out.println(v));
+        Stream.generate(Math::random).limit(10).forEach(System.out::println); //losowy
+        Stream.iterate(0, i->i+2).limit(20).forEach(System.out::println); // 20 liczb parzystych
+        Są też streemy pymitywów, np InsStreem.rangeClosed(5,100).filter(i->i%2==0).forEach(System.out::println);
+```
+### Filter
+odfiltrowuje dane na streamach, przyjmuje predykat (zwracający booleanna), przepuszcza dane go spełniające
+``` java
+        Stream<Student> stream = createDataStream();
+        stream
+                .filter(student -> student.getAge() > 25)
+                .filter((student) -> student.getName().equals("Ania"))
+                .map(Student::getName)
+                .forEach(print);
+```
+### Map
+przyjmuje funkcję (coś co na podstawie jednego obiektu zwraca inny) i mapuje jeden typ obiektu w drugi
+``` java
+        stream
+                .map(student -> student.getIndex())
+                .filter(optionalIndex -> optionalIndex.isPresent())
+                .map(optionalInddex -> optionalInddex.get())
+                .map(index -> index.getName())
+                .forEach(System.out::println);
+```
+Są też mapy do prymitywów:
+``` java
+                createDataStream().map(Student::getAge).mapToInt(new ToIntFunction<Integer>() {
+                    @Override
+                    public int applyAsInt(Integer value) {
+                        return value + 1;
+                    }
+                }).forEach(System.out::println);
+```
+### forEach,findFirst,anyMatch,allMatch,noneMatch
+>forEach - przyjmuje consumera (coś co coś przyjmuje i nic nie zwraca)
+
+>findFirst() - zwróci pierwszy obiekt który dotrze do tego momentu w strumieniu
+
+>anyMatch(Predicate<T>) - przyjmuje predykat i zwraca boolana czy jakiś spełnia ten warunek
+
+>allMatch(Predicate<T>) - j.w. tylko sprawdza czy wszystkie obiekty ze strumienia spełniają warunek
+
+>noneMatch(Predicate<T>) - j.w. tylko sprawdza czy wszystkie obiekty ze strumienia nie spełniają warunku
+``` java
+        Boolean atLeastOneAnia = createDataStream()
+                .anyMatch(student -> student.getName().equals("Ania"));
+        Boolean allAreAnia = createDataStream()
+                .allMatch(student -> student.getName().equals("Ania"));
+        Boolean thereIsNotAnyAnia = createDataStream()
+                .noneMatch(student -> student.getName().equals("Ania"));
+```   
+ 
+### Reduce
+ Przyjmuje wartość początkową i binary operator (przyjmujący 2 wartości i zwracający jedną z nich) zwraca jeden łączny wynik Binaryoeratora dla wszystkich elementów
+    
+``` java
+
+        Double reduce = Stream.generate(Math::random).limit(10)
+        //  .reduce(0.0, Double::sum) // to samo co
+            .reduce(0.0, new BinaryOperator<Double>() {
+            @Override
+            public Double apply(Double aDouble, Double aDouble2) {
+                return aDouble + aDouble2;
+            }
+        });
+        
+        createDataStream().map(student -> student.getAge())
+    //          .reduce( (a1, a2) -> a1 > a2 ? a1 : a2) // to samo co
+                .reduce(Integer::max)
+                .ifPresent(System.out::println);
+```
+### Collect
+zbera dane i zwraca listę, mapę albo coś innego
+``` java
+        String agesString = createDataStream().map(student -> student.getAge()).map(age -> age.toString()).collect(Collectors.joining(", "));
+        System.out.println(agesString);
+
+        Map<Integer, List<Student>> studentsByAgeMap = createDataStream().collect(groupingBy(Student::getAge));
+        studentsByAgeMap.forEach(new BiConsumer<Integer, List<Student>>() {
+            @Override
+            public void accept(Integer integer, List<Student> students) {
+                System.out.println(integer.toString() + ":");
+                students.stream().map(Student::getName).forEach(System.out::println);
+            }
+        });
+    }
+```
+
+### limit,skip,distinct,sorted,count
+
+>limit(3) - ile elementów przepuścić 
+
+>skip(3) - ile początkowych elementów pominąć
+
+>distinct() - przepuszcza tylko unikalne, bazuje na metodzie equals
+
+>sorted() - bez argumentu - sortuje wg. naturalnego porządku korzysta z metody compareTo
+
+>sorted(Comparator<T>) - można też z własnym comparatorem
+
+>count() - ilość elementów w strumieniu
+
+# Moduły
+W każdym module w src trzeba utworzyć module-info.java:
+``` java
+module pl.clockworkjava.MainModule {
+    requires java.logging;  // co używany
+    requires pl.clockworkjava.AccountingModule; // jakieś inne nasze moduły
+    requires pl.clockworkjava.SupplyModule;
+} 
+
+module pl.clockworkjava.AccountingModule {
+    requires java.logging;
+    exports pl.clockworkjava.accounting; // to trzeba napisać, żeby wystawić na zewnątrz publiczne metody klass, osobno dla każdej package
+    // zawsze trzeba dodawać pełną paczke (nie wystarczy rodzic)
+}
+```
+Jeśli używamy serwisu z innego modułu
+``` java
+module pl.clockworkjava.AccountingModule {
+    requires pl.clockworkjava.PayrollService; // tu jest sam interfejs serwisu
+    requires pl.clockworkjava.PolishPayroll; // tu jedna z implementacji
+    exports pl.clockworkjava.accounting; // to że jest paczka accounting tego modułu jest widoczna na zewnątrz accounting
+
+    uses pl.clockworkjava.payroll.PayrollService; // to że używa tego serwisu
+}
+
+Potem tak w kodzie mozna dostać się do niego dostać:
+         ServiceLoader<PayrollService> services = ServiceLoader.load(PayrollService.class);
+         services.findFirst().ifPresent(PayrollService::getCurrency);
+
+// a to implementacja takiego serwisu:
+module pl.clockworkjava.PolishPayroll {
+    requires pl.clockworkjava.PayrollService;
+    provides pl.clockworkjava.payroll.PayrollService with pl.clockworkjava.polishpayroll.PayrollServiceImpl;
+    //ten moduł dostarcza implementacji do tego serwisu
+}
+
+```
+Można tez lepiej, czyli w interfejsie serwisu dodajemy statyczną metodę
+``` java
+    static PayrollService getInstance(){
+        ServiceLoader<PayrollService> services = ServiceLoader.load(PayrollService.class);
+        Optional<PayrollService> first = services.findFirst();
+        return first.orElseThrow(() -> new RuntimeException("Missing PayrollService implementation"));
+    }
+    I w module-info oznaczamy że sam siebie używa
+    uses pl.clockworkjava.payroll.PayrollService; 
+```
+### Praktyki
+- konstrukror max 3 elementowy
+
+# Wzorce kreacyjne
+
+### Wzorzec budowniczy
+Robimy np. żeby nie robic konstruktorów z wieloma elementami.
+
+Robi się klasę np. HouseBuilder (ctrl+i na konstuktorze i wpisać builder), najlepiej jako statyczną i wewnątrz klasy którą chcemy zrobć.
+Tam są wszystkie setery, które zwracają też HouseBuilder, żeby można było je robić jeden za drugim.
+Na końcu metoda buid, która już stworzy oryginnalną klasę i ma wszystko w seterze. 
+Konstruktor oryginalnej klasy może być prywatny.
+```java
+    public class House {
+        private String address;
+        private Integer floorsNumber;
+        private House(String address, Integer floorsNumber) { 
+            this.address = address;
+            this.floorsNumber = floorsNumber;
+        }
+        public static class HouseBuilder {
+            private String address;
+            private Integer floorsNumber = 1; //może być coś domyślnego
+            public HouseBuilder setAddress(String address) {
+                this.address = address;
+                return this;
+            }
+            public HouseBuilder setFloorsNumber(Integer floorsNumber) {
+                this.floorsNumber = floorsNumber;
+                return this;
+            }
+            public House build() {
+                return new House(address, floorsNumber);
+            }
+        }
+    }
+```
+### Statyczna metoda wytwórcza
+Pozwala utworzyć obiekt za pomocą innego obiektu np. Boolean.valueOf(), Obiekt z jsona, albo jakieś dom z innego domu.
+Metody: from (na podstawie), of (z, np. json, xml), valueOf (jest wartością), instanceOf
+	
+```java
+    FamilyHouse familyHouse = FamilyHouse.from(myHouse);
+    
+    // i w klasie:
+
+    public static FamilyHouse from(House myHouse) {
+        return new FamilyHouse(myHouse.getAddress(), myHouse.getFloorsNumber());
+    }
+```
+```
+Zalety statycznych metod wytwórczych:
+- posiadają nazwę
+- nie jest wymagane utworzenie obiektu
+- mogą zwracać typ, który jest podtypem zdefiniowanego, zwracanego typu, i ten zwracant typ może zależeć od parametrów
+Wady: 
+- nie mogą być dziedzicone i nie można takich metod odróżnić od innych metod statycznych
+```
+##### Metody:
+- from — metoda konwersji typu, która przyjmuje jeden parametr i zwraca obiekt, który posiada tę samą wartość co parametr:
+```java
+Date d = Date.from(instant);
+```
+- of — metoda agregująca, która przyjmuje wiele parametrów i zwraca instancję odpowiedniego typu zawierającą wszystkie parametry:
+```java
+Set<Rank> faceCards = EnumSet.of(JACK, QUEEN, KING);
+```
+- valueOf — nieco bardziej rozwlekła alternatywa dla from i of, np.:
+```java
+BigInteger prime = BigInteger.valueOf(Integer.MAX_VALUE);
+```
+- instance lub instanceOf — zwraca obiekt opisany przez parametr (jeśli istnieje), ale nie można powiedzieć, że ma tę samą wartość:
+```java
+StackWalker luke = StackWalker.getInstance(options);
+```
+- create lub newInstance — podobna do instance lub getInstance, poza tym że gwarantuje, iż każda zwracana instancja jest inna od pozostałych:
+```java
+Object newArray = Array.newInstance(classObject, arrayLen);
+```
+- getType — podobna do getInstance, ale używana, gdy metoda fabryczna znajduje się w osobnej klasie. Type wskazuje na typ obiektu zwracanego przez metodę fabryczną:
+```java
+FileStore fs = Files.getFileStore(path);
+```
+- newType — podobna do newInstance, ale używana, gdy metoda fabryczna znajduje się w osobnej klasie. Type wskazuje na typ obiektu zwracanego przez metodę fabryczną:
+```java
+BufferedReader br = Files.newBufferedReader(path);
+```
+- type — zwięzła alternatywa dla getType lub newType:
+```java
+List<Complaint> litany = Collections.list(legacyLitany);
+```    
+
+### Singleton
+Jeden obiekt na 1 program, intensywnie używany w większości klas np. log, stan autentyfikacji, cache, repozytorim,
+ coś do śledzenia, coś co się nie zmienia bez względu na miejsce użycia. Trzeba uważać żeby był bezpieczny wątkowo.
+```java
+
+public class Logger {
+    private static Logger instace;
+
+    private Logger() {
+    }
+
+    public static Logger getInstace() {
+        return SingletonHolder.INSTANCE;
+    }
+
+    public void logToConsole(){
+
+    }
+
+    private static class SingletonHolder {
+        private static final Logger INSTANCE = new Logger();
+    }
+}
+```
+
+# Wzorce czynnościowe    
+
+Żeby dzielić duże klasy na mniejsze z 1 odpowiedzialnością i nimi zarządzać.
+
+### Obserwator
+
+Jest obiekt obserwujący i obserwowany. Obserwowany powiadamia obserwujacego(cych) o zmianach. Np. obsługa interfejsu użytkownika (jakaś kacja na kliknieciu),
+ reakcja na coś (np. zmiany repozutorium), obsługa zmiany w czujnikach. 
+ Klasa Observer jest przestarzała, bo nie moza jej zerializować, nie jest bezpieczna wątkowo, i nie dostarcza zbyt sużo informacji
+ You can use PropertyChangeEvent and PropertyChangeListener from java.beans package.
+ Można też samemu to zrobić. Czyli w jednej klasie trzymamy tablicę gdzie będą obserwatory - klasy implementujacy jakis interfejs z 1 funkcją, która na nich będzie wywoływana. Są tam też metody do dodawania, usuwania i powiadomienia obserwatorów. I w zasadzie tyle.
+ Tu jest przykład taki ze streemam https://community.oracle.com/docs/DOC-1006738
+ 
+### Strategia
+
+Robimy interfejs(y) np. JobStrategy i jego implementacje np. DoctorJobStrategy. Potem jakiś obiekt bedzie miał zmienną(e) typu tego(tych) interfejsu, 
+ustawianą gdzieś z zewnątrz. Następnie obiekt ma metodę, w której jest wykonanie akcji na na tamtej zmiennej. 
+Czyli można dynamicznie takie strategie ustawiać obiektowi i je zmieniać w razie potrzeby. 
+```java
+    public interface JobStrategy {
+        void doYourJob();
+    }
+    public class DoctorJobStrategy implements JobStrategy {
+        @Override
+        public void doYourJob() {
+            System.out.println("Work as doctor");
+        }
+    }
+    public class Employee implements TravelStrategy, JobStrategy {
+        public JobStrategy jobStrategy;
+    
+        @Override
+        public void doYourJob() {
+            jobStrategy.doYourJob();
+        }
+    }
+    public static void main(String[] args) {
+        Employee mike = new Employee();
+        mike.jobStrategy = new DoctorJobStrategy();
+        mike.doYourJob();
+    }
+```
+
+# Wzorce strukturalne
+
+Wzorce modelujące zwięzki pomiędzy klasami, żeby były lużno powiązane. Łączenie, integracja różnych klas.
+### Adapter
+Rozszerza funkcjonalność na podstawie innego obiektu. Obiektu starego nie zmieniamy, a nowy dopowujemy do nowych wymagań.
+Można np. połączyć nim różne api, ale raczej unikać żeby nie było za dużego zamieszania.
+
+Robi się nową klasę, która albo rozszeża poprzednią albo ma jako pole tą poprzednią i na niej wywołuje się stare lub noowe fuknkcjonalności
+```java
+OffitialTrippingEmployee ofMike = new OffitialTrippingEmployee(mike); //rozszerzeamy fukcjonalność mika nie zmieniająć jego klasy
+ofMike.goToClient();
+-------------------
+    public void goToClient() {
+        employee.travelToWork(employee);
+        System.out.println("Travel to Klient"); // i tu coś nowego
+    }
+```
+### Dekorator
+Dekorujemy obiekt dodając mu coś nowego. Robi się to tak, że tworzy się taki łańcuch opakowywując klasę inną klasą, a to mozna dalej opakowywać.
+```java
+new FreqBonus(new DeadLinieBonus(new SpecialBonus(mike))).getSalary()
+``` 
+Każda klasa opakowywyjąca dziedziczy po klasie abstrakcyjnej. W której jest zmienna, która bedzie zawierać to co do tej pory
+ się nazabierało i konstruktor wpisujący to w tą zmienną.
+```java
+public abstract class Bonus implements Payable{
+    private Payable payable;
+
+    Bonus(Payable payable){
+        this.payable = payable;
+    }
+    public int getSalary() {
+        return payable.getSalary() + getPaidBonus(payable.getSalary());
+    }
+    abstract protected int getPaidBonus(int salary);
+}
+-----------------------------------------
+public class SpecialBonus extends Bonus {
+    public SpecialBonus(Payable payable) {
+        super(payable);
+    }
+
+    @Override
+    protected int getPaidBonus(int salary) {
+        return 1000;
+    }
+}
+``` 
+### Fasada
+Upraszcza metody które wystawiane dalej, żeby były prostrze, idiotoodporne i żeby nikt nie integrował w wewnętrzny system.
+ Można robić kilka poziomów. Dobrze urzymywać ten sam pozoiom w fasadach.
+```java
+public class ApiFacade {
+    private EmployeeCreator employeeCreator = new EmployeeCreator(); //to taka fabryka
+    private EmployeeDatabase eDataBase = new EmployeeDatabase(); 
+    
+    public Employee createDoctor(int i) {
+       Employee mike = employeeCreator.create(EmployeeCreator.JAKAS_STALA);
+       eDatabase.addEmployee(mike);
+       return mike;
+    }
+    public int countSalary(Employee mike){
+        //a tu coś jeszcze innego
+    }
+}
+```
+# Wersje
+```
+Java SE 12 = 56 (0x38 hex)
+Java SE 11 = 55 (0x37 hex)
+Java SE 10 = 54
+Java SE 9 = 53
+Java SE 8 = 52
+Java SE 7 = 51
+Java SE 6.0 = 50
+Java SE 5.0 = 49
+JDK 1.4 = 48
+JDK 1.3 = 47
+JDK 1.2 = 46
+JDK 1.1 = 45
+```
+# FAQ
+
+##### final
+final to modyfikator, którego możemy użyć przy polach, metodach lub klasach. W zależności od tego, gdzie zostanie zastosowany, oznacza on odpowiednio, że do danego pola nie można przypisać innego obiektu w przyszłości, danej metody nie można przysłonić poprzez dziedziczenie lub danej klasy nie można rozszerzyć.
+
+##### finally 
+finally to elementy bloku try-catch-finally, w którym możemy umieścić kod, który wykona się niezależnie od powodzenia operacji wewnątrz try — jest to dobre miejsce, aby pozamykać otwarte zasoby i ‘wyczyścić’ pamięć.
+
+
+##### finalize 
+finalize() to metoda klasy Object, która jest wywoływana dokładnie raz, zanim obiekt zostanie usunięty z pamięci przez garbage collector (może się jednak zdarzyć, że nie zostanie ona wywołana, ponieważ obiekt nie jest usuwany); ogólnie nie jest najlepszą praktyką polegać na tej metodzie, lepszym rozwiązaniem jest samodzielne zarządzanie cyklem życia obiektu
+
+
+##### Autoboxing
+Autoboxing to mechanizm języka Java, który pozwala na automatyczną konwersję pomiędzy prymitywami a obiektami odpowiadających typów.
+
+
+##### Servlet
+Servlet to specjalny obiekt, który implementuje interfejs javax.servlet.Servlet — jego zadaniem jest obsługa zapytań HTTP i generowanie odpowiedzi na nie. Wiele frameworków dostarcza już gotową implementację — np. DispatcherServlet w przypadku Spring MVC.
+
+
+##### TDD
+TDD - pisanie oprogramowania stymulowane przez testy.
+
+
+##### SPRING
+Jak działa Spring (a dokładniej jego kontener IoC)?
+
+W momencie uruchomienia aplikacji Spring tworzy tzw. kontekst. W uproszczeniu można powiedzieć, że jest to kolekcja beanów i związanych z nią konfiguracji. Wewnątrz takiego kontekstu beany ‘widzą się’, ale nie widzą obiektów poza nim.
+
+Początkowo znajdują się tam tylko springowe obiekty — w tym sam kontekst. W zależności od konfiguracji w pierwszym kroku inicjowane są kolejne beany — czyli po prostu tworzone są nowe obiekty i rejestrowane w kontekście (można o nim myśleć także jak o swoistej mapie — kontekst bowiem mapuje nazwy (id) na właściwe obiekty). Ten etap realizuje implementacja interfejsu BeanFactory, która często jest samym kontekstem (np. ClasspathXmlApplicationContext).
+
+Po zakończeniu tego kroku do ‘pracy’ wkraczają implementacje BeanPostProcessor — są one odpowiedzialne za ‘automagię’ springa, czyli np nadawanie wartości polom z adnotacją @Autowired (za to odpowiedzialny jest akurat  AutowiredAnnotationBeanPostProcessor). Jest to także sposób, w jaki możemy modyfikować domyślne zachowanie Springa wg własnych potrzeb. W międzyczasie, po wykonaniu pracy przez wszystkie znane kontekstowi implementacje tego interfejsu, wywoływana jest metoda init() beanów (jeśli istnieje), po czym obiekty te mogą wykonać dodatkowe zadania (większość tego nie robi).
+
+W tym momencie inicjowanie jest uznane za zakończone, a aplikacja za uruchomioną.
+
+
+##### Typy numeryczne
+Jakie typy numeryczne są dostępne w Javie i do jakich zastosowań je używamy?
+
+W Javie mamy dostępnych kilka typów numerycznych — w tym prymitywy oraz obiekty. Ponieważ prymitywy posiadają odpowiedniki w obiektach, omówimy tylko te drugie.
+
+Podstawowym interfejsem, które implementują wszystkie typy numeryczne jest java.lang.Number — zawiera on metody pozwalające pobierać wartość jako prymityw int, byte, short itp. Dokładniej o typach liczbowych przeczytacie w tym tygodniu w kolejnym wpisie z cyklu Niezbędnik Juniora, a póki co ograniczymy się do wypisania dostępnych opcji. Do liczb całkowitych możemy użyć Byte, Short, Character, Integer, Long oraz BigInteger, z kolei do reprezentacji liczb zmiennoprzecinkowych służą klasy Float, Double oraz BigDecimal.
+
+
+##### Różnica między == a equals
+Operator == sprawdza tylko czy są to dokładnie te same obiekty, a to nie jest prawda. Stąd metoda equals — jako mechanizm w Javie do porównania, czy obiekty ‘znaczą to samo’ bardziej niż ‘są tym samym obiektem’.
+
+# Dobre praktyki
+##### jak pisać
+1. łatwość wprowadzenia zmian i bez naruszania struktury
+2. luźne wiązania
+3. możliwość ponownego wykorzystania
+###### tipsy
+- decimal lepszy do liczb od float (błąd zaokrąglenia) 
+- 0 i 1 to jedyne dopuszczalne literały,seszta jako stałe
+- deklaracja zmiennej blisko użycia,
+- żeby w funkcjach był taki sam poziom abstrakcji
+- w swich jako default błędy
+- unikać powtórzeń kodu
+- unikać długich procedur i długich pętli
+- unikać zbyt dużych zagnieżdźeń
+- żeby nie było zbyt dużo parametrów w funkcji czy konstruktorze
+- jak klasa łączy kilka słabo powiązanych zakresów odpowidzialności - trzeba ją podzielić
+
+
+
+
+
