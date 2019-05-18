@@ -169,6 +169,7 @@ TreeSet - w kolejności naturalnej
 - Mapy - mapa 2 parametrów
 ``` java  
 HashMap- bez gwarancji kolejności
+WeakHashMap - j.w. - z tym, że jak obiektowi dodanemu do mapy ustawimy wartość null to grabage collector może go usunąć 
 LinkedHashMap - zapamiętuje kolejność
 TreeMap - kolejność naturalna
 ```
@@ -943,6 +944,7 @@ Operator == sprawdza tylko czy są to dokładnie te same obiekty, a to nie jest 
 - jak klasa łączy kilka słabo powiązanych zakresów odpowiedzialności - trzeba ją podzielić
 - należy używać typów prostych zamiast opakowanych typów prostych i uważać na niezamierzone operacje autoboxingu
 - nie przechowywać referencji do obiektów jeśli nie będą już używane np. w tablicy (można przypisać im wartość null)
+- nie należy korzystać z oczyszczaczy, a w przypadku Javy 8 lub wcześniejszej — z finalizatorów, poza mechanizmami „siatek bezpieczeństwa” lub zwalniania niekrytycznych zasobów systemu operacyjnego
 - jeśli coś ma być wydajne to zamiast tworzyć ciągle nowe obiekty można zapisać np. pattern do zmiennej finalnej:
 ```java
 public class RomanNumerals {
