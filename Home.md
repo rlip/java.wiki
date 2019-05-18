@@ -72,14 +72,14 @@ Apache commons
 # Spring
 ``` java
 @Component - przed nazwą klasy - które klasy mają być zainicjowane przez Springa
-@Repository - działa jak wyżej, ale żeby programista wiedział że to klasa do peracji crud
+@Repository - działa jak wyżej, ale żeby programista wiedział że to klasa do operacji crud
 @Service - j.w. ale to klasa metody biznesowe dotyczące jakieś logiki
-@Scope("prototype")  -za każdyb razem jest tworzony nowy komponent, domyślnie jest singleton
-@Autowired - przed wartością, konstruktorem, bądź seterem, spring tam wszczyknie komponent 
+@Scope("prototype") - za każdym razem jest tworzony nowy komponent, domyślnie jest singleton
+@Autowired - przed wartością, konstruktorem, bądź seterem, spring tam wsczyknie komponent 
 
 @Qualifier(value="lancelot") - podawany przed zmienną lub przed zmienną w konstruktorze,
 dzieki temu jak mamy więcej beenów o takiej samej klasie to wstrzykujemy bean o poddanej nazwie
-@Primary jeśli w konfigu to ustawimy dla jakiegoś beena których jest więcej, to wtedy ten bedzie wybrany
+@Primary jeśli w konfigu to ustawimy dla jakiegoś beena których jest więcej, to wtedy ten będzie wybrany
 
 @PropertySource("classpath:castle.properties") - przed klasą, ustawia źródło wartości
 @Value("${my.castle.name:Domyslna nazwa zamku}") - przed wartością - ustawienie jakiejś wartości przez springa w tym przypadku z konfiguracji 
@@ -92,7 +92,7 @@ dzieki temu jak mamy więcej beenów o takiej samej klasie to wstrzykujemy bean 
 
 @PostConstruct i @PreDestroy - wywołane po utworzeniu / przed usunięciem komponentu
 
-@Overrride - info dla kompilatora, że nadpsiujemy coś
+@Overrride - info dla kompilatora, że nadpisujemy coś
 
 @RunWith(SpringRunner.class)
 @SpringBootTest - to i to wyżej nad klasą testującą dodaje kontekst springa, ale wtedy wczytuje się dużo dłużej niż jakby było bez tego
@@ -138,8 +138,8 @@ public String getKnight(@RequestParam("id") Integer id, Model model) { // jeśli
     @PersistenceContext 
     private EntityManager entityManager;
     
-    @Transactional - metoda jest bazodanową tranzakcją
-    entityManager.merge(quest); // zaktualizuje quest  - jeśli quest ma id, lub utworzy jeśli nie ma, i zwrocata obiekt zaktualizowany
+    @Transactional - metoda jest bazodanową transakcją
+    entityManager.merge(quest); // zaktualizuje quest  - jeśli quest ma id, lub utworzy jeśli nie ma, i zwraca obiekt zaktualizowany
     entityManager.persist(aga); // persist nic nie zwraca
     entityManager.detach(employee); // odłącza employee od zarządzania przez entityManager, merge może go dołączyć
     
@@ -157,20 +157,20 @@ public String getKnight(@RequestParam("id") Integer id, Model model) { // jeśli
 
 - Listy:
 ``` java  
-ArrayList<String>(); // tylko jeśli będziemy co najwyżej usuwać elemeny z końca
+ArrayList<String>(); // tylko jeśli będziemy co najwyżej usuwać elementy z końca
 LinkedList<String>();
 ```    
 - Sety - nie mogą mieć duplikatów
 ``` java  
 HashSet - szybki, ale bez kolejności
-LinkedHashSet - zapamiątuje kolejnośc
+LinkedHashSet - zapamiętuje kolejność
 TreeSet - w kolejności naturalnej 
 ```
 - Mapy - mapa 2 parametrów
 ``` java  
 HashMap- bez gwarancji kolejności
-LinkedHashMap - zapamiątuje kolejnośc
-TreeMap - kolajność naturalna
+LinkedHashMap - zapamiętuje kolejność
+TreeMap - kolejność naturalna
 ```
 # Wątki
 ``` java
@@ -185,7 +185,7 @@ executorService.shutdown();
  Callable<Integer> answerToEverything = () -> { // może coś zwrócić
  Future<Integer> result = executorService.submit(answerToEverything); // tak możemy przejąc to co zwraca -- taki javascriptowy promise
  result.isDone() // czy już jest wynik
- Integer integer = result.get(); // to zablokuje aplikację do momentu aż future bedzie miało wartość
+ Integer integer = result.get(); // to zablokuje aplikację do momentu aż future będzie miało wartość
  result.get(4, TimeUnit.SECONDS) // poczeka 4 sekundy, jak nie będzie wyniku to timeoutException
  
 List<Future<Integer>> futures = executorService.invokeAll(callableList); // czeka na wszystkie wyniki i je zwraca
@@ -204,7 +204,7 @@ i można też użyć zmiennych atomic
 
 @Mock - przed parametrem robi taką sztuczna klasę i przed klasą @RunWith(MockitoJUnitRunner.class)
 @Disabled("Not implemented yet") 
-@DisplayName("1 + 1 = 2") - zmieniaona nazwa
+@DisplayName("1 + 1 = 2") - zmieniana nazwa
 
  
     @BeforeAll
@@ -261,7 +261,7 @@ public class ElectricityMeterSuite {
 
 //testy parametryzowane
 @RunWith(Parameterized.class) - przed klasą
-// trzeba dodać te wszystkie parametry jako zmienne, konstruktor je ustawiające i metodę ktróra zwraca dane:
+// trzeba dodać te wszystkie parametry jako zmienne, konstruktor je ustawiające i metodę która zwraca dane:
 
     @Parameterized.Parameters
     public static Collection inputData() {
@@ -296,7 +296,7 @@ void GivenDependOnTariffWhenKwhAdditionThenTariffCounterIsIncreased(Integer kwhU
         Assertions.assertEquals(arithmeticException.getMessage(), "/ by zero");
     }
 --------------------------------
-wielorotne - mamy kolekcję assercji do sprawdzenia
+wielokrotne - mamy kolekcję asercji do sprawdzenia
 
 Assertions.assertAll("Testing Tariff",
                 ()-> assertEquals(electricityMeter.getKwhTariff(), 0),
@@ -329,9 +329,9 @@ Powermock - rozszerzenie mokito, np. dodaje testowanie statycznych klas
 ```    
 
 # Programowanie funkcyjne
-- klasy niemodyfikowalne (fą final, bez seterów, klasy zawierające są też niemodyfikowalne)
-- czyste funkcje (jak już cos musimy zmienić to zwracamy nowy obiekt)
-- unikamy nulli (przez zwracanie Optional)
+- klasy niemodyfikowalne (final, bez seterów, klasy zawierające są też niemodyfikowalne)
+- czyste funkcje (jak już coś musimy zmienić to zwracamy nowy obiekt)
+- unikamy nuli (przez zwracanie Optional)
 ### Interfejsy funkcyjne
 to takie, które posiadają tylko 1 metodę, można go oznaczyć **@FunctionalInterface** i można do nich użyć lambdy:
 ``` java           
@@ -435,10 +435,10 @@ opakowuje inny obiekt, które być, albo może go nie być
 ``` java        
         Tworzymy:
          
-         Optional.ofNullable(zmienna); // tak można stowrzyć
+         Optional.ofNullable(zmienna); // tak można stworzyć
          Optional.of(zmienna) // to gdy jesteśmy pewni, że wartość nie jest nullem
          Optional.empty() // pusty
-         Optional.get() - pobiera wartość, zwróci wyjątek, jesli bedzie to null
+         Optional.get() - pobiera wartość, zwróci wyjątek, jeśli będzie to null
          
         Potem:
         index.ifPresent(new Consumer<Index>() {
@@ -553,7 +553,7 @@ Są też mapy do prymitywów:
                 .ifPresent(System.out::println);
 ```
 ### Collect
-zbera dane i zwraca listę, mapę albo coś innego
+zbiera dane i zwraca listę, mapę albo coś innego
 ``` java
         String agesString = createDataStream().map(student -> student.getAge()).map(age -> age.toString()).collect(Collectors.joining(", "));
         System.out.println(agesString);
@@ -594,8 +594,8 @@ module pl.clockworkjava.MainModule {
 
 module pl.clockworkjava.AccountingModule {
     requires java.logging;
-    exports pl.clockworkjava.accounting; // to trzeba napisać, żeby wystawić na zewnątrz publiczne metody klass, osobno dla każdej package
-    // zawsze trzeba dodawać pełną paczke (nie wystarczy rodzic)
+    exports pl.clockworkjava.accounting; // to trzeba napisać, żeby wystawić na zewnątrz publiczne metody klas, osobno dla każdej package
+    // zawsze trzeba dodawać pełną paczkę (nie wystarczy rodzic)
 }
 ```
 Jeśli używamy serwisu z innego modułu
@@ -631,16 +631,16 @@ Można tez lepiej, czyli w interfejsie serwisu dodajemy statyczną metodę
     uses pl.clockworkjava.payroll.PayrollService; 
 ```
 ### Praktyki
-- konstrukror max 3 elementowy
+- konstruktor max 3 elementowy
 
 # Wzorce kreacyjne
 
 ### Wzorzec budowniczy
-Robimy np. żeby nie robic konstruktorów z wieloma elementami.
+Robimy np. żeby nie robić konstruktorów z wieloma elementami.
 
-Robi się klasę np. HouseBuilder (ctrl+i na konstuktorze i wpisać builder), najlepiej jako statyczną i wewnątrz klasy którą chcemy zrobć.
+Robi się klasę np. HouseBuilder (ctrl+i na konstruktorze i wpisać builder), najlepiej jako statyczną i wewnątrz klasy którą chcemy zrobić.
 Tam są wszystkie setery, które zwracają też HouseBuilder, żeby można było je robić jeden za drugim.
-Na końcu metoda buid, która już stworzy oryginnalną klasę i ma wszystko w seterze. 
+Na końcu metoda build, która już stworzy oryginalną klasę i ma wszystko w seterze. 
 Konstruktor oryginalnej klasy może być prywatny.
 ```java
     public class House {
@@ -684,9 +684,9 @@ Metody: from (na podstawie), of (z, np. json, xml), valueOf (jest wartością), 
 Zalety statycznych metod wytwórczych:
 - posiadają nazwę
 - nie jest wymagane utworzenie obiektu
-- mogą zwracać typ, który jest podtypem zdefiniowanego, zwracanego typu, i ten zwracant typ może zależeć od parametrów
+- mogą zwracać typ, który jest podtypem zdefiniowanego, zwracanego typu, i ten zwracany typ może zależeć od parametrów
 Wady: 
-- nie mogą być dziedzicone i nie można takich metod odróżnić od innych metod statycznych
+- nie mogą być dziedziczone i nie można takich metod odróżnić od innych metod statycznych
 ```
 ##### Metody:
 - from — metoda konwersji typu, która przyjmuje jeden parametr i zwraca obiekt, który posiada tę samą wartość co parametr:
@@ -723,7 +723,7 @@ List<Complaint> litany = Collections.list(legacyLitany);
 ```    
 
 ### Singleton
-Jeden obiekt na 1 program, intensywnie używany w większości klas np. log, stan autentyfikacji, cache, repozytorim,
+Jeden obiekt na 1 program, intensywnie używany w większości klas np. log, stan autentyfikacji, cache, repozytoriom,
  coś do śledzenia, coś co się nie zmienia bez względu na miejsce użycia. Trzeba uważać żeby był bezpieczny wątkowo.
 ```java
 
@@ -753,16 +753,16 @@ public class Logger {
 
 ### Obserwator
 
-Jest obiekt obserwujący i obserwowany. Obserwowany powiadamia obserwujacego(cych) o zmianach. Np. obsługa interfejsu użytkownika (jakaś kacja na kliknieciu),
- reakcja na coś (np. zmiany repozutorium), obsługa zmiany w czujnikach. 
- Klasa Observer jest przestarzała, bo nie moza jej zerializować, nie jest bezpieczna wątkowo, i nie dostarcza zbyt sużo informacji
+Jest obiekt obserwujący i obserwowany. Obserwowany powiadamia obserwującego(cych) o zmianach. Np. obsługa interfejsu użytkownika (jakaś akcja na kliknięciu),
+ reakcja na coś (np. zmiany repozytorium), obsługa zmiany w czujnikach. 
+ Klasa Observer jest przestarzała, bo nie można jej serializować, nie jest bezpieczna wątkowo, i nie dostarcza zbyt dużo informacji
  You can use PropertyChangeEvent and PropertyChangeListener from java.beans package.
- Można też samemu to zrobić. Czyli w jednej klasie trzymamy tablicę gdzie będą obserwatory - klasy implementujacy jakis interfejs z 1 funkcją, która na nich będzie wywoływana. Są tam też metody do dodawania, usuwania i powiadomienia obserwatorów. I w zasadzie tyle.
+ Można też samemu to zrobić. Czyli w jednej klasie trzymamy tablicę gdzie będą obserwatory - klasy implementujacy jakiś interfejs z 1 funkcją, która na nich będzie wywoływana. Są tam też metody do dodawania, usuwania i powiadomienia obserwatorów. I w zasadzie tyle.
  Tu jest przykład taki ze streemam https://community.oracle.com/docs/DOC-1006738
  
 ### Strategia
 
-Robimy interfejs(y) np. JobStrategy i jego implementacje np. DoctorJobStrategy. Potem jakiś obiekt bedzie miał zmienną(e) typu tego(tych) interfejsu, 
+Robimy interfejs(y) np. JobStrategy i jego implementacje np. DoctorJobStrategy. Potem jakiś obiekt będzie miał zmienną(e) typu tego(tych) interfejsu, 
 ustawianą gdzieś z zewnątrz. Następnie obiekt ma metodę, w której jest wykonanie akcji na na tamtej zmiennej. 
 Czyli można dynamicznie takie strategie ustawiać obiektowi i je zmieniać w razie potrzeby. 
 ```java
@@ -792,12 +792,12 @@ Czyli można dynamicznie takie strategie ustawiać obiektowi i je zmieniać w ra
 
 # Wzorce strukturalne
 
-Wzorce modelujące zwięzki pomiędzy klasami, żeby były lużno powiązane. Łączenie, integracja różnych klas.
+Wzorce modelujące związki pomiędzy klasami, żeby były luźno powiązane. Łączenie, integracja różnych klas.
 ### Adapter
-Rozszerza funkcjonalność na podstawie innego obiektu. Obiektu starego nie zmieniamy, a nowy dopowujemy do nowych wymagań.
+Rozszerza funkcjonalność na podstawie innego obiektu. Obiektu starego nie zmieniamy, a nowy adoptowujemy do nowych wymagań.
 Można np. połączyć nim różne api, ale raczej unikać żeby nie było za dużego zamieszania.
 
-Robi się nową klasę, która albo rozszeża poprzednią albo ma jako pole tą poprzednią i na niej wywołuje się stare lub noowe fuknkcjonalności
+Robi się nową klasę, która albo rozszerza poprzednią albo ma jako pole tą poprzednią i na niej wywołuje się stare lub noowe fuknkcjonalności
 ```java
 OffitialTrippingEmployee ofMike = new OffitialTrippingEmployee(mike); //rozszerzeamy fukcjonalność mika nie zmieniająć jego klasy
 ofMike.goToClient();
@@ -808,11 +808,11 @@ ofMike.goToClient();
     }
 ```
 ### Dekorator
-Dekorujemy obiekt dodając mu coś nowego. Robi się to tak, że tworzy się taki łańcuch opakowywując klasę inną klasą, a to mozna dalej opakowywać.
+Dekorujemy obiekt dodając mu coś nowego. Robi się to tak, że tworzy się taki łańcuch opakowując klasę inną klasą, a to można dalej opakowywać.
 ```java
 new FreqBonus(new DeadLinieBonus(new SpecialBonus(mike))).getSalary()
 ``` 
-Każda klasa opakowywyjąca dziedziczy po klasie abstrakcyjnej. W której jest zmienna, która bedzie zawierać to co do tej pory
+Każda klasa opakowywyjąca dziedziczy po klasie abstrakcyjnej. W której jest zmienna, która będzie zawierać to co do tej pory
  się nazabierało i konstruktor wpisujący to w tą zmienną.
 ```java
 public abstract class Bonus implements Payable{
@@ -839,8 +839,8 @@ public class SpecialBonus extends Bonus {
 }
 ``` 
 ### Fasada
-Upraszcza metody które wystawiane dalej, żeby były prostrze, idiotoodporne i żeby nikt nie integrował w wewnętrzny system.
- Można robić kilka poziomów. Dobrze urzymywać ten sam pozoiom w fasadach.
+Upraszcza metody które wystawiane dalej, żeby były prostsze, idiotoodporne i żeby nikt nie integrował w wewnętrzny system.
+ Można robić kilka poziomów. Dobrze utrzymywać ten sam poziom w fasadach.
 ```java
 public class ApiFacade {
     private EmployeeCreator employeeCreator = new EmployeeCreator(); //to taka fabryka
@@ -926,15 +926,15 @@ Operator == sprawdza tylko czy są to dokładnie te same obiekty, a to nie jest 
 3. możliwość ponownego wykorzystania
 ###### tipsy
 - decimal lepszy do liczb od float (błąd zaokrąglenia) 
-- 0 i 1 to jedyne dopuszczalne literały,seszta jako stałe
+- 0 i 1 to jedyne dopuszczalne literały, reszta jako stałe
 - deklaracja zmiennej blisko użycia,
 - żeby w funkcjach był taki sam poziom abstrakcji
-- w swich jako default błędy
+- w switch jako default błędy
 - unikać powtórzeń kodu
 - unikać długich procedur i długich pętli
-- unikać zbyt dużych zagnieżdźeń
+- unikać zbyt dużych zagnieżdżeń
 - żeby nie było zbyt dużo parametrów w funkcji czy konstruktorze
-- jak klasa łączy kilka słabo powiązanych zakresów odpowidzialności - trzeba ją podzielić
+- jak klasa łączy kilka słabo powiązanych zakresów odpowiedzialności - trzeba ją podzielić
 
 
 
