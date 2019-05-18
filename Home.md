@@ -746,7 +746,7 @@ public class Logger {
     }
 }
 ```
-Można też jako 1 - elementowy singleton:
+Można też jako 1 - elementowy enum:
 ```java
 public enum Elvis {
    INSTANCE;
