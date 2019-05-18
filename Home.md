@@ -941,7 +941,17 @@ Operator == sprawdza tylko czy są to dokładnie te same obiekty, a to nie jest 
 - unikać zbyt dużych zagnieżdżeń
 - żeby nie było zbyt dużo parametrów w funkcji czy konstruktorze
 - jak klasa łączy kilka słabo powiązanych zakresów odpowiedzialności - trzeba ją podzielić
-
+-jeśli coś ma być wydajne to zamiast tworzyć ciągle nowe obiekty można zapisać np. pattern do zmiennejfinalnej:
+```java
+public class RomanNumerals {
+   private static final Pattern ROMAN = Pattern.compile(
+      "^(?=.)M*(C[MD]|D?C{0,3})"
+      + "(X[CL]|L?X{0,3})(I[XV]|V?I{0,3})$");
+   static boolean isRomanNumeral(String s) {
+      return ROMAN.matcher(s).matches();
+   }
+}
+``` 
 
 
 
