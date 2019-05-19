@@ -1019,6 +1019,7 @@ return PRIVATE_VALUES.clone();
 Klasy publiczne nie powinny nigdy udostępniać pól modyfikowalnych. Mniej szkodliwe, choć nadal wątpliwe jest udostępnianie pól niemodyfikowalnych przez klasy publiczne. Czasami korzystne jest udostępnianie pól przez klasy prywatne dla pakietu lub klasy prywatne zagnieżdżone, niezależnie od tego, czy są one modyfikowalne, czy nie.
 
 ### klasy niezmienne
+Nie ulegaj pokusie napisania metody set dla każdej metody get. Klasy powinny być niezmienne, chyba że istnieją poważne powody, aby były one modyfikowalne. Klasy niezmienne posiadają wiele zalet i ich jedyną wadą są potencjalne problemy z wydajnością w niektórych okolicznościach. Jeżeli klasa nie może być niezmienna, powinieneś ograniczyć możliwość modyfikowania takiego obiektu tak mocno, jak tylko jest to możliwe. **Każde pole powinno być oznaczone private final, chyba że istnieją dobre powody, aby tak nie robić.**
 Reguły:
 1. Nie twórz żadnych metod modyfikujących obiekt,
 2. Upewnij się, że klasa nie może zostać rozszerzona.
