@@ -941,21 +941,20 @@ public static<U> void show(U val){
 Operator == sprawdza tylko czy są to dokładnie te same obiekty, a to nie jest prawda. Stąd metoda equals — jako mechanizm w Javie do porównania, czy obiekty ‘znaczą to samo’ bardziej niż ‘są tym samym obiektem’.
 
 # Dobre praktyki
-##### jak pisać
-1. łatwość wprowadzenia zmian i bez naruszania struktury
-2. luźne wiązania
-3. możliwość ponownego wykorzystania
-###### tipsy
+- łatwość wprowadzenia zmian i bez naruszania struktury
+- luźne wiązania
+- możliwość ponownego wykorzystania
+- unikać powtórzeń kodu, długich procedur i długich pętli, a także zbyt dużych zagnieżdżeń
+- żeby nie było zbyt dużo parametrów w funkcji czy konstruktorze, można użyć buldiera
+- żeby w funkcjach był taki sam poziom abstrakcji
+- jak klasa łączy kilka słabo powiązanych zakresów odpowiedzialności - trzeba ją podzielić
+
+
+# Tworzenie i usuwanie obiektów
 - decimal lepszy do liczb od float (błąd zaokrąglenia) 
 - 0 i 1 to jedyne dopuszczalne literały, reszta jako stałe
 - deklaracja zmiennej blisko użycia,
-- żeby w funkcjach był taki sam poziom abstrakcji
 - w switch jako default błędy
-- unikać powtórzeń kodu
-- unikać długich procedur i długich pętli
-- unikać zbyt dużych zagnieżdżeń
-- żeby nie było zbyt dużo parametrów w funkcji czy konstruktorze
-- jak klasa łączy kilka słabo powiązanych zakresów odpowiedzialności - trzeba ją podzielić
 - należy używać typów prostych zamiast opakowanych typów prostych i uważać na niezamierzone operacje autoboxingu
 - nie przechowywać referencji do obiektów jeśli nie będą już używane np. w tablicy (można przypisać im wartość null)
 - nie należy korzystać z oczyszczaczy, a w przypadku Javy 8 lub wcześniejszej — z finalizatorów, poza mechanizmami „siatek bezpieczeństwa” lub zwalniania niekrytycznych zasobów systemu operacyjnego
@@ -986,11 +985,12 @@ x.equals(x) musi zwracać true,
 x.equals(null) musi zwracać false,
 jak x.equals(y) to y.equals(x)
 jak x.equals(y) i y.equals(z) to x.equals(z) 
-Trzeba uważać z dziedziczeniem. Zamiast tego można stosować kompozycję - czyli w klasie zapisać obiekt, który miałby być dziedziczony
-Czyli:
-1. porównać czy jest ten sam obiekt (Float.compare(float, float) dla float, Double.compare(double, double), == dla pozostałych prostych, equals dla obiektów
+Trzeba uważać z dziedziczeniem. Zamiast tego można stosować kompozycję - czyli w klasie zapisać obiekt, który miałby być dziedziczony.
+Czyli porównać czy jest ten sam obiekt (Float.compare(float, float) dla float, Double.compare(double, double), == dla pozostałych prostych, equals dla obiektów
+
 ### cloneable
 Jak już jakaś klasa go implementuje to trzeba pamiętać, żeby wywołać super.clone na parencie i skopiować wszystkie jej pola (uważać na referencje). Ale lepiej udostępnić konstruktor kopiujący lub fabrykę kopiującą. Tablice można kopiować przez clone.
+
 ### Comparable
 Implementować, jeśli obiekty klasy mają jakiś naturalny porządek
 ```java
@@ -1002,5 +1002,6 @@ public int compareTo(PhoneNumber pn) {
    return COMPARATOR.compare(this, pn);
 }
 ```
+# Klasy i interfejsy
 
-
+- trzeba tworzyć możliwie mało dostępne klas lub składniki
