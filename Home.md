@@ -978,7 +978,15 @@ Czyli:
 ### cloneable
 Jak już jakaś klasa go implementuje to trzeba pamiętać, żeby wywołać super.clone na parencie i skopiować wszystkie jej pola (uważać na referencje). Ale lepiej udostępnić konstruktor kopiujący lub fabrykę kopiującą. Tablice można kopiować przez clone.
 ### Comparable
-Implementować, jeśli obiekty klasy mają naturalny porządek
-
+Implementować, jeśli obiekty klasy mają jakiś naturalny porządek
+```java
+private static final Comparator<PhoneNumber> COMPARATOR =
+        comparingInt((PhoneNumber pn) -> pn.areaCode)
+           .thenComparingInt(pn -> pn.prefix)
+           .thenComparingInt(pn -> pn.lineNum);
+public int compareTo(PhoneNumber pn) {
+   return COMPARATOR.compare(this, pn);
+}
+```
 
 
