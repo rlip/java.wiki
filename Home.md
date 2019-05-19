@@ -924,6 +924,12 @@ W Javie mamy dostępnych kilka typów numerycznych — w tym prymitywy oraz obie
 
 Podstawowym interfejsem, które implementują wszystkie typy numeryczne jest java.lang.Number — zawiera on metody pozwalające pobierać wartość jako prymityw int, byte, short itp. Dokładniej o typach liczbowych przeczytacie w tym tygodniu w kolejnym wpisie z cyklu Niezbędnik Juniora, a póki co ograniczymy się do wypisania dostępnych opcji. Do liczb całkowitych możemy użyć Byte, Short, Character, Integer, Long oraz BigInteger, z kolei do reprezentacji liczb zmiennoprzecinkowych służą klasy Float, Double oraz BigDecimal.
 
+##### Uogólnienia (generyki, generic type)
+Można uogólniać klasę - zwyczajowo dodaje się literki od T dalej
+```java
+public class Opakowanie<T, v>{
+
+
 
 ##### Różnica między == a equals
 Operator == sprawdza tylko czy są to dokładnie te same obiekty, a to nie jest prawda. Stąd metoda equals — jako mechanizm w Javie do porównania, czy obiekty ‘znaczą to samo’ bardziej niż ‘są tym samym obiektem’.
