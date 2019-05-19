@@ -934,6 +934,8 @@ public class Opakowanie<T, v>{
 public static<U> void show(U val){
       System.out.println(val.toString());
 }
+```
+
 
 ##### Różnica między == a equals
 Operator == sprawdza tylko czy są to dokładnie te same obiekty, a to nie jest prawda. Stąd metoda equals — jako mechanizm w Javie do porównania, czy obiekty ‘znaczą to samo’ bardziej niż ‘są tym samym obiektem’.
