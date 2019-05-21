@@ -1004,7 +1004,7 @@ public int compareTo(PhoneNumber pn) {
 ```
 # Klasy i interfejsy
 ### Dostępność
-- trzeba tworzyć możliwie mało dostępne klas lub składniki
+- trzeba tworzyć możliwie mało dostępne klasy lub składniki
 - oprócz publicznych pól statycznych typu final klasy publiczne nie powinny posiadać pól publicznych
 - tablice nie mogą być publicznym polem final, bo można je modyfikować. Lepiej użyć tablicy niemodyfikowalnej, albo zmienić dostęp do tablicy na prywatny i dodać publiczną metodę zwracającą kopię tablicy prywatnej.   
 ```java
