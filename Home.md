@@ -1091,3 +1091,6 @@ public class ForwardingSet<E> implements Set<E> {
 Set<Instant> times = new InstrumentedSet<>(new TreeSet<>(cmp));
 Set<E> s = new InstrumentedSet<>(new HashSet<>(INIT_CAPACITY));
 ```
+# Projektowanie i dokumentowanie klas przeznaczonych do dziedziczenia
+
+Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstruktor klasy nadrzędnej jest wywoływany przed konstruktorem podklasy.
