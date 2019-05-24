@@ -1093,4 +1093,4 @@ Set<E> s = new InstrumentedSet<>(new HashSet<>(INIT_CAPACITY));
 ```
 # Projektowanie i dokumentowanie klas przeznaczonych do dziedziczenia
 
-Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstruktor klasy nadrzędnej jest wywoływany przed konstruktorem podklasy.
+Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstruktor klasy nadrzędnej jest wywoływany przed konstruktorem podklasy. Bezpieczne jest wywoływanie metod prywatnych, metod oznaczonych jako final i metod statycznych z poziomu konstruktora, bo żadnej z nich nie można przesłonić.
