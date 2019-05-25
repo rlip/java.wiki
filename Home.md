@@ -1098,3 +1098,9 @@ Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstr
 # Ficzery
 - można importować statycznie, a potem używać np. stałych statycznych bez nazwy klasy: import static com.effectivejava.science.PhysicalConstants.*;
 - można używać podkreślnika w długich liczbach, dla lepszej widoczności
+
+# Adotacje
+@SuppressWarnings("unchecked") - bez błędu rzutowania
+
+# Typy zmiennych
+- Nie używać typów surowych np. List, zawsze lepiej zparametryzowane List<String>, żeby była kontrola co wchodzi do listy.
