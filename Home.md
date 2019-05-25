@@ -1124,8 +1124,14 @@ Dodatkowo Typy ogólne są zacierane - po kompilacji nie ma już informacji o ty
 
 ```java
 // Szablon typu dla parametru służącego jako producent E
-public void pushAll(Iterable<? extends E> src) {  //<? extends E> - to można dowolny podtyp E i sam typ E
+public void pushAll(Iterable<? extends E> src) {  //<? extends E> - tu wymaga dowolny podtyp E jak i sam typ E
    for (E e : src)
       push(e);
+}
+-----------------------------
+// Typ szablonowy dla parametru służącego jako konsument E
+public void popAll(Collection<? super E> dst) { // tu wymagana jest kolekcja typu bazowego do E, gdzie typ bazowy jest tak zdefiniowany, że E jest typem bazowym dla samego siebie
+   while (!isEmpty())
+      dst.add(pop());
 }
 ```
