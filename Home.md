@@ -1121,3 +1121,5 @@ Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstr
 Tablice są kowiarancyjne: Jeśli Sub jest typem podrzędnym względem Super, to tablica typu Sub[] jest typem podrzędnym względem Super[]
 Typy ogólne z kolei są niezmiennicze — dla dwóch różnych typów Typ1 i Typ2, List<Typ1> nie jest ani typem podrzędnym, ani nadrzędnym dla List<Typ2>.
 Dodatkowo Typy ogólne są zacierane - po kompilacji nie ma już informacji o type z nawiasów
+
+<? extends E> - to można dowolny podtyp E i sam typ E
