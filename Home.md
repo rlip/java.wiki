@@ -1118,11 +1118,14 @@ Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstr
 # Typy zmiennych
 - Nie używać typów surowych np. List, zawsze lepiej zparametryzowane List<String>, żeby była kontrola co wchodzi do listy.
 
-Tablice są kowiarancyjne: Jeśli Sub jest typem podrzędnym względem Super, to tablica typu Sub[] jest typem podrzędnym względem Super[]
-Typy ogólne z kolei są niezmiennicze — dla dwóch różnych typów Typ1 i Typ2, List<Typ1> nie jest ani typem podrzędnym, ani nadrzędnym dla List<Typ2>.
+`Tablice są kowiarancyjne: Jeśli Sub jest typem podrzędnym względem Super, to tablica typu Sub[] jest typem podrzędnym względem Super[]`
+
+`Typy ogólne z kolei są niezmiennicze — dla dwóch różnych typów Typ1 i Typ2, List<Typ1> nie jest ani typem podrzędnym, ani nadrzędnym dla List<Typ2>.`
+
 Dodatkowo Typy ogólne są zacierane - po kompilacji nie ma już informacji o type z nawiasów
 
 ```java
+-----------------------------
 // Szablon typu dla parametru służącego jako producent E
 public void pushAll(Iterable<? extends E> src) {  //<? extends E> - tu wymaga dowolny podtyp E jak i sam typ E
    for (E e : src)
@@ -1133,5 +1136,13 @@ public void pushAll(Iterable<? extends E> src) {  //<? extends E> - tu wymaga do
 public void popAll(Collection<? super E> dst) { // tu wymagana jest kolekcja typu bazowego do E, gdzie typ bazowy jest tak zdefiniowany, że E jest typem bazowym dla samego siebie
    while (!isEmpty())
       dst.add(pop());
+}
+```
+Lista parametrów typu, która deklaruje typ parametru, znajduje się pomiędzy modyfikatorami metody a zwracanym typem. W tym przykładzie listą parametrów typu jest <E>, a zwracanym typem jest Set<E>. Konwencja nazewnictwa dla parametrów typu jest dla metod ogólnych taka sama jak dla typów ogólnych (tematy 29. i 68.):
+```java
+public static <E> Set<E> union(Set<E> s1, Set<E> s2) {
+    Set<E> result = new HashSet<>(s1);
+    result.addAll(s2);
+    return result;
 }
 ```
