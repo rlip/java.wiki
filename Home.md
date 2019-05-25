@@ -935,7 +935,7 @@ public static<U> void show(U val){
       System.out.println(val.toString());
 }
 ```
-
+List<?> is somewhat analogous to List<? extends Object>. So the difference between List<Object> and List<?> is like the difference between List<Number> and List<? extends Number>
 
 ##### Różnica między == a equals
 Operator == sprawdza tylko czy są to dokładnie te same obiekty, a to nie jest prawda. Stąd metoda equals — jako mechanizm w Javie do porównania, czy obiekty ‘znaczą to samo’ bardziej niż ‘są tym samym obiektem’.
