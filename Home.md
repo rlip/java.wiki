@@ -1124,25 +1124,31 @@ Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstr
 
 Dodatkowo Typy ogólne są zacierane - po kompilacji nie ma już informacji o type z nawiasów
 
-```java
------------------------------
-// Szablon typu dla parametru służącego jako producent E
-public void pushAll(Iterable<? extends E> src) {  //<? extends E> - tu wymaga dowolny podtyp E jak i sam typ E
-   for (E e : src)
-      push(e);
-}
------------------------------
-// Typ szablonowy dla parametru służącego jako konsument E
-public void popAll(Collection<? super E> dst) { // tu wymagana jest kolekcja typu bazowego do E, gdzie typ bazowy jest tak zdefiniowany, że E jest typem bazowym dla samego siebie
-   while (!isEmpty())
-      dst.add(pop());
-}
-```
 `Lista parametrów typu, która deklaruje typ parametru, znajduje się pomiędzy modyfikatorami metody a zwracanym typem. W tym przykładzie listą parametrów typu jest <E>, a zwracanym typem jest Set<E>. Konwencja nazewnictwa dla parametrów typu jest dla metod ogólnych taka sama jak dla typów ogólnych (tematy 29. i 68.):`
 ```java
 public static <E> Set<E> union(Set<E> s1, Set<E> s2) {
     Set<E> result = new HashSet<>(s1);
     result.addAll(s2);
     return result;
+}
+```
+###producer--extends, consumer-super
+Jeżeli typ parametryzowany reprezentuje producenta T, to należy użyć <? extends T>; jeżeli T jest konsumentem, należy użyć <? super T>. W naszym przykładzie klasy Stack, parametr src metody pushAll produkuje obiekty E do wykorzystania przez Stack, więc odpowiednim typem dla src jest Iterable<? extends E>; parametr dst metody popAll konsumuje obiekty E z Stack, więc odpowiednim typem dla dst jest Collection<? super E>.
+```java
+-----------------------------
+public class Stack<E> {
+    private E[] elements;
+
+   // Szablon typu dla parametru służącego jako producent E
+   public void pushAll(Iterable<? extends E> src) {  //<? extends E> - tu wymaga dowolny podtyp E jak i sam typ E
+      for (E e : src)
+         push(e);
+   }
+   // Typ szablonowy dla parametru służącego jako konsument E
+   public void popAll(Collection<? super E> dst) { // tu wymagana jest kolekcja typu bazowego do E, gdzie typ bazowy jest 
+   //tak zdefiniowany, że E jest typem bazowym dla samego siebie
+      while (!isEmpty())
+         dst.add(pop());
+   }
 }
 ```
