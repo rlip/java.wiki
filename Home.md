@@ -935,6 +935,19 @@ public static<U> void show(U val){
       System.out.println(val.toString());
 }
 ```
+taki przykład klasy zwracającej losowy element z przekazanej tablicy
+```java 
+public class Chooser<T> {
+   private final List<T> choiceList;
+   public Chooser(Collection<T> choices) {
+      choiceList = new ArrayList<>(choices);
+   }
+   public T choose() {
+      Random rnd = ThreadLocalRandom.current();
+      return choiceList.get(rnd.nextInt(choiceList.size()));
+   }
+}
+```
 List<?> is somewhat analogous to List<? extends Object>. So the difference between List<Object> and List<?> is like the difference between List<Number> and List<? extends Number>
 
 ##### Różnica między == a equals
