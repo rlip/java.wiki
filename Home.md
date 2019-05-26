@@ -1142,7 +1142,7 @@ public static <E> Set<E> union(Set<E> s1, Set<E> s2) {
     return result;
 }
 ```
-###producer--extends, consumer-super
+### producer--extends, consumer-super
 Jeżeli typ parametryzowany reprezentuje producenta T, to należy użyć <? extends T>; jeżeli T jest konsumentem, należy użyć <? super T>. W naszym przykładzie klasy Stack, parametr src metody pushAll produkuje obiekty E do wykorzystania przez Stack, więc odpowiednim typem dla src jest Iterable<? extends E>; parametr dst metody popAll konsumuje obiekty E z Stack, więc odpowiednim typem dla dst jest Collection<? super E>.
 ```java
 -----------------------------
