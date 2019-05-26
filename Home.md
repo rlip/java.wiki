@@ -1113,7 +1113,8 @@ Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstr
 - można używać podkreślnika w długich liczbach, dla lepszej widoczności
 
 # Adotacje
-@SuppressWarnings("unchecked") - bez błędu rzutowania
+@SuppressWarnings("unchecked") - bez ostrzeżenia rzutowania
+@SafeVarargs - stosować jeśli używamy zmienną liczbę parametrów, ale musi ona być bezpieczna, czyli nie stara się zapamiętać czegokolwiek w tablicy parametrów varargs i nie powoduje uwidocznienia tablicy (lub jej klonu) niezaufanemu kodowi.
 
 # Typy zmiennych
 - Nie używać typów surowych np. List, zawsze lepiej zparametryzowane List<String>, żeby była kontrola co wchodzi do listy.
