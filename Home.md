@@ -242,3 +242,86 @@ JDK 1.3 = 47
 JDK 1.2 = 46
 JDK 1.1 = 45
 ```
+# Projektowanie i dokumentowanie klas przeznaczonych do dziedziczenia
+
+Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstruktor klasy nadrzędnej jest wywoływany przed konstruktorem podklasy. Bezpieczne jest wywoływanie metod prywatnych, metod oznaczonych jako final i metod statycznych z poziomu konstruktora, bo żadnej z nich nie można przesłonić. Podobnie metody clone i readObject jak implementujemy Cloneable i Serializable. Na koniec, jeżeli decydujesz się implementować interfejs Serializable w klasie podlegającej dziedziczeniu, a klasa posiada metodę readResolve lub writeReplace, musisz zadeklarować metody readResolve lub writeReplace jako zabezpieczone, a nie jako prywatne. Jeżeli metody te będą prywatne, zostaną bez żadnego ostrzeżenia zignorowane w klasach pochodnych.
+
+# Ficzery
+- można importować statycznie, a potem używać np. stałych statycznych bez nazwy klasy: import static com.effectivejava.science.PhysicalConstants.*;
+- można używać podkreślnika w długich liczbach, dla lepszej widoczności
+
+# Adotacje
+@SuppressWarnings("unchecked") - bez ostrzeżenia rzutowania
+@SafeVarargs - stosować jeśli używamy zmienną liczbę parametrów, ale musi ona być bezpieczna. Lepiej zrobić tak: 
+```java
+static <T> List<T> flatten(List<List<? extends T>> lists) {
+List<T> result = new ArrayList<>();
+   for (List<? extends T> list : lists)
+      result.addAll(list);
+   return result;
+-----
+audience = flatten(List.of(friends, romans, countrymen));
+```
+
+# Typy zmiennych
+- Nie używać typów surowych np. List, zawsze lepiej zparametryzowane List<String>, żeby była kontrola co wchodzi do listy.
+
+`Tablice są kowiarancyjne: Jeśli Sub jest typem podrzędnym względem Super, to tablica typu Sub[] jest typem podrzędnym względem Super[]`
+
+`Typy ogólne z kolei są niezmiennicze — dla dwóch różnych typów Typ1 i Typ2, List<Typ1> nie jest ani typem podrzędnym, ani nadrzędnym dla List<Typ2>.`
+
+Dodatkowo Typy ogólne są zacierane - po kompilacji nie ma już informacji o type z nawiasów
+
+`Lista parametrów typu, która deklaruje typ parametru, znajduje się pomiędzy modyfikatorami metody a zwracanym typem. W tym przykładzie listą parametrów typu jest <E>, a zwracanym typem jest Set<E>. Konwencja nazewnictwa dla parametrów typu jest dla metod ogólnych taka sama jak dla typów ogólnych (tematy 29. i 68.):`
+```java
+public static <E> Set<E> union(Set<E> s1, Set<E> s2) {
+    Set<E> result = new HashSet<>(s1);
+    result.addAll(s2);
+    return result;
+}
+```
+### producer--extends, consumer-super
+Jeżeli typ parametryzowany reprezentuje producenta T, to należy użyć <? extends T>; jeżeli T jest konsumentem, należy użyć <? super T>. W naszym przykładzie klasy Stack, parametr src metody pushAll produkuje obiekty E do wykorzystania przez Stack, więc odpowiednim typem dla src jest Iterable<? extends E>; parametr dst metody popAll konsumuje obiekty E z Stack, więc odpowiednim typem dla dst jest Collection<? super E>.
+```java
+-----------------------------
+public class Stack<E> {
+    private E[] elements;
+
+   // Szablon typu dla parametru służącego jako producent E
+   public void pushAll(Iterable<? extends E> src) {  //<? extends E> - tu wymaga dowolny podtyp E jak i sam typ E
+      for (E e : src)
+         push(e);
+   }
+   // Typ szablonowy dla parametru służącego jako konsument E
+   public void popAll(Collection<? super E> dst) { // tu wymagana jest kolekcja typu bazowego do E, gdzie typ bazowy jest 
+   //tak zdefiniowany, że E jest typem bazowym dla samego siebie
+      while (!isEmpty())
+         dst.add(pop());
+   }
+}
+```
+### Kontener heterogeniczny
+można robić mapy o dowolnym type
+```java
+public static void main(String[] args) {
+   Favorites f = new Favorites();
+   f.putFavorite(String.class, "Java");
+   f.putFavorite(Integer.class, 0xcafebabe);
+   f.putFavorite(Class.class, Favorites.class);
+   String favoriteString = f.getFavorite(String.class);
+   int favoriteInteger = f.getFavorite(Integer.class);
+   Class<?> favoriteClass = f.getFavorite(Class.class);
+   System.out.printf("%s %x %s%n", favoriteString,
+   favoriteInteger, favoriteClass.getName());
+}
+------------
+public class Favorites {
+   private Map<Class<?>, Object> favorites = new HashMap<>();
+   public <T> void putFavorite(Class<T> type, T instance) {
+      favorites.put(Objects.requireNonNull(type), instance);
+   }
+   public <T> T getFavorite(Class<T> type) {
+      return type.cast(favorites.get(type));
+   }
+}
+```
