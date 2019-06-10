@@ -68,6 +68,56 @@ C:\apache-maven-3.6.0-bin\apache-maven-3.6.0\bin\mvn package spring-boot:repacka
 Lombok - biblioteka, żeby było szybciej przez adnotacje
 Guava - duuużo rzeczy
 Apache commons
+
+### JSON, XML, Połączenia
+``` java
+////// proste
+        Proxy proxyTest = new Proxy(Proxy.Type.HTTP, new InetSocketAddress("192.168.0.4", 3128));
+        URL url = new URL("https://next.json-generator.com/api/json/get/VyvzEVv0I");
+        List<Cloth> clothList = gson.fromJson(new BufferedReader(new InputStreamReader(url.openConnection(proxyTest).getInputStream())), type);
+        clothList.stream().forEach(System.out::println);
+----------------
+        OkHttpClient.Builder builder = new OkHttpClient.Builder().proxy(proxyTest);
+        OkHttpClient client = builder.build();
+Request request = new Request.Builder()
+                .url("https://countwordsfree.com/download/xml/60c83afe-48e3-4786-9172-83fc66c96bc9") //xml
+                .url("https://next.json-generator.com/api/json/get/VyvzEVv0I") //json
+                .build();
+
+        final Gson gson = new Gson();
+        final Type type = new TypeToken<List<Cloth>>() {
+        }.getType();
+        /
+        // Response response = client.newCall(request).execute(); //Synchronicznie
+
+        // Asynhronicznie:
+        Call call = client.newCall(request);
+        call.enqueue(new Callback() {
+            public void onResponse(Call call, Response response) throws IOException {
+                String data = response.body().string();
+
+                ///////////////// xml
+                Serializer serializer = new Persister();
+                try {
+                    Cloth cloth = serializer.read(Cloth.class, data);
+                    System.out.println(cloth);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+
+                ///////////////// json
+//                Type type = new TypeToken<List<Cloth>>(){}.getType();
+//                List<Cloth> clothList = gson.fromJson(data, type);
+//                clothList.stream().forEach(System.out::println);
+            }
+
+            public void onFailure(Call call, IOException e) {
+                System.out.println("BŁĄD: " + toString());
+            }
+        });
+```
+
+
 ```
 # Spring
 ``` java
