@@ -6,6 +6,10 @@
 - żeby nie było zbyt dużo parametrów w funkcji czy konstruktorze, można użyć buldiera
 - żeby w funkcjach był taki sam poziom abstrakcji
 - jak klasa łączy kilka słabo powiązanych zakresów odpowiedzialności - trzeba ją podzielić
+- konstruktor max 3 elementowy
+- klasy niemodyfikowalne (final, bez seterów, klasy zawierające są też niemodyfikowalne)
+- czyste funkcje (jak już coś musimy zmienić to zwracamy nowy obiekt)
+- unikamy nuli (przez zwracanie Optional)
 
 
 # FAQ
