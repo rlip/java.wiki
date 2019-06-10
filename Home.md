@@ -71,12 +71,17 @@ Apache commons
 ```
 ### JSON, XML, Połączenia, OkHttpClient, Gson, Serializer 
 ``` java
-////// proste
+////// URL
         Proxy proxyTest = new Proxy(Proxy.Type.HTTP, new InetSocketAddress("192.168.0.4", 3128));
         URL url = new URL("https://next.json-generator.com/api/json/get/VyvzEVv0I");
         List<Cloth> clothList = gson.fromJson(new BufferedReader(new InputStreamReader(url.openConnection(proxyTest).getInputStream())), type);
         clothList.stream().forEach(System.out::println);
 ----------------
+
+import okhttp3.*;
+import org.simpleframework.xml.Serializer;
+import org.simpleframework.xml.core.Persister;
+
         OkHttpClient.Builder builder = new OkHttpClient.Builder().proxy(proxyTest);
         OkHttpClient client = builder.build();
 Request request = new Request.Builder()
