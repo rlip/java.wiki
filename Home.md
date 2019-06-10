@@ -68,8 +68,8 @@ C:\apache-maven-3.6.0-bin\apache-maven-3.6.0\bin\mvn package spring-boot:repacka
 Lombok - biblioteka, żeby było szybciej przez adnotacje
 Guava - duuużo rzeczy
 Apache commons
-
-### JSON, XML, Połączenia
+```
+### JSON, XML, Połączenia, OkHttpClient, Gson, Serializer 
 ``` java
 ////// proste
         Proxy proxyTest = new Proxy(Proxy.Type.HTTP, new InetSocketAddress("192.168.0.4", 3128));
