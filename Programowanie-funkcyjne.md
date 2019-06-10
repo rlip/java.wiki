@@ -1,8 +1,5 @@
-
 # Programowanie funkcyjne
-- klasy niemodyfikowalne (final, bez seterów, klasy zawierające są też niemodyfikowalne)
-- czyste funkcje (jak już coś musimy zmienić to zwracamy nowy obiekt)
-- unikamy nuli (przez zwracanie Optional)
+
 ### Interfejsy funkcyjne
 to takie, które posiadają tylko 1 metodę, można go oznaczyć **@FunctionalInterface** i można do nich użyć lambdy:
 ``` java           
