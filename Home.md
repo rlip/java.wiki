@@ -8,12 +8,7 @@
 - [Wątki](#Wątki)
 - [Testy](#Testy)
 - [JDBC](#JDBC)
-
 - [Moduły](#Moduły)
-
->FAQ
-- [FAQ](#FAQ)
-- [Dobre praktyki](#Dobre-praktyki)
 
 # Skróty
 ```
@@ -231,11 +226,6 @@ Można tez lepiej, czyli w interfejsie serwisu dodajemy statyczną metodę
     I w module-info oznaczamy że sam siebie używa
     uses pl.clockworkjava.payroll.PayrollService; 
 ```
-### Praktyki
-- konstruktor max 3 elementowy
-- klasy niemodyfikowalne (final, bez seterów, klasy zawierające są też niemodyfikowalne)
-- czyste funkcje (jak już coś musimy zmienić to zwracamy nowy obiekt)
-- unikamy nuli (przez zwracanie Optional)
 
 # Wersje
 ```
