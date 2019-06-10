@@ -1,3 +1,15 @@
+>Wzorce-kreacyjne
+- [Wzorzec budowniczy](#Wzorzec-budowniczy)
+- [Statyczna metoda wytwórcza](#Statyczna-metoda-wytwórcza)
+- [Singleton](#Singleton)
+>Wzorce-czynnościowe
+- [Obserwator](#Obserwator)
+- [Strategia](#Strategia)
+>Wzorce-strukturalne
+- [Adapter](#Adapter)
+- [Dekorator](#Dekorator)
+- [Fasada](#Fasada)
+
 # Wzorce kreacyjne
 
 ### Wzorzec budowniczy
