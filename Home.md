@@ -43,7 +43,6 @@ Guava - duuużo rzeczy
 Apache commons
 ```
 
-```
 # Spring
 ``` java
 @Component - przed nazwą klasy - które klasy mają być zainicjowane przez Springa
