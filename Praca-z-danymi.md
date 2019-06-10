@@ -1,3 +1,25 @@
+# Zapis do pliku
+```java
+
+        List<Map<String, String>> reportData2 = new ArrayList<>();
+        for(Map<String, Object> reportDataRowMap : reportData){
+            Map<String, String> newMap = new LinkedCaseInsensitiveMap<>();
+
+            for(String key : reportDataRowMap.keySet()) {
+                Object o = reportDataRowMap.get(key);
+                String value =  o == null ? null : o.toString();
+                newMap.put(key, value);
+            }
+            reportData2.add(newMap);
+        }
+
+        FileOutputStream fos = new FileOutputStream("t.tmp");
+        ObjectOutputStream oos = new ObjectOutputStream(fos);
+        oos.writeObject(reportData2);
+        oos.close();
+```
+
+
 # Pobieranie danych
 
 ```java
