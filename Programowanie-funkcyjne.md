@@ -1,4 +1,3 @@
-> Programowanie funkcyjne
 - [Interfejsy funkcyjne](#JDBC)
 - [Predicate](#Predicate)
 - [Consumer](#Consumer)
