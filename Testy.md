@@ -1,0 +1,119 @@
+# Testy
+``` java
+@Test - metoda jest testem
+@RepetedTest(100) - wykonuje się 100 razy
+@ParameterizedTest - zparametryzowany
+
+@Mock - przed parametrem robi taką sztuczna klasę i przed klasą @RunWith(MockitoJUnitRunner.class)
+@Disabled("Not implemented yet") 
+@DisplayName("1 + 1 = 2") - zmieniana nazwa
+
+ 
+    @BeforeAll
+    public static void init(){
+        //Computation expensive steps
+        ElectricityMeterTest.electricityMeter = new ElectricityMeter();
+    }
+
+    @BeforeEach
+    public void setUp(){
+        //assure deterministic start environment
+        electricityMeter.reset();
+    }
+    
+    @AfterAll
+    public void release(){
+        //release connections, files, etc.
+    }
+
+    @AfterEach
+    public void tearDown(){
+        electricityMeter.reset();
+    }
+
+    @Test
+    void addKwh_newMeter_properAction() {
+        ElectricityMeter electricityMeter = ElectricityMeterTest.electricityMeter;
+        electricityMeter.addKwh(1);
+        Assertions.assertEquals(1, electricityMeter.getKwh());
+    }
+----------------------------------------
+//mozna grupować testy
+@RunWith(JUnitPlatform.class)
+//@SelectPackages("electricity") // tak można cały pakiet
+@SelectClasses({
+        ElectricityMeterTest.class,
+        TwoElectricityMeterTest.class,
+})
+public class ElectricityMeterSuite {
+}
+----------------------------------------
+//Mocki:
+ testCompile "org.mockito:mockito-core:2.+"
+ 
+        electricityMeter = new ElectricityMeter();
+        // tak mock zastąpia wszystkie klasy pustym blokiem kodu i nie możemy wykonać żadnych funkcji:
+        electricityMeter = Mockito.mock(ElectricityMeter.class);
+        // tak można wykożystać istniejący obiekt i tylko nadpisać metody, które ustawimy, ale to nie jest zalecane!
+        electricityMeter = Mockito.spy(electricityMeter);
+        
+        //tak zaślepiamy:
+        Mockito.when(electricityMeter.isTariffNow()).thenReturn(true);
+----------------------------------------
+
+//testy parametryzowane
+@RunWith(Parameterized.class) - przed klasą
+// trzeba dodać te wszystkie parametry jako zmienne, konstruktor je ustawiające i metodę która zwraca dane:
+
+    @Parameterized.Parameters
+    public static Collection inputData() {
+        return Arrays.asList(new Object[][]{{100, false, 100, 0}, ...
+        
+//a można też tak
+
+ @ParameterizedTest(name = "{0} + {1} = {2}") //inna nazwa
+	@CsvSource({
+			"0,    1,   1",
+			"1,    2,   3",
+			"49,  51, 100",
+			"1,  100, 101"
+	})
+ void add(int first, int second, int expectedResult) {  
+ 
+ //lub
+@ParameterizedTest
+@MethodSource("inputData")
+void GivenDependOnTariffWhenKwhAdditionThenTariffCounterIsIncreased(Integer kwhUsedInCase,
+                                                                        boolean isTariffInCase,
+                                                                        float sumKwhInCase,
+                                                                        float sumKwhTariffInCase) {
+--------------------------------
+ przechwytywanie błędów
+    void getHowMoreExpensiveNormalIs() {
+        ArithmeticException arithmeticException = Assertions.assertThrows(ArithmeticException.class, () -> {
+            ElectricityMeter electricityMeter = ExistElectricityMeterTest.electricityMeter;
+            electricityMeter.setCentsForKwh(90);
+            electricityMeter.getHowMoreExpensiveNormalIs();
+        });
+        Assertions.assertEquals(arithmeticException.getMessage(), "/ by zero");
+    }
+--------------------------------
+wielokrotne - mamy kolekcję asercji do sprawdzenia
+
+Assertions.assertAll("Testing Tariff",
+                ()-> assertEquals(electricityMeter.getKwhTariff(), 0),
+                ()-> assertTrue(electricityMeter.getKwh()%50==0));
+--------------------------------
+dependencies {
+    testCompile group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.4.2'
+    testCompile group: 'org.junit.jupiter', name: 'junit-jupiter-params', version: '5.4.2'
+    testCompile group: 'org.junit.platform', name: 'junit-platform-suite-api', version: '1.3.2'
+    testCompile group: 'org.junit.platform', name: 'junit-platform-runner', version: '1.4.0'
+    testRuntime("org.junit.jupiter:junit-jupiter-engine:5.4.2")
+    testCompile("org.junit.jupiter:junit-jupiter-api:5.4.2")
+    testCompile "org.mockito:mockito-core:2.+"
+}
+
+ 
+```
+Powermock - rozszerzenie mokito, np. dodaje testowanie statycznych klas
