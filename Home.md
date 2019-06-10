@@ -8,24 +8,7 @@
 - [Wątki](#Wątki)
 - [Testy](#Testy)
 - [JDBC](#JDBC)
-> Programowanie funkcyjne
-- [Interfejsy funkcyjne](#JDBC)
-- [Predicate](#Predicate)
-- [Consumer](#Consumer)
-- [Supplier](#Supplier)
-- [Function](#Function)
-- [BiFunction](#BiFunction)
-- [BinaryOperator](#BinaryOperator)
-- [Interfejsy prymitywów](#Interfejsy-prymitywów)
-- [Optional](#Optional)
->Operacje
-- [Stream](#Stream)
-- [Filter](#Filter)
-- [Map](#Map)
-- [forEach,findFirst,anyMatch,allMatch,noneMatch](#forEachfindFirstanyMatchallMatchnoneMatch)
-- [Reduce](#Reduce)
-- [Collect](#Collect)
-- [limit,skip,distinct,sorted,count](#limitskipdistinctsortedcount)
+
 - [Moduły](#Moduły)
 >Wzorce-kreacyjne
 - [Wzorzec budowniczy](#Wzorzec-budowniczy)
