@@ -1,2 +1,2 @@
 # Praktyki
-- używać pętli for zamiast while żeby ograniczyć zasięg zmiennych, a jeszcze lepiej małych metod
+- używać pętli for (jeszcze lepiej foreach) zamiast while żeby ograniczyć zasięg zmiennych, a jeszcze lepiej małych metod
