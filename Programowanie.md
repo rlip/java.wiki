@@ -7,4 +7,4 @@
 - Używać typów prostych zamiast typów opakowanych wszędzie tam gdzie jest to możliwe. Typy proste są mniej skomplikowane i szybsze.
 - Unikać typu String, gdy istnieją bardziej odpowiednie typy
 - Do łączenia używać StringBuilder zamiast plusa jeśli łączymy dużo zamiennych bo ma lepszą wydajność
-- deklarować zmienne jako  interfejs wtedy będą bardziej elastyczne a jak się nie da to jak najeyzsza klasa, która ma wszystko co potrzebujemy (wyjątek klasy z wartościami np. String i jak są częścią modelu używającego klas)
+- deklarować zmienne jako  interfejs wtedy będą bardziej elastyczne a jak się nie da to jak najwyższa klasa, która ma wszystko co potrzebujemy (wyjątek klasy z wartościami np. String i jak są częścią modelu używającego klas)
