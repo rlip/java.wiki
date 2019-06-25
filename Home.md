@@ -165,7 +165,29 @@ cfuture1.thenCombine(cfuture2, new BiFunction<Long, Long, Object>() { // przyjmu
 synchronized public void increase() // dostęp do tej funkcji ma tylko 1 wątek na raz, można też tak jako blok w jakieś fukcji synchronized { ...
 i można też użyć zmiennych atomic
 ```
+volatile - nie zapewnia wzajemnego wykluczenia, ale gwarantuje, że każdy wątek odczytujący to pole będzie "widział" ostatnio zapisaną wartość
 
+***
+
+Metody, zawierające zmienne dostępne do wielu wątków trzeba albo synchronizować (zapis i odczyt):
+```java
+public class StopThread {
+    private sytatic boolean stopRequested;
+    private static synchroznized void requestStop() {
+        stopRequest = true;
+    }
+    private static synchronized boolean stopRequested(){
+        return stopRequested;
+    }
+}
+/////////////// tak można używać java.util.concurre.atomic
+
+private static final AtomicLong nextSerialNum = new AtomicLong();
+public static long generateSerialNumber() {
+     return nextSerialNum.getAndInclement();
+}
+
+```
 
 
 # JDBC
