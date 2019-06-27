@@ -22,4 +22,10 @@
         Response response = client.newCall(request).execute();
         System.out.println(response.body().string());
     }
+-----
+    <dependency>
+      <groupId>com.squareup.okhttp3</groupId>
+      <artifactId>okhttp</artifactId>
+      <version>3.11.0</version>
+    </dependency>
 ```
