@@ -11,7 +11,15 @@
 * .compare
 * .hashCode
 
-### Random, Math, Robot, Files 
+### Files 
+* .createFile
+* .createDirectory
+* .copy
+* .move
+* .readAllLines
+* .getFileAttributeView(Paths.get("C:/start/plik.txt"), BasicFileAttributeView.class);
+
+### Random, Math, Robot
 
 ### StringJoiner
 Lepszy od StringBuilder i StringBuffer bo można tak:
