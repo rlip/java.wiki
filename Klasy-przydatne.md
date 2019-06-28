@@ -11,6 +11,8 @@
 * .compare
 * .hashCode
 
+#Random, Math, Robot, Files 
+
 ### StringJoiner
 Lepszy od StringBuilder i StringBuffer bo można tak:
 ```java
