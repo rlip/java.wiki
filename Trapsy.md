@@ -75,5 +75,17 @@ Wynikiem będzie 1.0 bo używając znaku zapytania jako porównania kompilator z
         System.out.println("Wynik: "+number);
     }
 ```
+### URL -> URI
+Tu wynik może być różny bo metoda URL.equals porównuje idiki, lepiej używać klasy URI
+```java
+    public static void main(String args[]) throws MalformedURLException {
+        Set set = new HashSet();
+        set.add(new URL("http://wolnifarmerzy.com.pl"));
+        set.add(new URL("http://zagubionawyspa.com.pl"));
+        set.add(new URL("http://editor.javastart.pl"));
+        set.add(new URL("http://google.pl"));
 
+        System.out.println("Size: "+set.size());
+    }
+```
 
