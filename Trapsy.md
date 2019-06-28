@@ -63,6 +63,7 @@ public class Traps5 {
 }
 ```
 - wyrażenia warunkowe
+Wynikiem będzie 1.0 bo używając znaku zapytania jako porównania kompilator zmienia najpierw te liczby na typy proste, a potem zmienia na najogólniejszy dla obu czyli int na double
 ```java
     public static void main(String args[]) {
         Random rand = new Random();
@@ -73,6 +74,6 @@ public class Traps5 {
 
         System.out.println("Wynik: "+number);
     }
-
-Wynikiem będzie 1.0 bo używając znaku zapytania jako porównania kompilator zmienia najpierw te liczby na typy proste, a potem zmienia na najogólniejszy dla obu czyli int na double
 ```
+
+
