@@ -1,4 +1,4 @@
-- Porównywanie stringów
+### Porównywanie stringów
 
 ```java
     public static void main(String args[]){
@@ -14,7 +14,7 @@
     }
 ```
 
-- Przekazywanie obiektów
+### Przekazywanie obiektów
 ```java
 //Pomimo tego że final, to coś w środku można zmienić!
 
@@ -62,7 +62,7 @@ public class Traps5 {
 //
 }
 ```
-- wyrażenia warunkowe
+### Wyrażenia warunkowe
 
 Wynikiem będzie 1.0 bo używając znaku zapytania jako porównania kompilator zmienia najpierw te liczby na typy proste, a potem zmienia na najogólniejszy dla obu czyli int na double
 ```java
