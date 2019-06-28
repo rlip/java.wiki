@@ -1,11 +1,18 @@
 ### Arrays
-* asList
-* binarySearch - wyszukuje parametr param w podanej tablicy array[]
-* equals - porównuje dwie tablice dowolnych typów
-* fill - wypełnia tablicę wartością w pętli
+* .asList
+* .binarySearch - wyszukuje parametr param w podanej tablicy array[]
+* .equals - porównuje dwie tablice dowolnych typów
+* .fill - wypełnia tablicę wartością w pętli
+
+### Objects
+* .equals(o1, o2); // lepsze porównanie, bo z nullem
+* .toString(o) // lepsze bo zwróci stringa null, a nie wyrzuci NullPointerException
+* .deepEquals
+* .compare
+* .hashCode
 
 ### StringJoiner
-Lepszy StringBuilder i StringBuffer
+Lepszy od StringBuilder i StringBuffer bo można tak:
 ```java
 public class StringConcat {
     public static void main(String[] args) {
@@ -29,6 +36,5 @@ public class StringConcat3 {
         System.out.println(allNames);
     }
 }
-
 ```
 String.join(CharSequence delimiter, Iterable<? extends CharSequence> elements) - przyjmuje separator, a drugim argumentem jest obiekt implementujący interfejs Iterable, czyli np. dowolna kolekcja lub tablica Stringów
