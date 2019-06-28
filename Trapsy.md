@@ -15,9 +15,8 @@
 ```
 
 ### Przekazywanie obiektów
+Pomimo tego że final, to coś w środku można zmienić! (-1 -1 -2 -2)
 ```java
-//Pomimo tego że final, to coś w środku można zmienić!
-
 class Zmienna {
     Zmienna(int x) {
         this.x = x;
