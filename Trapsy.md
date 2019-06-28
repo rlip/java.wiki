@@ -4,13 +4,13 @@
     public static void main(String args[]){
         String s1 = "Ala";
         String s2 = "Ala";
-        System.out.println(s1==s2);
-        System.out.println(s1.equals(s2));
+        System.out.println(s1==s2); //wirtualna M.J. alokuje te same testy w tym samym miejscu pamięci, więc true
+        System.out.println(s1.equals(s2)); //zwykłe porównanie wartości
 
         String s3 = s1;
         String s4 = new String("Ala");
-        System.out.println(s3==s4);
-        System.out.println(s3.equals(s4));
+        System.out.println(s3==s4); // false, bo new wymusza nowy obiekt, w innym miejscu pamięci
+        System.out.println(s3.equals(s4)); //zwykłe porównanie wartości
     }
 ```
 
