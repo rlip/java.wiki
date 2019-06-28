@@ -75,6 +75,17 @@ Wynikiem będzie 1.0 bo używając znaku zapytania jako porównania kompilator z
         System.out.println("Wynik: "+number);
     }
 ```
+### double
+Wynik to 0.8999999999999999, można zrobić System.out.printf("%.2f%n", x - y); lub użyć BigDecimal
+```java
+public class JavaTraps004 {
+	public static void main(String args[]) {
+		double x = 2.0;
+		double y = 1.1;
+		System.out.println(x-y);
+	}
+}
+```
 ### URL -> URI
 Tu wynik może być różny bo metoda URL.equals porównuje idiki, lepiej używać klasy URI
 ```java
