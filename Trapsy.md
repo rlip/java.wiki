@@ -75,6 +75,30 @@ Wynikiem będzie 1.0 bo używając znaku zapytania jako porównania kompilator z
         System.out.println("Wynik: "+number);
     }
 ```
+### Zagadka operatora private
+
+Wyświetli 2 razy true, bo w obrębie klasy możesz się odwoływać do pól prywatnych innej instancji tej samej klasy
+``` java
+public class Prywatka {
+	private int x = 0;
+
+	public Prywatka(int x) {
+		this.x = x;
+	}
+
+	public boolean equal(Prywatka p) {
+		return this.x == p.x;
+	}
+
+	public static void main(String[] args) {
+		Prywatka a = new Prywatka(1);
+		Prywatka b = new Prywatka(1);
+
+		System.out.print(a.equal(b)+" ");
+		System.out.print(a.x == b.x);
+	}
+}
+```
 ### double
 Wynik to 0.8999999999999999, można zrobić System.out.printf("%.2f%n", x - y); lub użyć BigDecimal
 ```java
