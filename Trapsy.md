@@ -61,6 +61,18 @@ public class Traps5 {
 //
 }
 ```
+### Kopiowanie obiektów
+``` java
+        Punkt punkt1 = new Punkt(10, 10);
+        Punkt punkt2 = punkt1;
+        Punkt punkt3 = new Punkt(10, 10);
+        boolean porownanie1 = punkt1==punkt2;
+        boolean porownanie2 = punkt1==punkt3;
+
+        System.out.println("Porownanie1: "+porownanie1); //true
+        System.out.println("Porownanie2: "+porownanie2); //false
+```
+
 ### Wyrażenia warunkowe
 
 Wynikiem będzie 1.0 bo używając znaku zapytania jako porównania kompilator zmienia najpierw te liczby na typy proste, a potem zmienia na najogólniejszy dla obu czyli int na double
