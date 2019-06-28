@@ -21,7 +21,6 @@ class Zmienna {
     Zmienna(int x) {
         this.x = x;
     }
-
     public int x;
 }
 
@@ -30,11 +29,9 @@ public class Traps5 {
         z.x = -1;  // z wskazuje na ten sam obiekt co ten wywołany więc może mu to zmienić
         z = null; // to nie zmieni obiektu a czy b, parametry są przekazywane przez wartość więc z to co innego
     }
-
     static void metoda2(final Zmienna z) {
         z.x = -2;
     }
-
     public static void main(String[] args) {
         Zmienna a = new Zmienna(1);
         final Zmienna b = new Zmienna(2);
@@ -56,9 +53,6 @@ public class Traps5 {
         metoda2(d);
         System.out.print(d.x + " ");
     }
-
-   
-//
 }
 ```
 ### Kopiowanie obiektów
@@ -72,6 +66,7 @@ public class Traps5 {
         System.out.println("Porownanie1: "+porownanie1); //true
         System.out.println("Porownanie2: "+porownanie2); //false
 ```
+Można używać funkcji clone, ale tu trzeba uważać, że standardowo kopiuje ona tylko typy proste, a do pozostałych **przepisuje referencje**. Żeby wszystko skopiować trzeba w każdej klacie zawierającej jakieś obiekty nie proste nadpisać clonable i w niej skopiować te obiekty. Ale najlepiej nie używać clonable, tylko konstruktorów kopiących czy bardziej zaawansowanych klas.
 
 ### Wyrażenia warunkowe
 
