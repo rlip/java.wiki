@@ -133,7 +133,7 @@ LinkedList<String>();
 ``` java  
 HashSet - szybki, ale bez kolejności
 LinkedHashSet - zapamiętuje kolejność
-TreeSet - w kolejności naturalnej 
+TreeSet - w kolejności naturalnej  (interfejs Comparable)
 ```
 - Mapy - mapa 2 parametrów
 ``` java  
