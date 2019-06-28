@@ -9,6 +9,7 @@
 - [Testy](#Testy)
 - [JDBC](#JDBC)
 - [Moduły](#Moduły)
+- [Zadanie](#Zadanie)
 
 # Skróty
 ```
@@ -346,4 +347,20 @@ public class Favorites {
       return type.cast(favorites.get(type));
    }
 }
+```
+# Zadanie
+```java
+        BufferedReader reader =
+                new BufferedReader(new InputStreamReader(System.in));
+        System.out.println("Podaj 3 słowa:");
+        List<String> words = new ArrayList<>();
+        words.add(reader.readLine());
+        words.add(reader.readLine());
+        words.add(reader.readLine());
+        System.out.println(words);
+        words.sort(Comparator.comparing(String::toString));
+        System.out.println(words);
+        words.stream().sorted(Comparator.comparing(String::length).reversed()).forEach(System.out::println);
+        words.sort(Comparator.comparing(String::length).reversed());
+        System.out.println(words);
 ```
