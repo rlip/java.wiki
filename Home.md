@@ -123,6 +123,10 @@ Kaskadowanie operacji na encjach oznacza, że jeśli wykonamy konkretną operacj
     @Transient - nie będzie w bazie
     @Embedded - dla wygody w innej klasie, będzie w tej samej tabeli
     @Column(name = "Opis") // zmiana nazwy kolumny, można tak też inne rzeczy
+
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
+    @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_training"), inverseJoinColumns = @JoinColumn(name="id_employee"))
+    private List<Employee> employees;
 ```
 ### Inne:
 ``` java    
