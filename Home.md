@@ -91,15 +91,16 @@ EAGER – obiekty powiązane z użyciem tego FetchType będą automatycznie wyci
 LAZY – obiekty z FetchType.LAZY nie będą pobierane od razu razem z obiektem bazowym, a dopiero wtedy, gdy ich zażądamy.
 @OneToMany i @ManyToMany mają domyślnie FetchType.LAZY, to jednak @OneToOne i @ManyToOne mają domyślnie zdefiniowany FetchType.EAGER
 
-Cascade
+### Cascade
+
 Kaskadowanie operacji na encjach oznacza, że jeśli wykonamy konkretną operację na obiekcie to obiekty powiązane relacją też zostaną poddane tej operacji. Jeśli chcemy je włączyć, podajemy do argumentu cascade enum CascadeType, który przyjmuje wartości:
 
-**PERSIST **– kaskada przy metodzie persist(), czyli zapisywaniu nowego obiektu w bazie
+**PERSIST ** – kaskada przy metodzie persist(), czyli zapisywaniu nowego obiektu w bazie
 **MERGE** – kaskada przy metodzie merge(), czyli modyfikowaniu obiektu już istniejącego w bazie
-**REMOVE **– kaskada przy metodzie remove(), czyli usuwaniu obiektu z bazy
-**DETACH **– kaskada przy metodzie detach(), która wyrzuca dany obiekt z puli obiektów oczekujących na zapisanie w bazie
-**REFRESH **– kaskada przy metodzie refresh(), służącej do ponownego załadowywania obiektów z bazy
-**ALL **– kaskada dla wszystkich powyższych operacji
+**REMOVE ** – kaskada przy metodzie remove(), czyli usuwaniu obiektu z bazy
+**DETACH ** – kaskada przy metodzie detach(), która wyrzuca dany obiekt z puli obiektów oczekujących na zapisanie w bazie
+**REFRESH ** – kaskada przy metodzie refresh(), służącej do ponownego załadowywania obiektów z bazy
+**ALL ** – kaskada dla wszystkich powyższych operacji
 
 @JsonIgnore - dla jednej strony, żeby nie było nieskończonych pętli
 
