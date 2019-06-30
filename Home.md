@@ -87,8 +87,8 @@ public String getKnight(@RequestParam("id") Integer id, Model model) { // jeśli
 ### Fetch
 Argument fetch określa sposób, w jaki powiązane obiekty są pobierane z bazy. Przyjmuje enum FetchType, który ma dwie wartości:
 
-EAGER – obiekty powiązane z użyciem tego FetchType będą automatycznie wyciągane z bazy przez Hibernate, przy wczytaniu obiektu bazowego
-LAZY – obiekty z FetchType.LAZY nie będą pobierane od razu razem z obiektem bazowym, a dopiero wtedy, gdy ich zażądamy.
+* **EAGER** – obiekty powiązane z użyciem tego FetchType będą automatycznie wyciągane z bazy przez Hibernate, przy wczytaniu obiektu bazowego
+* **LAZY** – obiekty z FetchType.LAZY nie będą pobierane od razu razem z obiektem bazowym, a dopiero wtedy, gdy ich zażądamy.
 @OneToMany i @ManyToMany mają domyślnie FetchType.LAZY, to jednak @OneToOne i @ManyToOne mają domyślnie zdefiniowany FetchType.EAGER
 
 ### Cascade
