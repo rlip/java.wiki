@@ -111,6 +111,35 @@ Kaskadowanie operacji na encjach oznacza, że jeśli wykonamy konkretną operacj
     EntityManager entityManager = factory.createEntityManager();
 ```
 
+```java
+Company:
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+    @JoinColumn(name="id_company_detail")
+    private CompanyDetail companyDetail;
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "company", cascade = {CascadeType.PERSIST, CascadeType.DETACH, CascadeType.MERGE, CascadeType.REFRESH})
+    private List<Property> properties;
+
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name="id_company")
+    private Set<Department> departments;
+
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
+    @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_employee"), inverseJoinColumns = @JoinColumn(name="id_training"))
+    private List<Employee> employee;
+--------------------------
+Property
+    @ManyToOne
+    @JoinColumn(name="id_company")
+    private Company company;
+--------------------------
+Traning
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
+    @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_training"), inverseJoinColumns = @JoinColumn(name="id_employee"))
+    private List<Employee> employees;
+```
+
+
 ### Encje:    
 
 ``` java
