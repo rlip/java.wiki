@@ -70,6 +70,8 @@ dzieki temu jak mamy więcej beenów o takiej samej klasie to wstrzykujemy bean 
 @EnableScheduling - to nad klasą główną
 @Scheduled(fixedDelay = 1000) i to nad jakąś metodą pozwoli na wykonywanie tej metody co sekundę, fixRate - czas liczony od momentu uruchomienia, initialDelay - opóźnienie
 
+@Bean(name="lonelyHeartsClubBand")public CompactDisc sgtPeppers() {return new SgtPeppers();} // to w konfiguracji tworzy komponent
+
 ```    
 ### WEB:
 ``` java
