@@ -39,6 +39,32 @@ Guava - duuużo rzeczy
 Apache commons
 ```
 
+#Cache
+https://www.baeldung.com/spring-cache-tutorial, trzeba wączyc potem
+```java
+@Cacheable({"addresses", "directory"}) - sprawdza czy cos jest w cachu
+
+@CacheEvict(value="addresses", allEntries=true) - usuwa z cachu
+
+@CachePut(value="addresses") - zawsze dodaje i uaktualnia
+------------
+
+@Caching(evict = { 
+  @CacheEvict("addresses"), 
+  @CacheEvict(value="directory", key="#customer.name") })
+
+------------
+
+With the @CacheConfig annotation, you can streamline some of the cache configuration into a single place 
+– at the class level – so that you don't have to declare things multiple times:
+
+@CacheConfig(cacheNames={"addresses"})
+public class CustomerDataService {
+ 
+    @Cacheable
+    public String getAddress(Customer customer) {...}
+```
+można jeszcze użyć warunków: condition, unless
 # Spring
 ``` java
 @Component - przed nazwą klasy - które klasy mają być zainicjowane przez Springa
