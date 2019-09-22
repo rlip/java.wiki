@@ -42,7 +42,7 @@ Apache commons
 #Cache
 https://www.baeldung.com/spring-cache-tutorial, trzeba wączyc potem
 ```java
-@Cacheable({"addresses", "directory"}) - sprawdza czy cos jest w cachu
+@Cacheable({"addresses", "directory"}) - jak jest coś w cachu to bierze z cacha, jak nie to dodaje
 
 @CacheEvict(value="addresses", allEntries=true) - usuwa z cachu
 
