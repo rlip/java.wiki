@@ -1,4 +1,10 @@
 # Klasy i interfejsy
+### Interfejsy
+Wszystkie metody są publiczne. Poza zwykłymi metodami w interfejsie mogą się znajdować:
+* metody domyślne,
+* metody statyczne,
+* stałe.
+
 ### Dostępność
 - trzeba tworzyć możliwie mało dostępne klasy lub składniki
 - oprócz publicznych pól statycznych typu final klasy publiczne nie powinny posiadać pól publicznych
