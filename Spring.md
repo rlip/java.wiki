@@ -1,0 +1,1 @@
+1. Można w konfigu deklarować coś jako aspekt co podłączy się pod jakąś funkcję i wywoła przed albo po niej (s.35)
