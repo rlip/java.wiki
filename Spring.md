@@ -31,7 +31,7 @@ Ustawia się za pomocą @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE) stasowan
 - Request (żądanie) — w aplikacji internetowej jedna instancja obiektu utworzona
 dla każdego żądania.
 
-jak używamy session lub request to trzeba użyć proxy by można te pole tym zainicjalizować przy starcie kontentu, zanim jest sesja czy request
+jak używamy session lub request to trzeba użyć proxy by można te pole tym zainicjalizować przy starcie kontentu, zanim jest sesja czy request s103
 ```java
 @Component
 @Scope(
