@@ -48,3 +48,22 @@ this.shoppingCart = shoppingCart;
 ...
 }
 ```
+### Wiązanie właściwości
+```java
+@Configuration
+@PropertySource("classpath:/com/soundsystem/app.properties")  //deklaracja źródła właściwości
+public class ExpressiveConfig {
+
+@Autowired
+Environment env;
+
+@Bean
+public BlankDisc disc() {
+return new BlankDisc(
+env.getProperty("disc.title"),   // Pobieranie wartości właściwości
+env.getProperty("disc.artist"));
+}
+```
+
+
+
