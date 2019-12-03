@@ -22,3 +22,10 @@ public class PersistenceTest {
 - można użyć adnotacji warunkowej @Conditional(xxx.class) z klasą implementującą Condition posiadającą klasę matches, zwracającą true jak komponent ma zostać utworzony. s93
 
 - jeśli to nie wystarcza można tworzyć własne adnotacje będące kwalityfikatorami s103
+
+### Zasięg
+- Singleton — jedna instancja komponentu tworzona dla całej aplikacji;
+- Prototype (prototyp) — jedna instancja komponentu tworzona za każdym razem, gdy komponent jest wstrzykiwany lub pobierany z kontekstu aplikacji Springa;
+- Session (sesja) — w aplikacji internetowej jedna instancja obiektu utworzona dla każdej sesji;
+- Request (żądanie) — w aplikacji internetowej jedna instancja obiektu utworzona
+dla każdego żądania.
