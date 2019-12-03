@@ -30,3 +30,21 @@ Ustawia się za pomocą @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE) stasowan
 - Session (sesja) — w aplikacji internetowej jedna instancja obiektu utworzona dla każdej sesji;
 - Request (żądanie) — w aplikacji internetowej jedna instancja obiektu utworzona
 dla każdego żądania.
+
+jak używamy session lub request to trzeba użyć proxy by można te pole tym zainicjalizować przy starcie kontentu, zanim jest sesja czy request
+```java
+@Component
+@Scope(
+value=WebApplicationContext.SCOPE_SESSION,
+proxyMode=ScopedProxyMode.INTERFACES)        // lub ScopedProxyMode.TARGET_CLASS jeśli ShoppingCart  jest klasą
+public ShoppingCart cart() {
+-----------
+@Component
+public class StoreService {
+@Autowired
+public void setShoppingCart(ShoppingCart shoppingCart) {
+this.shoppingCart = shoppingCart;
+}
+...
+}
+```
