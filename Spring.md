@@ -24,7 +24,7 @@ public class PersistenceTest {
 - jeśli to nie wystarcza można tworzyć własne adnotacje będące kwalityfikatorami s103
 
 ### Zasięg
-Ustawia się za pomocą @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE) w komponentach
+Ustawia się za pomocą @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE) stasowanej z @Bean lub @Component
 - Singleton — jedna instancja komponentu tworzona dla całej aplikacji;
 - Prototype (prototyp) — jedna instancja komponentu tworzona za każdym razem, gdy komponent jest wstrzykiwany lub pobierany z kontekstu aplikacji Springa;
 - Session (sesja) — w aplikacji internetowej jedna instancja obiektu utworzona dla każdej sesji;
