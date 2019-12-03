@@ -1,7 +1,8 @@
 #### ------------ r1 ------------ 
 Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod jakąś funkcję i wywołać przed albo po niej s35
-#### ------------ r3 ------------ 
-Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze
+#### ------------ r3 ------------
+##### Profile 
+Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze. Ustawia się je jako spring.profiles.active lub spring.profiles.default na wiele sposobów s90
 ```
 @Configuration @Profile("dev")
 public class DevelopmentProfileConfig
