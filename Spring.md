@@ -12,3 +12,5 @@ W testach profil można tak ustawić:
 @ActiveProfiles("dev")
 public class PersistenceTest {
 ```
+W spring 4 można użyć adnotacji warunkowej @Conditional(xxx.class) z klasą implementującą Condition posiadającą klasę matches, zwracającą true jak komponent ma zostać utworzony   
+@Conditional(MagicExistsCondition.class)
