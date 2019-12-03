@@ -3,7 +3,12 @@ Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod 
 #### ------------ r3 ------------
 ##### Profile 
 Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze. Ustawia się je jako spring.profiles.active lub gdy nie ustawiona to spring.profiles.default na wiele sposobów s90. Może być aktywnych wile profili na raz.
-```
+```java
 @Configuration @Profile("dev")
 public class DevelopmentProfileConfig
+```
+W testach profil można tak ustawić:
+```java
+@ActiveProfiles("dev")
+public class PersistenceTest {
 ```
