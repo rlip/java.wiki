@@ -12,11 +12,13 @@ W testach profil można tak ustawić:
 @ActiveProfiles("dev")
 public class PersistenceTest {
 ```
-W spring 4 można użyć adnotacji warunkowej @Conditional(xxx.class) z klasą implementującą Condition posiadającą klasę matches, zwracającą true jak komponent ma zostać utworzony. s93
+
 
 ##### Usuwanie niejednoznaczności
 albo @Primary w konfigu
 
 albo @Qualifier("iceCream") pod @Autowired. iceCream to domyślny kwalifikator klasy IceCream, ale można (i nawet dobrze) tworzyć własne kwalifikatory też za pomocą tej samej adnotacji @Qualifier("iceCream") pod jedną z adnotacji komponentu np. @Component albo też w konfigu pod @Bean. 
+
+- można użyć adnotacji warunkowej @Conditional(xxx.class) z klasą implementującą Condition posiadającą klasę matches, zwracającą true jak komponent ma zostać utworzony. s93
 
 jeśli to nie wystarcza można tworzyć własne adnotacje będące kwalityfikatorami s103
