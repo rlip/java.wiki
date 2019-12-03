@@ -1,5 +1,3 @@
-### Aspekt
-Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod jakąś funkcję i wywołać przed albo po niej s35
 
 ### Profile 
 Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze. Ustawia się je jako spring.profiles.active lub gdy nie ustawiona to spring.profiles.default na wiele sposobów s90. Może być aktywnych wile profili na raz.
@@ -65,5 +63,12 @@ env.getProperty("disc.artist"));
 }
 ```
 
+### Aspekty
+Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod jakąś funkcję i wywołać przed albo po niej s35
 
+- Before — Funkcjonalność porady jest wykonywana przed wywołaniem metody z poradą.
+- After — Funkcjonalność porady jest wykonywana po zakończeniu działania metody z poradą, niezależnie od wyniku jej działania.
+- After-returning — Funkcjonalność porady jest wykonywana po prawidłowym zakończeniu metody z poradą.
+- After-throwing — Funkcjonalność porady jest wykonywana po zgłoszeniu wyjątku przez metodę z poradą.
+- Around — Porada realizuje tę samą funkcjonalność zarówno przed wywołaniem, jak i po zakończeniu metody z poradą. s121
 
