@@ -1,7 +1,7 @@
 #### ------------ r1 ------------ 
 Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod jakąś funkcję i wywołać przed albo po niej s35
 #### ------------ r3 ------------
-##### Profile 
+### Profile 
 Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze. Ustawia się je jako spring.profiles.active lub gdy nie ustawiona to spring.profiles.default na wiele sposobów s90. Może być aktywnych wile profili na raz.
 ```java
 @Configuration @Profile("dev")
@@ -14,7 +14,7 @@ public class PersistenceTest {
 ```
 
 
-##### Usuwanie niejednoznaczności
+### Usuwanie niejednoznaczności
 - albo @Primary w konfigu
 
 - albo @Qualifier("iceCream") pod @Autowired. iceCream to domyślny kwalifikator klasy IceCream, ale można (i nawet dobrze) tworzyć własne kwalifikatory też za pomocą tej samej adnotacji @Qualifier("iceCream") pod jedną z adnotacji komponentu np. @Component albo też w konfigu pod @Bean. 
