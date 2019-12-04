@@ -70,5 +70,5 @@ Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod 
 - After — Funkcjonalność porady jest wykonywana po zakończeniu działania metody z poradą, niezależnie od wyniku jej działania.
 - After-returning — Funkcjonalność porady jest wykonywana po prawidłowym zakończeniu metody z poradą.
 - After-throwing — Funkcjonalność porady jest wykonywana po zgłoszeniu wyjątku przez metodę z poradą.
-- Around — Porada realizuje tę samą funkcjonalność zarówno przed wywołaniem, jak i po zakończeniu metody z poradą. s121
+- Around — Porada realizuje tę samą funkcjonalność zarówno przed wywołaniem, jak i po zakończeniu metody z poradą. s121, s133
 
