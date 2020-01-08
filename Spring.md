@@ -1,3 +1,9 @@
+### Pobieranie REST
+```
+ResponseEntity<JakasKlasa> responseEntity = new RestTemplate().getForEntity(
+    "http://localhost:8000/jakisderwis/from{from}/to/{to}",
+    JakasKlasa.class,
+    mapaZFromITo );
 
 ### Profile 
 Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze. Ustawia się je jako spring.profiles.active lub gdy nie ustawiona to spring.profiles.default na wiele sposobów s90. Może być aktywnych wile profili na raz.
