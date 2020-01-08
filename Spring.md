@@ -4,6 +4,9 @@ ResponseEntity<JakasKlasa> responseEntity = new RestTemplate().getForEntity(
     "http://localhost:8000/jakiserwis/from{from}/to/{to}",
     JakasKlasa.class,
     mapaZFromITo );
+
+JakasKlasa someVariable = responseEntity.getBody();
+
 ```
 
 ### Profile 
