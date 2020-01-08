@@ -1,7 +1,7 @@
 ### Pobieranie REST
 ```java
 ResponseEntity<JakasKlasa> responseEntity = new RestTemplate().getForEntity(
-    "http://localhost:8000/jakisderwis/from{from}/to/{to}",
+    "http://localhost:8000/jakiserwis/from{from}/to/{to}",
     JakasKlasa.class,
     mapaZFromITo );
 ```
