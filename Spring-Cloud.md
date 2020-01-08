@@ -1,4 +1,5 @@
 # Spring Cloud Config
+https://cloud.spring.io/spring-cloud-config/reference/html/
 
 ### Server
 Przechowuje konfiguracje mikroserwisów i to dla różnych środowisk
