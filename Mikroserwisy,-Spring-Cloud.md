@@ -25,7 +25,7 @@ public class SpringCloudConfigServerApplication {
 ```
 
 ### Client
-Trzeba zrobić normalnie klasę do odczytu parametrów
+Trzeba zrobić normalnie klasę do odczytu parametrów, oraz:
 ```java
 spring.application.name=limits-service
 spring.cloud.config.uri=http://localhost:8888
