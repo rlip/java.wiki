@@ -146,7 +146,7 @@ public class ZuulLoggingFilter extends ZuulFilter {
 }
 ```
 ### Klient
-Jak używamy Feign proxy to można po prostu podać tam nazwę zuula: 
+Jak używamy Feign proxy to można po prostu podać w @FeignClient nazwę zuula: 
 ```java
 @FeignClient(name="netflix-zuul-api-gateway-server")
 @RibbonClient(name="currency-exchange-service")
