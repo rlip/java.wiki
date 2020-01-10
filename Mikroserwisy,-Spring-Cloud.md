@@ -146,12 +146,12 @@ public class ZuulLoggingFilter extends ZuulFilter {
 }
 ```
 ### Klient
-Jak używamy Feign proxy to można po prostu podać w @FeignClient nazwę zuula: 
+Jak używamy Feign proxy to trzeba podać w @FeignClient nazwę zuula, a w @GetMapping trzeba dodać nazwę serwisu przed urlem
 ```java
 @FeignClient(name="netflix-zuul-api-gateway-server")
 @RibbonClient(name="currency-exchange-service")
 public interface CurrencyExchangeServiceProxy {
-    @GetMapping("/currency-exchange/from/{from}/to/{to}")
+    @GetMapping("/currency-exchange-service/currency-exchange/from/{from}/to/{to}")
     CurrencyConversionBeen retrieveExchangeValue(@PathVariable String from, @PathVariable String to);
 }
 
