@@ -1,18 +1,3 @@
-# Odpytanie innych serwisów
-### Rest template
-```java
-        Map<String, String> uriVariables = new HashMap<>();
-        uriVariables.put("from", from);
-        uriVariables.put("to", to);
-
-        ResponseEntity<CurrencyConversionBeen> responseEntity = new RestTemplate().getForEntity(
-                "http://localhost:8000/currency-exchange/from/{from}/to/{to}",
-                CurrencyConversionBeen.class,
-                uriVariables);
-
-        CurrencyConversionBeen response = responseEntity.getBody();
-```
-
 # Spring Cloud Config
 https://cloud.spring.io/spring-cloud-config/reference/html/
 
@@ -71,4 +56,19 @@ public interface CurrencyExchangeServiceProxy {
 }
 ////
 currency-exchange-service.ribbon.listOfServers=http://localhost:8000,http://localhost:8001,http://localhost:8002
+```
+
+# Odpytanie innych serwisów
+### Rest template
+```java
+        Map<String, String> uriVariables = new HashMap<>();
+        uriVariables.put("from", from);
+        uriVariables.put("to", to);
+
+        ResponseEntity<CurrencyConversionBeen> responseEntity = new RestTemplate().getForEntity(
+                "http://localhost:8000/currency-exchange/from/{from}/to/{to}",
+                CurrencyConversionBeen.class,
+                uriVariables);
+
+        CurrencyConversionBeen response = responseEntity.getBody();
 ```
