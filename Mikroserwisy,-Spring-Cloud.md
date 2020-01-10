@@ -106,6 +106,45 @@ public class CurrencyConversionServiceApplication {
 
 ```
 
+# Netflix Zuul Api Gateway
+jak przez nią będa przechodzic wszystkie requesty to można tu sobie zrobic jakieś logowanie, autoryzację, itp
+
+### Server
+```java
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-netflix-zuul</artifactId>
+		</dependency>
+////
+@EnableZuulProxy
+@EnableDiscoveryClient
+@SpringBootApplication
+public class NetflixZuulApiGatewayServerApplication {
+////
+@Component
+public class ZuulLoggingFilter extends ZuulFilter {
+    private Logger logger = LoggerFactory.getLogger(this.getClass());
+    @Override
+    public String filterType() {
+        return "pre"; //"pre","post","error"
+    }
+    @Override
+    public int filterOrder() {
+        return 1;
+    }
+    @Override
+    public boolean shouldFilter() {
+        return true;
+    }
+    @Override
+    public Object run()  {
+        HttpServletRequest request = RequestContext.getCurrentContext().getRequest();
+        logger.info("request -> {} request uri -> {}", request, request.getRequestURI());
+        return null;
+    }
+}
+```
+
 # Odpytanie innych serwisów
 ### Rest template
 ```java
