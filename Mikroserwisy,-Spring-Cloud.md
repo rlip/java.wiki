@@ -110,6 +110,7 @@ public class CurrencyConversionServiceApplication {
 jak przez nią będa przechodzic wszystkie requesty to można tu sobie zrobic jakieś logowanie, autoryzację, itp
 
 ### Server
+można wywołać go przez http://localhost:8761/{nazwa_serwisu}/{url_serwisu}
 ```java
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
