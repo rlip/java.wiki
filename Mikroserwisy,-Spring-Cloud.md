@@ -69,4 +69,6 @@ public interface CurrencyExchangeServiceProxy {
     @GetMapping("/currency-exchange/from/{from}/to/{to}")
     CurrencyConversionBeen retrieveExchangeValue(@PathVariable String from, @PathVariable String to);
 }
+////
+currency-exchange-service.ribbon.listOfServers=http://localhost:8000,http://localhost:8001,http://localhost:8002
 ```
