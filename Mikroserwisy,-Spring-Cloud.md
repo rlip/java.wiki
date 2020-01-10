@@ -9,14 +9,34 @@ Potrzebny jest:
 - spring.appication.name, server.port i spring.cloud.config.server.git.url
 - @EnableConfigServer przy @SpringBootApplication
 - zapisujemy w gicie nasze propertisy, domyślne + osobno dla każdego środowiska
+```java
+spring.application.name=spring-cloud-config-server
+server.port=8888
+spring.cloud.config.server.git.uri=file://C:/p/spring-microservices/git-localconfig-repo
+////
+@EnableConfigServer
+@SpringBootApplication
+public class SpringCloudConfigServerApplication {
+////
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-config-server</artifactId>
+		</dependency>
+```
 
 ### Client
-Potrzebny jest cloud client
-zamiast application.properties można użyć bootstrap.properties i tam
-spring.application.nane
-spring.cloud.config.url
-spring.profiles.active  // które środowisko, można też z parametru uruchomienia jara to ustawić
+Trzeba zrobić normalnie klasę do odczytu parametrów
+```java
+spring.application.name=limits-service
+spring.cloud.config.uri=http://localhost:8888
+spring.profiles.active=dev
+///
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-config</artifactId>
+		</dependency>
 
+```
 # Feign proxy
 Zrobienie feign proxy zamiast rest template 
 ```java
