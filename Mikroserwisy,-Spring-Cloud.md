@@ -32,4 +32,25 @@ spring.application.nane
 spring.cloud.config.url
 spring.profiles.active  // które środowisko, można też z parametru uruchomienia jara to ustawić
 
+# Spring Cloud Netflix
+Zrobienie feign proxy zamiast rest template 
+```java
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-feign</artifactId>
+			<version>1.4.7.RELEASE</version>
+		</dependency>
+///////
+@FeignClient(name="currency-exchange-service", url="localhost:8000")
+public interface CurrencyExchangeServiceProxy {
+    @GetMapping("/currency-exchange/from/{from}/to/{to}")
+    CurrencyConversionBeen retrieveExchangeValue(@PathVariable String from, @PathVariable String to);
+}
+//////
 
+  @Autowired
+    CurrencyExchangeServiceProxy currencyExchangeServiceProxy;
+----- i w metodzie:
+    CurrencyConversionBeen response = currencyExchangeServiceProxy.retrieveExchangeValue(from, to);
+//////
+```
