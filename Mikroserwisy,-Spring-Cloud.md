@@ -50,7 +50,7 @@ public interface CurrencyExchangeServiceProxy {
 
   @Autowired
     CurrencyExchangeServiceProxy currencyExchangeServiceProxy;
------ i w metodzie:
+   // i w metodzie:
     CurrencyConversionBeen response = currencyExchangeServiceProxy.retrieveExchangeValue(from, to);
 //////
 ```
