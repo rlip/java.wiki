@@ -58,6 +58,34 @@ public interface CurrencyExchangeServiceProxy {
 currency-exchange-service.ribbon.listOfServers=http://localhost:8000,http://localhost:8001,http://localhost:8002
 ```
 
+# Eureka Name Server
+### Server
+```java
+spring.application.name=netflix-eureka-naming-server
+server.port=8761
+eureka.client.register-with-eureka=false
+eureka.client.fetch-registry=false
+////
+@EnableEurekaServer
+@SpringBootApplication
+public class NetflixEurekaNamingServerApplication {
+```
+### Klienci
+```java
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-eureka</artifactId>
+			<version>1.4.7.RELEASE</version>
+		</dependency>
+/////
+eureka.client.service-url.default-zone=http://localhost:8761
+/////
+@EnableDiscoveryClient
+@SpringBootApplication
+public class CurrencyConversionServiceApplication {
+
+```
+
 # Odpytanie innych serwisów
 ### Rest template
 ```java
