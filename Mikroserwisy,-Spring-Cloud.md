@@ -105,6 +105,10 @@ eureka.client.service-url.default-zone=http://localhost:8761
 public class CurrencyConversionServiceApplication {
 
 ```
+Tak mi coś nie działa jak wyrejestrowanie serwisu po jego zatrzymaniu ale jak dodałem eureka.server.enableSelfPreservation=false to zaczęło działać
+
+
+
 
 # Netflix Zuul Api Gateway
 jak przez nią będa przechodzic wszystkie requesty to można tu sobie zrobic jakieś logowanie, autoryzację, itp
@@ -155,6 +159,28 @@ public interface CurrencyExchangeServiceProxy {
     CurrencyConversionBeen retrieveExchangeValue(@PathVariable String from, @PathVariable String to);
 }
 
+```
+
+# Spring Cloud Sleuth - nadawanie indentyfikatorów requestom
+W wersji co miałem wystarczyło dodać coś takiego, żeby requesty miały id
+```java
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-sleuth</artifactId>
+            <version>${spring-cloud-sleuth.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+<dependencies>
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-sleuth</artifactId>
+    </dependency>
+</dependencies>
 ```
 
 
