@@ -182,7 +182,23 @@ W wersji co miałem wystarczyło dodać coś takiego, żeby requesty miały id
     </dependency>
 </dependencies>
 ```
+# Actuator
+Dużo różnych narzedzi monitorujących
+```java
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+```
 
+# Hal Browser
+Przeglądarka requestów REST - standardowo dostępna w głównej ścieżce
+```java
+		<dependency>
+			<groupId>org.springframework.data</groupId>
+			<artifactId>spring-data-rest-hal-browser</artifactId>
+		</dependency>
+```
 
 # Odpytanie innych serwisów
 ### Rest template
