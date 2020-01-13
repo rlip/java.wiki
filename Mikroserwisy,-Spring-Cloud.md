@@ -200,6 +200,26 @@ Przeglądarka requestów REST - standardowo dostępna w głównej ścieżce
 		</dependency>
 ```
 
+# Hystrics Fault Tolerance
+Można zrobić, że jak będzie jakieś runtime exception to zwróci jakieś domyślne wartości
+```java
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-hystrix</artifactId>
+			<version>1.4.7.RELEASE</version>
+		</dependency>
+////////////////
+    @GetMapping("/fault-tolerance-example")
+    @HystrixCommand(fallbackMethod = "fallbackRetrieveConfiguration")
+    public LimitConfiguration retrieveLimitConfigurations() {
+        throw new RuntimeException("Not available");
+    }
+
+    public LimitConfiguration fallbackRetrieveConfiguration() {
+        return new LimitConfiguration(9, 999);
+    }
+```
+
 # Odpytanie innych serwisów
 ### Rest template
 ```java
