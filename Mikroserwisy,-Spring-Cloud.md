@@ -1,20 +1,13 @@
 - [Spring Cloud Config](#spring-cloud-config)
-    + [Server](#server)
-    + [Client](#client)
 - [Feign proxy](#feign-proxy)
 - [Ribbon Load Balancer](#ribbon-load-balancer)
 - [Eureka Name Server](#eureka-name-server)
-    + [Server](#server-1)
-    + [Klienci](#klienci)
 - [Netflix Zuul Api Gateway](#netflix-zuul-api-gateway)
-    + [Server](#server-2)
-    + [Klient](#klient)
 - [Spring Cloud Sleuth - nadawanie indentyfikatorów requestom](#spring-cloud-sleuth---nadawanie-indentyfikator-w-requestom)
 - [Actuator](#actuator)
 - [Hal Browser](#hal-browser)
 - [Hystrics Fault Tolerance](#hystrics-fault-tolerance)
 - [Odpytanie innych serwisów](#odpytanie-innych-serwis-w)
-    + [Rest template](#rest-template)
 
 # Spring Cloud Config
 https://cloud.spring.io/spring-cloud-config/reference/html/
