@@ -10,7 +10,7 @@
 - [Odpytanie innych serwisów](#odpytanie-innych-serwis-w)
 - [Hateoas - linki w odpowiedzi json](#hateoas---linki-w-odpowiedzi-json)
 - [Swagger - dokumentacja](#swagger---dokumentacja)
-
+- [Filtrowanie](#Filtrowanie)
 # Spring Cloud Config
 https://cloud.spring.io/spring-cloud-config/reference/html/
 
