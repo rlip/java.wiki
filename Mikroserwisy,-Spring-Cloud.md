@@ -297,3 +297,39 @@ public class SwaggerConfig {
 }
 ```
 
+# Filtrowanie
+### Statyczne
+```java
+@JsonIgnoreProperties(value={"field1","field2"}) //nad encją
+@JsonIgnore   //nad zmienną
+```
+### Dynamiczne
+```java
+
+@JsonFilter("SomeBeanFilter") //nad encją
+
+/////////
+    @GetMapping("/filtering")
+    public MappingJacksonValue retrieveSomeBen() {
+        SomeBean someBean = new SomeBean("value1", "value2", "value3");
+        MappingJacksonValue mapping = new MappingJacksonValue(someBean);
+
+        SimpleBeanPropertyFilter filter = SimpleBeanPropertyFilter.filterOutAllExcept("field1", "field3");
+        FilterProvider filters = new SimpleFilterProvider().addFilter("SomeBeanFilter", filter);
+        mapping.setFilters(filters);
+        return mapping;
+    }
+
+    @GetMapping("/filtering-list")
+    public MappingJacksonValue retrieveListOSomeBen() {
+        List<SomeBean> list = Arrays.asList(
+                new SomeBean("value1", "value2", "value3"),
+                new SomeBean("value21", "value22", "value23")
+        );
+        MappingJacksonValue mapping = new MappingJacksonValue(list);
+        SimpleBeanPropertyFilter filter = SimpleBeanPropertyFilter.filterOutAllExcept("field1", "field3");
+        FilterProvider filters = new SimpleFilterProvider().addFilter("SomeBeanFilter", filter);
+        mapping.setFilters(filters);
+        return mapping;
+    }
+```
