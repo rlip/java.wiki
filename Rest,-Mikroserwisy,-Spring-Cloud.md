@@ -14,6 +14,7 @@
 - [Wersjonowanie](#Wersjonowanie)
 - [Basic Authentication](#Basic-Authentication)
 - [Exception Handling](#Exception-Handling)
+- [Walidacja](#Walidacja)
 
 # Spring Cloud Config
 https://cloud.spring.io/spring-cloud-config/reference/html/
@@ -432,4 +433,36 @@ public class ExceptionResponse {
         this.details = details;
     }
 ///getery, setery
+```
+# Walidacja
+```java
+	@PostMapping("/users")
+	public ResponseEntity<Object> createUser(@Valid @RequestBody User user){ //dodać @Valid
+/////
+public class User {
+	
+	@Size(min=2, message="Name should have at least 2 characters") //tak można dodać swoją wiadomość
+	private String name;
+
+	@Past
+	private Date birthDate;
+/////
+//tak można ustawić co ma być zwracane gdy m=będzie bład
+@ControllerAdvice  
+@RestController
+public class CustomizesResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
+
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+                MethodArgumentNotValidException ex, 
+                HttpHeaders headers, HttpStatus status,
+                WebRequest request
+        ) {
+        ExceptionResponse exceptionResponse = new ExceptionResponse(
+                new Date(),
+                "Validation Failed",
+                ex.getBindingResult().toString()
+        );
+        return new ResponseEntity<>(exceptionResponse, HttpStatus.BAD_REQUEST);
+    }
 ```
