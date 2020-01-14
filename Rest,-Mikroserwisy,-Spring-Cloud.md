@@ -437,11 +437,12 @@ public class ExceptionResponse {
 # Walidacja
 ```java
 	@PostMapping("/users")
-	public ResponseEntity<Object> createUser(@Valid @RequestBody User user){ //dodać @Valid
+//poniżej dodać @Valid
+	public ResponseEntity<Object> createUser(@Valid @RequestBody User user){ 
 /////
 public class User {
-	
-	@Size(min=2, message="Name should have at least 2 characters") //tak można dodać swoją wiadomość
+	//przez message - można dodać swoją wiadomość
+	@Size(min=2, message="Name should have at least 2 characters") 
 	private String name;
 
 	@Past
