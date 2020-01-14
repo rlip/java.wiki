@@ -16,12 +16,12 @@
 - [Exception Handling](#Exception-Handling)
 - [Walidacja](#Walidacja)
 
-* > 200 - success
-* > 404 - resource not found
-* > 400 - bad request
-* > 201 - created
-* > 401 - unauthoarized
-* > 500 - server error 
+`200 - success`
+`404 - resource not found`
+`400 - bad request`
+`201 - created`
+`401 - unauthoarized`
+`500 - server error `
 
 # Spring Cloud Config
 https://cloud.spring.io/spring-cloud-config/reference/html/
