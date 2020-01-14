@@ -13,6 +13,7 @@
 - [Filtrowanie](#Filtrowanie)
 - [Wersjonowanie](#Wersjonowanie)
 - [Basic Authentication](#Basic-Authentication)
+- [Exception Handling](#Exception-Handling)
 
 # Spring Cloud Config
 https://cloud.spring.io/spring-cloud-config/reference/html/
@@ -388,3 +389,15 @@ management.secutiry.enabled // to włacza auth w Actuatorze
 			<artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
 ```
+
+# Exception Handling
+```
+jak nie ma danego zasobu można zrobić np throw new CostamNotFofoundException("id = " + id)
+i adnotacjąc ustawić 404
+
+@ResponseStatus(HttpStatus.NOT_FOUND)
+public class CostamNotFofoundExceptionextends RuntimeException {
+    public UserNotFoundException(String message) {
+        super(message);
+    }
+}
