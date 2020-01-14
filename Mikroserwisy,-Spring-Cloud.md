@@ -11,6 +11,8 @@
 - [Hateoas - linki w odpowiedzi json](#hateoas---linki-w-odpowiedzi-json)
 - [Swagger - dokumentacja](#swagger---dokumentacja)
 - [Filtrowanie](#Filtrowanie)
+- [Wersjonowanie](#Wersjonowanie)
+
 # Spring Cloud Config
 https://cloud.spring.io/spring-cloud-config/reference/html/
 
@@ -332,4 +334,43 @@ public class SwaggerConfig {
         mapping.setFilters(filters);
         return mapping;
     }
+```
+# Wersjonowanie
+Te w adresie można cachować
+```java
+
+//    Można tak
+//    @GetMapping(value="/v1/person")
+//    @GetMapping(value="/v2/person")
+
+    /////Params -/person/param?version=1
+    @GetMapping(value="/person/param", params="version=1")
+    public PersonV1 paramV1() {
+        return new PersonV1("Bob Charlie");
+    }
+    @GetMapping(value="/person/param", params="version=2")
+    public PersonV2 paramV2() {
+        return new PersonV2(new Name("Bob", "Charlie"));
+    }
+
+    ////Headers - po prostu do hedera
+    @GetMapping(value="/person/header", headers="X-API-VERSION=1")
+    public PersonV1 headerV1() {
+        return new PersonV1("Bob Charlie");
+    }
+    @GetMapping(value="/person/header", headers="X-API-VERSION=2")
+    public PersonV2 headerV2() {
+        return new PersonV2(new Name("Bob", "Charlie"));
+    }
+
+    ////Produces - to do Accept Header
+    @GetMapping(value="/person/produces", produces="application/vnd.company.app-v1+json")
+    public PersonV1 producesV1() {
+        return new PersonV1("Bob Charlie");
+    }
+    @GetMapping(value="/person/produces",  produces="application/vnd.company.app-v2+json")
+    public PersonV2 producesV2() {
+        return new PersonV2(new Name("Bob", "Charlie"));
+    }
+
 ```
