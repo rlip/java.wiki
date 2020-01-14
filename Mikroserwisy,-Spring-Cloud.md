@@ -245,3 +245,25 @@ Można zrobić, że jak będzie jakieś runtime exception to zwróci jakieś dom
 
         CurrencyConversionBeen response = responseEntity.getBody();
 ```
+# Hateoas - linki w odpowiedzi json
+```java
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-hateoas</artifactId>
+		</dependency>
+//////////
+	@GetMapping("/users")
+	public List<User> retrieveAllUsers() {
+		return service.findAll();
+	}
+
+	@GetMapping("/users/{id}")
+	public Resource<User> retrieveUser(@PathVariable int id) {
+		User user = service.findOne(id);
+		Resource<User> resource = new Resource<>(user);
+		ControllerLinkBuilder linkTo = linkTo(methodOn(this.getClass()).retrieveAllUsers());
+		resource.add(linkTo.withRel("all-users"));
+		return resource;
+	}
+
+```
