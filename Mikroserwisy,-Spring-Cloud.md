@@ -267,3 +267,31 @@ Można zrobić, że jak będzie jakieś runtime exception to zwróci jakieś dom
 	}
 
 ```
+
+# Swagger - dokumentacja
+/swagger-ui.html   --html
+/v2/api-docs   --json
+
+```java
+		<dependency>
+			<groupId>io.springfox</groupId>
+			<artifactId>springfox-swagger2</artifactId>
+			<version>2.4.0</version>
+		</dependency>
+		<dependency>
+			<groupId>io.springfox</groupId>
+			<artifactId>springfox-swagger-ui</artifactId>
+			<version>2.4.0</version>
+		</dependency>
+/////////////
+@Configuration
+@EnableSwagger2
+public class SwaggerConfig {
+
+    @Bean
+    public Docket api() {
+        return new Docket(DocumentationType.SWAGGER_2);
+    }
+}
+```
+
