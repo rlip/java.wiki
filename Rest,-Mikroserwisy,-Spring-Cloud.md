@@ -12,6 +12,7 @@
 - [Swagger - dokumentacja](#swagger---dokumentacja)
 - [Filtrowanie](#Filtrowanie)
 - [Wersjonowanie](#Wersjonowanie)
+- [Basic Authentication](#Basic-Authentication)
 
 # Spring Cloud Config
 https://cloud.spring.io/spring-cloud-config/reference/html/
@@ -373,4 +374,17 @@ Te w adresie można cachować
         return new PersonV2(new Name("Bob", "Charlie"));
     }
 
+```
+# Basic Authentication
+standardowo po dodaniu dependecy spring security włacza się basic auth z loginem user i hasłem podawanym w konsoli, można to zmienić ustawiająć w propertisach:
+```java
+spring.security.user.name=username
+spring.security.user.password=123456
+
+management.secutiry.enabled // to włacza auth w Actuatorze
+///////
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
 ```
