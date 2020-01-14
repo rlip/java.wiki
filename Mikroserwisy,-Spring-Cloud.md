@@ -8,6 +8,8 @@
 - [Hal Browser](#hal-browser)
 - [Hystrics Fault Tolerance](#hystrics-fault-tolerance)
 - [Odpytanie innych serwisów](#odpytanie-innych-serwis-w)
+- [Hateoas - linki w odpowiedzi json](#hateoas---linki-w-odpowiedzi-json)
+- [Swagger - dokumentacja](#swagger---dokumentacja)
 
 # Spring Cloud Config
 https://cloud.spring.io/spring-cloud-config/reference/html/
