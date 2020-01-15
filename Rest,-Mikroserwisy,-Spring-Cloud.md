@@ -23,6 +23,9 @@
 201 - created
 401 - unauthoarized
 500 - server error 
+
+Consumer first
+Liczba mnoga
 ```
 
 # Spring Cloud Config
