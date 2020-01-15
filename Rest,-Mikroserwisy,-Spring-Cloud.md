@@ -25,7 +25,7 @@
 500 - server error 
 
 Consumer first
-Liczba mnoga
+Liczba mnoga w nazwach np. users
 ```
 
 # Spring Cloud Config
