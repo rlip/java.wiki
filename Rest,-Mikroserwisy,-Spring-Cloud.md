@@ -213,7 +213,7 @@ W wersji co miałem wystarczyło dodać coś takiego, żeby requesty miały id
 </dependencies>
 ```
 # Actuator
-Dużo różnych narzedzi monitorujących
+Dużo różnych narzedzi monitorujących. Dobrze uruchomić /actuator ze stron głównej przez Hal Browser
 ```java
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
