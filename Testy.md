@@ -113,7 +113,26 @@ dependencies {
     testCompile("org.junit.jupiter:junit-jupiter-api:5.4.2")
     testCompile "org.mockito:mockito-core:2.+"
 }
+----------------------------------------------------------------
+        //Given - setup
+        TodoService todoServiceMock = mock(TodoService.class);
+        List<String> todos = Arrays.asList("Learn Spring MCV", "Learn Spring", "Learn Dane");
+//        when(todoServiceMock.retrieveTodos("Dummy")).thenReturn(todos);  // to samo co niżej!
+        given(todoServiceMock.retrieveTodos("Dummy")).willReturn(todos);
+        TodoBusinessImpl todoBusiness = new TodoBusinessImpl(todoServiceMock);
+
+        //When - actual method
+        List<String> filteredTodos = todoBusiness.retrieveTodosRelatedToSpring("Dummy");
+
+        //Then - co się stało
+        assertEquals(filteredTodos.size(), 2); //to co niżej
+        assertThat(filteredTodos.size(), is(2));
+
+
 
  
 ```
 Powermock - rozszerzenie mokito, np. dodaje testowanie statycznych klas
+
+
+
