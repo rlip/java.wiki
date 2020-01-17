@@ -127,6 +127,14 @@ dependencies {
         //Then - co się stało
         assertEquals(filteredTodos.size(), 2); //to co niżej
         assertThat(filteredTodos.size(), is(2));
+
+        // metoda z takim argumentem została wykonana dowolną liczbę razy
+        verify(todoServiceMock).deleteTodo("Learn to Dane");
+        // metoda z takim argumentem została wykonana raz
+        verify(todoServiceMock, times(1)).deleteTodo("Learn to Dane");
+        // można też dać never(), atLeast()
+
+
 -----------------------
 		<dependency>
 			<groupId>junit</groupId>
