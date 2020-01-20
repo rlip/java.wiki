@@ -4,6 +4,7 @@
 @RepetedTest(100) - wykonuje się 100 razy
 @ParameterizedTest - zparametryzowany
 
+w junit4:
 @Mock - przed parametrem robi taką sztuczna klasę i przed klasą @RunWith(MockitoJUnitRunner.class)
 @Disabled("Not implemented yet") 
 @DisplayName("1 + 1 = 2") - zmieniana nazwa
