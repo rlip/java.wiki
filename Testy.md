@@ -1,5 +1,6 @@
 # Testy
 ``` java
+@SpringBootTest - przed klasą uruchamia kontekst springowy
 @Test - metoda jest testem
 @RepetedTest(100) - wykonuje się 100 razy
 @ParameterizedTest - zparametryzowany
