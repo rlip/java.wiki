@@ -130,6 +130,8 @@ dependencies {
 
         // metoda z takim argumentem została wykonana dowolną liczbę razy
         verify(todoServiceMock).deleteTodo("Learn to Dane");
+        //to samo co:
+        then(todoServiceMock).should().deleteTodo("Learn to Dane");
         // metoda z takim argumentem została wykonana raz
         verify(todoServiceMock, times(1)).deleteTodo("Learn to Dane");
         // można też dać never(), atLeast()
