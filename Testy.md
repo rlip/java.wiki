@@ -136,6 +136,9 @@ dependencies {
         verify(todoServiceMock, times(1)).deleteTodo("Learn to Dane");
         // można też dać never(), atLeast()
 
+        verify(todoServiceMock, never()).deleteTodo("Learn Spring"); //to samo co:
+        then(todoServiceMock).should(never()).deleteTodo("Learn Spring");
+
 
 -----------------------
 		<dependency>
