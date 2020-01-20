@@ -171,5 +171,23 @@ dependencies {
 ```
 Powermock - rozszerzenie mokito, np. dodaje testowanie statycznych klas
 
+# Hamcrest - dodaje trochę macherów
+
+```java
+       <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-library</artifactId>
+            <version>1.3</version>
+            <scope>test</scope>
+        </dependency>  
+---------
+import static org.hamcrest.Matchers.*; // tu można zobaczyć jakie są
+
+        assertThat(scores, hasSize(4));
+        assertThat(scores, hasItems(100, 101));
+        assertThat(scores, everyItem(greaterThan(90)));
+        assertThat(scores, everyItem(lessThan(200)));
+```
+
 
 
