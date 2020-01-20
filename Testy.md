@@ -23,6 +23,9 @@ public class TodoBusinessImpMockInjectTest {
     @InjectMocks
     TodoBusinessImpl todoBusinessImpl;
 
+    @Captor
+    ArgumentCaptor<String> stringArgumentCaptor;
+
     @Test
     public void testRetrieveTodosRelatedToSpring_usingAMock() {
 //        TodoService todoServiceMock = Mockito.mock(TodoService.class);
