@@ -1,4 +1,7 @@
 # Testy
+mock - tworzy z klasy makietę, nic w niej nie funkcjonuje, tylko do co sami ustawimy
+spy - wszystko działa jak w oryginale, możemy coś nadpisać
+
 ### junit5 + mockito
 ```java
 import org.junit.jupiter.api.Test;
