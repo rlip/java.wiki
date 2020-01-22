@@ -30,6 +30,8 @@ ctrl + y - delete line
 ```
 # Komendy
 ```
+ustawienie wersji: mvn versions:set -DnewVersion=x.y+1.0-SNAPSHOT
+
 C:\apache-maven-3.6.0-bin\apache-maven-3.6.0\bin\mvn package spring-boot:repackage
 ```
 # Biblioteki
