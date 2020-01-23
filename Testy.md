@@ -320,7 +320,8 @@ class CurrencyRateServiceUnitTestGroovy extends Specification {
 
     CurrencyRateServiceImpl currencyRateService = new CurrencyRateServiceImpl()
 
-    @Unroll  // z tym robi osobne testy i wstawia zmienne do nazwy, można też dodać nad klasą 
+    @Unroll  // z tym robi osobne testy i wstawia zmienne do nazwy, można też dodać nad klasą
+    //te zmienne w nawiasie poniżej nie sa obowiązkowe
     def "Given #ccode When getCurrencySuffixForCcode Then #expectedSuffix"(String ccode, String expectedSuffix) {
         expect:
         expectedSuffix == currencyRateService.getCurrencySuffixForCcode(ccode)
