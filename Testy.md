@@ -311,6 +311,11 @@ import static org.hamcrest.Matchers.*; // tu można zobaczyć jakie są
 
 # Groovy
 ```groovy
+when // zawsze ma być z then - tu wywołanie funkcji
+then // tu porównania
+
+expect // jak then, ale to może byc bez when
+
 class CurrencyRateServiceUnitTestGroovy extends Specification {
 
     CurrencyRateServiceImpl currencyRateService = new CurrencyRateServiceImpl()
@@ -320,34 +325,8 @@ class CurrencyRateServiceUnitTestGroovy extends Specification {
         String suffix = currencyRateService.getCurrencySuffixForCcode("0");
         then:
         suffix == ""
+        //wyjątek: thrown(MortgageSchedulerCodeBasedException)
     }
 
-    def "Given ccode8 When GetCurrencySuffixForCcode Then 7"() {
-        when:
-        String suffix = currencyRateService.getCurrencySuffixForCcode("8");
-        then:
-        suffix == "7"
-    }
-
-    def "Given CcodeNull When GetCurrencySuffixForCcode Then MortgageSchedulerCodeBasedException"() {
-        when:
-        currencyRateService.getCurrencySuffixForCcode(null)
-        then:
-        thrown(MortgageSchedulerCodeBasedException)
-    }
-
-    def "Given CcodeEmpty When GetCurrencySuffixForCcode Then MortgageSchedulerCodeBasedException"() {
-        when:
-        currencyRateService.getCurrencySuffixForCcode("")
-        then:
-        thrown(MortgageSchedulerCodeBasedException)
-    }
-
-    def "Given Ccode1 When GetCurrencySuffixForCcode Then MortgageSchedulerCodeBasedException"() {
-        when:
-        currencyRateService.getCurrencySuffixForCcode("1");
-        then:
-        thrown(MortgageSchedulerCodeBasedException)
-    }
 ```
 
