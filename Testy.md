@@ -309,5 +309,45 @@ import static org.hamcrest.Matchers.*; // tu można zobaczyć jakie są
         assertThat(scores, everyItem(lessThan(200)));
 ```
 
+# Groovy
+```groovy
+class CurrencyRateServiceUnitTestGroovy extends Specification {
 
+    CurrencyRateServiceImpl currencyRateService = new CurrencyRateServiceImpl()
+
+    def "Given ccode0 When getCurrencySuffixForCcode Then empty"() {
+        when:
+        String suffix = currencyRateService.getCurrencySuffixForCcode("0");
+        then:
+        suffix == ""
+    }
+
+    def "Given ccode8 When GetCurrencySuffixForCcode Then 7"() {
+        when:
+        String suffix = currencyRateService.getCurrencySuffixForCcode("8");
+        then:
+        suffix == "7"
+    }
+
+    def "Given CcodeNull When GetCurrencySuffixForCcode Then MortgageSchedulerCodeBasedException"() {
+        when:
+        currencyRateService.getCurrencySuffixForCcode(null)
+        then:
+        thrown(MortgageSchedulerCodeBasedException)
+    }
+
+    def "Given CcodeEmpty When GetCurrencySuffixForCcode Then MortgageSchedulerCodeBasedException"() {
+        when:
+        currencyRateService.getCurrencySuffixForCcode("")
+        then:
+        thrown(MortgageSchedulerCodeBasedException)
+    }
+
+    def "Given Ccode1 When GetCurrencySuffixForCcode Then MortgageSchedulerCodeBasedException"() {
+        when:
+        currencyRateService.getCurrencySuffixForCcode("1");
+        then:
+        thrown(MortgageSchedulerCodeBasedException)
+    }
+```
 
