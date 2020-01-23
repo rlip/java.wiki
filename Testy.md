@@ -320,12 +320,20 @@ class CurrencyRateServiceUnitTestGroovy extends Specification {
 
     CurrencyRateServiceImpl currencyRateService = new CurrencyRateServiceImpl()
 
-    def "Given ccode0 When getCurrencySuffixForCcode Then empty"() {
-        when:
-        String suffix = currencyRateService.getCurrencySuffixForCcode("0");
-        then:
-        suffix == ""
-        //wyjątek: thrown(MortgageSchedulerCodeBasedException)
+    @Unroll  // z tym robi osobne testy i wstawia zmienne do nazwy, można też dodać nad klasą 
+    def "Given #ccode When getCurrencySuffixForCcode Then #expectedSuffix"(String ccode, String expectedSuffix) {
+        expect:
+        expectedSuffix == currencyRateService.getCurrencySuffixForCcode(ccode)
+        where:
+//można tak:
+//        [ccode, expectedSuffix] << [['0',''], ['8', '7']]
+//albo tak:
+//        ccode << ['0', '8']
+//        expectedSuffix << ['', '7']
+//albo tak:
+        ccode || expectedSuffix
+          "0" || ""
+          "8" || "7"
     }
 
 ```
