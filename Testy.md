@@ -421,7 +421,7 @@ class PublisherSpec extends Specification {
     then:
     1 * sub1.receive("event") //wykonanie 1 raz
 
-    then:  //zachowuje kolejność
+    then:  //niepotrzebne, ale tak to zachowuje kolejność żę sub2 jest po sub1
     1 * sub2.receive("event")
   }
 
