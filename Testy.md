@@ -361,5 +361,24 @@ class DatabaseDrivenSpec extends Specification {
         [a, b, c] << sql.rows("select a, b, c from maxdata")
     }
 }
+//////////////////
+    @Unroll
+    def "#person.name is a #sex.toLowerCase() person"() {
+        expect:
+        person.sex == sex
+
+        where:
+        person                    || sex
+        new Person(name: "Fred")  || "Male"
+        new Person(name: "Wilma") || "Female"
+    }
+
+    static class Person {
+        String name
+
+        String getSex() {
+            name == "Fred" ? "Male" : "Female"
+        }
+    }
 ```
 
