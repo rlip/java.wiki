@@ -1,7 +1,12 @@
 # Testy
-mock - tworzy z klasy makietę, nic w niej nie funkcjonuje, tylko do co sami ustawimy
+
+stub - jeśli jedyną rzeczą które chcemy zrobić z daną klasą to zasymulować zwracanie czegoś dla jakieś funkcji
+
+mock - to co stub, ale ważne są interakcje, że taka metoda została wykonana odpowienią liczbe razy i może w prawidłowej kolejności
 
 spy - wszystko działa jak w oryginale, możemy coś nadpisać
+
+
 
 ### junit5 + mockito
 ```java
