@@ -431,7 +431,7 @@ class PublisherSpec extends Specification {
     pub.send("event2")
 
     then:
-    1 * sub2.receive("event1")
+    1 * sub2.receive("event1") //wykonanie 1 raz
     1 * sub2.receive("event2")
   }
 }
