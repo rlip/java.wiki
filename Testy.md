@@ -426,7 +426,9 @@ class PublisherSpec extends Specification {
   }
 
   def "can cope with misbehaving subscribers"() {
-    sub1.receive(_) >> { throw new Exception() }
+
+// podkreślenie to 1 pojeddyńczy argument dowolnego typu
+    sub1.receive(_) >> { throw new Exception() } 
 
     when:
     pub.send("event1")
