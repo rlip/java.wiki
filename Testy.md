@@ -419,7 +419,9 @@ class PublisherSpec extends Specification {
     pub.send("event")
 
     then:
-    1 * sub1.receive("event")
+    1 * sub1.receive("event") //wykonanie 1 raz
+
+    then:  //zachowuje kolejność
     1 * sub2.receive("event")
   }
 
