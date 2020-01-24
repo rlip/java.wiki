@@ -314,7 +314,8 @@ import static org.hamcrest.Matchers.*; // tu można zobaczyć jakie są
 when // zawsze ma być z then - tu wywołanie funkcji
 then // tu porównania
 
-expect // jak then, ale to może byc bez when
+expect // tu porównanie, po tym można dać where
+where // tu wypelnienie wartosciami
 
 class CurrencyRateServiceUnitTestGroovy extends Specification {
 
@@ -361,7 +362,7 @@ class DatabaseDrivenSpec extends Specification {
         [a, b, c] << sql.rows("select a, b, c from maxdata")
     }
 }
-//////////////////
+//////////////////////////////////////////////////////////
     @Unroll
     def "#person.name is a #sex.toLowerCase() person"() {
         expect:
