@@ -10,7 +10,7 @@ wiadomości są tom określony czas, np 2 tygodnie, nie można ich modyfikować
 
 **bokers** - to serwery, mają id - integer
 
-topic rozkłada się na brokery w taki sposób że partycje są w różnych borkerach (chyba że jest za mało serwerów)
+topic rozkłada się na brokery w taki sposób że partycje rozdzielone są na różne borkerach (chyba że jest za mało serwerów)
 
 -----------------------------
 
@@ -28,7 +28,11 @@ Są 3 możliwości zapisywania danych przez producerów:
 - acks=all - leader i ISR - wysyłają potwierdzenie (bez utraty danych)
 
 Producery mogą wysyłać wiadomości z key. Kafka gwarantuje, że wszystkie wiadomości z takim samym key trafiają na ta samą partycję np. truck_id - jeśli potrzebujemy kolejności
+
 -----------------------------
 **consumers** - czytają określony topic identyfikowany przez name.
 Dane w ramach jednej partycji czytane są w określonej kolejności.
+
+Mogą być w grupach. Każda grupa czyta z jednej partycji, a jeśli jest więcej consumerów niż partycji, to niektóre będą nieaktywne
+
 
