@@ -29,5 +29,6 @@ Są 3 możliwości zapisywania danych przez producerów:
 
 Producery mogą wysyłać wiadomości z key. Kafka gwarantuje, że wszystkie wiadomości z takim samym key trafiają na ta samą partycję np. truck_id - jeśli potrzebujemy kolejności
 -----------------------------
-#### consumers - czytają określony topic identyfikowany przez name. Dane w ramach jednej partycji czytane są w określonej kolejności.
+#### consumers - czytają określony topic identyfikowany przez name.
+Dane w ramach jednej partycji czytane są w określonej kolejności.
 
