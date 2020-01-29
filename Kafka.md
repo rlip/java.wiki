@@ -22,7 +22,10 @@ Jak Leader się zepsuje to jeden z ISR zostaje nowym leaderem, a jak poprzedni l
 
 -----------------------------
 producers - zapisują dane do topiców, automatycznie wiedzą do jakiego brokera i partycji zapisać, nie trzeba tego ustawiać
-
+Są 3 możliwości zapisywania danych przez producerów:
+- acks=0 - wysyła bez potwierdzenie - możliwa jest utrata danych
+- acks=1 - wysyła z potwierdzeniem - domyślne (ograniczona, ale możliwa utraty danych)
+- acks=all - leader i ISR - wysyłają potwierdzenie (bez utraty danych)
 
 
 
