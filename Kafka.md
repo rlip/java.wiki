@@ -18,6 +18,8 @@ replication (factor) - ustawia się na ile borkerów mają się bacupować party
 
 jest tylko 1 brocker, który jest liderem i może otrzymywać i przekazywć dane dla jednej partycji, a wszystkie pozostałe ISR (in-sync replica) tylko się synchronizują
 
+Jak Leader się zepsuje to jeden z ISR zostaje nowym leaderem, a jak poprzedni leader wstanie to próbuje zostać liderem z powrotem
+
 
 
 
