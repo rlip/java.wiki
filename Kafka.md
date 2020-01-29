@@ -33,6 +33,6 @@ Producery mogą wysyłać wiadomości z key. Kafka gwarantuje, że wszystkie wia
 **consumers** - czytają określony topic identyfikowany przez name.
 Dane w ramach jednej partycji czytane są w określonej kolejności.
 
-Mogą być w grupach. Każda grupa czyta z min. jednej partycji, a jeśli jest więcej consumerów niż partycji, to niektóre będą nieaktywne
+Mogą być w grupach. Każda consumer z grupy czyta z min. jednej partycji, a jeśli jest więcej consumerów w grupie niż partycji, to niektóre będą nieaktywne
 
 
