@@ -4,7 +4,7 @@
 * Dopóki jest stała liczba partycji to ten sam klucz będzie szedł na tą samą partycję 
 -----------------------------
 Komendy:
-```
+```java
 //nowy topic: 
 kafka-topics --zookeeper localhost:2181 --topic second_topic 
              --create --partitions 3 --replication-factor 1
@@ -18,6 +18,7 @@ kafka-topics --zookeeper localhost:2181 --topic first_topic --describe
 //dodanie wiadomości do kolejki
 kafka-console-producer --broker-list localhost:9092 --topic first_topic
 //można dodać jakiś paramter dodająć --producer-property acks=all
+//przypisujemy consumera do grupy dodając mu parametr  --group my-first-application
 
 //czytanie 
 kafka-console-consumer --bootstrap-server localhost:9092 --topic first_topic  
