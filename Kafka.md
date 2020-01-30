@@ -75,7 +75,7 @@ Kafka zapisuje offesty consumergroups w topicu: __customer_offsets Kiedy consume
 - pomaga w wyznaczeniu lidera, jak poprzedni padnie, 
 - wysyła notyfikacje
 - kafka nie może pracować bez zookeepera
-- defaultowo na pordukcji jest 3,5, albo 7 zookeeperów
+- defaultowo na produkcji jest 3,5, albo 7 zookeeperów
 - też jeden jest liderem - do niego kafka zapisuje, a z pozostałych tylko odczytuje,
 - producery i consumery nie zapisują ani nie czytają z zookeperów 
 - od wersji 0.10 nie przechowuję offsetów consumerów
