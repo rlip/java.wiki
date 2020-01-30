@@ -40,6 +40,7 @@ topic rozkłada się na brokery w taki sposób że partycje rozdzielone są na r
 jest tylko 1 brocker, który jest liderem i może otrzymywać i przekazywać dane dla jednej partycji, a wszystkie pozostałe ISR (in-sync replica) tylko się synchronizują
 
 Jak Leader się zepsuje to jeden z ISR zostaje nowym leaderem, a jak poprzedni leader wstanie to próbuje zostać liderem z powrotem
+
 ![](https://images.tinypic.pl/i/00997/bn8p5fq081qy.png)
 -----------------------------
 **Producers** - zapisują dane do topiców, automatycznie wiedzą do jakiego brokera i partycji zapisać, nie trzeba tego ustawiać
