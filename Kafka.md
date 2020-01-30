@@ -52,4 +52,4 @@ Zookeeper:
 - pomaga w wyznaczeniu lidera, jak poprzedni padnie, 
 - wysyła notyfikacje
 - kafka nie może pracować bez Zookeepera
-- defaultowo działa na serwerach nieparzystych
+- defaultowo na pordukcji jest 3,5, albo 7 zookeepersów
