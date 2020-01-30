@@ -53,3 +53,4 @@ Zookeeper:
 - wysyła notyfikacje
 - kafka nie może pracować bez Zookeepera
 - defaultowo na pordukcji jest 3,5, albo 7 zookeepersów
+- też jeden jest liderem - do niego się zapisuje, a z pozostałych tylko odczytuje
