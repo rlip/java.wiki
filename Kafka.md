@@ -1,4 +1,4 @@
-**topic** - temat jak gps_signal
+**topic** - temat jak np. gps_signal
 
 każdy topic może mieć ileśtam partycji
 
@@ -38,5 +38,5 @@ Mogą być w grupach. Każda consumer z grupy czyta z min. jednej partycji, a je
 -----------------------------
 Consumer Offsets
 
-Kafka zapisuje offesty consumergroups którego czytają i są w tepicu kafki: __customer_offsets
+Kafka zapisuje offesty consumergroups w topicu: __customer_offsets Kiedy consumer z grupy przetwarza dane otrzymane od Kafki powinien zapisać offesty tych danych w tym topicu - robione automatyczne
 
