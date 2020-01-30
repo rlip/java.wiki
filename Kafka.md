@@ -2,6 +2,7 @@
 * Consumery czytają wiadomości w kolejności w jakiej zostały zapisane w partycji
 * jeśli replication factor wynosi N to consumery i producery mogą tolerować n - 1 zepsutych brokerów, więc dobrze jakby wynosił 3
 * dopóki jest stała liczba partycji to ten sam klucz będzie szedł na tą samą partycję 
+![kafkadiag](https://images.tinypic.pl/i/00997/2o1ria6az0ps.png)
 -----------------------------
 **topic** - temat jak np. gps_signal
 
