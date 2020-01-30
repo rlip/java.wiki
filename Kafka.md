@@ -38,5 +38,5 @@ Mogą być w grupach. Każda consumer z grupy czyta z min. jednej partycji, a je
 -----------------------------
 Consumer Offsets
 
-Kafka zapisuje offesty consumergroups którego czytają
+Kafka zapisuje offesty consumergroups którego czytają i są w tepicu kafki: __customer_offsets
 
