@@ -24,7 +24,8 @@ każdy topic może mieć ileśtam partycji
 
 w każdej partycji są wiadomości mające swój topic
 
-wiadomości są tom określony czas, np 2 tygodnie, nie można ich modyfikować
+wiadomości są tam określony czas, np 2 tygodnie, nie można ich modyfikować
+
 ![](https://images.tinypic.pl/i/00997/fzf99njloiam.png)
 -----------------------------
 
