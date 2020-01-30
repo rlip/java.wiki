@@ -56,6 +56,7 @@ Producery mogą wysyłać wiadomości z key. Kafka gwarantuje, że wszystkie wia
 Dane w ramach jednej partycji czytane są w określonej kolejności.
 
 Mogą być w grupach. Każda consumer z grupy czyta z min. jednej partycji, a jeśli jest więcej consumerów w grupie niż partycji, to niektóre będą nieaktywne
+
 ![](https://images.tinypic.pl/i/00997/sudo32go7aw4.png)
 -----------------------------
 **Consumer Offsets**
