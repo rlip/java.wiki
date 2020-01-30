@@ -1,7 +1,7 @@
 * Wiadomości w partycjach są zapisywane w kolejności w jakiej zostały wysłane
 * Consumery czytają wiadomości w kolejności w jakiej zostały zapisane w partycji
-* jeśli replication factor wynosi N to consumery i producery mogą tolerować n - 1 zepsutych brokerów, więc dobrze jakby wynosił 3
-* dopóki jest stała liczba partycji to ten sam klucz będzie szedł na tą samą partycję 
+* Jeśli replication factor wynosi N to consumery i producery mogą tolerować n - 1 zepsutych brokerów, więc dobrze jakby wynosił 3
+* Dopóki jest stała liczba partycji to ten sam klucz będzie szedł na tą samą partycję 
 -----------------------------
 Komendy:
 ```
@@ -17,8 +17,7 @@ kafka-topics --zookeeper localhost:2181 --topic first_topic --describe
 
 //dodanie wiadomości do kolejki
 kafka-console-producer --broker-list localhost:9092 --topic first_topic
-//i z jakimś paramtrem
-kafka-console-producer --broker-list localhost:9092 --topic first_topic --producer-property acks=all
+//można dodać jakiś paramter dodająć --producer-property acks=all
 
 //czytanie 
 kafka-console-consumer --bootstrap-server localhost:9092 --topic first_topic  
