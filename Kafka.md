@@ -6,7 +6,7 @@
 -----------------------------
 ![kafkadiag](https://images.tinypic.pl/i/00997/2o1ria6az0ps.png)
 -----------------------------
-**topic** - temat jak np. gps_signal
+**Topic** - temat jak np. gps_signal
 
 każdy topic może mieć ileśtam partycji
 
@@ -16,20 +16,20 @@ wiadomości są tom określony czas, np 2 tygodnie, nie można ich modyfikować
 
 -----------------------------
 
-**bokers** - to serwery, mają id - integer
+**Bokers** - to serwery, mają id - integer
 
 topic rozkłada się na brokery w taki sposób że partycje rozdzielone są na różne borkerach (chyba że jest za mało serwerów)
 
 -----------------------------
 
-**replication (factor)** - ustawia się na ile borkerów mają się bacupować partycje
+**Replication (factor)** - ustawia się na ile borkerów mają się bacupować partycje
 
 jest tylko 1 brocker, który jest liderem i może otrzymywać i przekazywać dane dla jednej partycji, a wszystkie pozostałe ISR (in-sync replica) tylko się synchronizują
 
 Jak Leader się zepsuje to jeden z ISR zostaje nowym leaderem, a jak poprzedni leader wstanie to próbuje zostać liderem z powrotem
 
 -----------------------------
-**producers** - zapisują dane do topiców, automatycznie wiedzą do jakiego brokera i partycji zapisać, nie trzeba tego ustawiać
+**Producers** - zapisują dane do topiców, automatycznie wiedzą do jakiego brokera i partycji zapisać, nie trzeba tego ustawiać
 Są 3 możliwości zapisywania danych przez producerów:
 - acks=0 - wysyła bez potwierdzenie - możliwa jest utrata danych
 - acks=1 - wysyła z potwierdzeniem - domyślne (ograniczona, ale możliwa utraty danych)
@@ -38,13 +38,13 @@ Są 3 możliwości zapisywania danych przez producerów:
 Producery mogą wysyłać wiadomości z key. Kafka gwarantuje, że wszystkie wiadomości z takim samym key trafiają na ta samą partycję np. truck_id - jeśli potrzebujemy kolejności. Jeśli nie będzie klucza, to producer wyśle wiadomośc do każdego brokera
 
 -----------------------------
-**consumers** - czytają określony topic identyfikowany przez name.
+**Consumers** - czytają określony topic identyfikowany przez name.
 Dane w ramach jednej partycji czytane są w określonej kolejności.
 
 Mogą być w grupach. Każda consumer z grupy czyta z min. jednej partycji, a jeśli jest więcej consumerów w grupie niż partycji, to niektóre będą nieaktywne
 
 -----------------------------
-Consumer Offsets
+**Consumer Offsets**
 
 Kafka zapisuje offesty consumergroups w topicu: __customer_offsets Kiedy consumer z grupy przetwarza dane otrzymane od Kafki powinien zapisać offesty tych danych w tym topicu - robione automatyczne. Są 3 możliwości zapisywania tych offsetów:
 - at most once - consumer committuje offesty od razu jak otrzyma wiadomość - jak coś ujdzie potem nie tak to ta wiadomość jest utracona
@@ -52,10 +52,10 @@ Kafka zapisuje offesty consumergroups w topicu: __customer_offsets Kiedy consume
 - exact once - tylko pomiędzy kafkami
 
 -----------------------------
-Broker discovery - wystarczy że klient połączy się z dowolnym borkerem, a otrzyma w metadanych adresy wszystkich borkerów
+**Broker discovery** - wystarczy że klient połączy się z dowolnym borkerem, a otrzyma w metadanych adresy wszystkich borkerów
 
 -----------------------------
-Zookeeper:
+**Zookeeper**:
 - zarządza brokerami, 
 - pomaga w wyznaczeniu lidera, jak poprzedni padnie, 
 - wysyła notyfikacje
