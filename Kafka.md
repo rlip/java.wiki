@@ -17,12 +17,13 @@ kafka-topics --zookeeper localhost:2181 --topic first_topic --describe
 
 //dodanie wiadomości do kolejki
 kafka-console-producer --broker-list localhost:9092 --topic first_topic
-//można dodać jakiś paramter dodająć --producer-property acks=all
-//przypisujemy consumera do grupy dodając mu parametr  --group my-first-application
+//można dodać jakiś paramter dodając --producer-property acks=all
+
 
 //czytanie 
 kafka-console-consumer --bootstrap-server localhost:9092 --topic first_topic  
-//domyślnie tylko nowe, a dodając --from-begining to od początku
+//przypisujemy consumera do grupy dodając mu parametr --group my-first-application
+//domyślnie czyta tylko nowe, a dodając --from-begining to od początku. Jak ma grupę, to from begining czyta tylko nieprzeczytane przez grupę
 ```
 -----------------------------
 ![kafkadiag](https://images.tinypic.pl/i/00997/2o1ria6az0ps.png)
