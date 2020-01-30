@@ -44,4 +44,12 @@ Kafka zapisuje offesty consumergroups w topicu: __customer_offsets Kiedy consume
 - exact once - tylko pomiędzy kafkami
 
 -----------------------------
-Brkorek discovery - wystarczy że klient połączy się z dowolnym borkerem, a otrzyma w metadanych adresy wszystkich borkerów
+Broker discovery - wystarczy że klient połączy się z dowolnym borkerem, a otrzyma w metadanych adresy wszystkich borkerów
+
+-----------------------------
+Zookeeper:
+- zarządza brokerami, 
+- pomaga w wyznaczeniu lidera, jak poprzedni padnie, 
+- wysyła notyfikacje
+- kafka nie może pracować bez Zookeepera
+- defaultowo działa na serwerach nieparzystych
