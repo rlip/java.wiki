@@ -6,7 +6,8 @@
 Komendy:
 ```
 //nowy topic: 
-kafka-topics --zookeeper localhost:2181 --topic second_topic --create --partitions 3 --replication-factor 1
+kafka-topics --zookeeper localhost:2181 --topic second_topic 
+             --create --partitions 3 --replication-factor 1
 
 //lista topiców:
 kafka-topics --zookeeper localhost:2181 --list
