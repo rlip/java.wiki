@@ -14,6 +14,11 @@ kafka-topics --zookeeper localhost:2181 --list
 
 //szczegóły topicu:
 kafka-topics --zookeeper localhost:2181 --topic first_topic --describe
+
+//dodanie wiadomości do kolejki
+kafka-console-producer --broker-list localhost:9092 --topic first_topic
+//i z jakimś paramtrem
+kafka-console-producer --broker-list localhost:9092 --topic first_topic --producer-property acks=all
 ```
 -----------------------------
 ![kafkadiag](https://images.tinypic.pl/i/00997/2o1ria6az0ps.png)
