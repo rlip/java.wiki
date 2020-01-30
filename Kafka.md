@@ -32,7 +32,7 @@ Są 3 możliwości zapisywania danych przez producerów:
 - acks=1 - wysyła z potwierdzeniem - domyślne (ograniczona, ale możliwa utraty danych)
 - acks=all - leader i ISR - wysyłają potwierdzenie (bez utraty danych)
 
-Producery mogą wysyłać wiadomości z key. Kafka gwarantuje, że wszystkie wiadomości z takim samym key trafiają na ta samą partycję np. truck_id - jeśli potrzebujemy kolejności
+Producery mogą wysyłać wiadomości z key. Kafka gwarantuje, że wszystkie wiadomości z takim samym key trafiają na ta samą partycję np. truck_id - jeśli potrzebujemy kolejności. Jeśli nie będzie klucza, to producer wyśle wiadomośc do każdego brokera
 
 -----------------------------
 **consumers** - czytają określony topic identyfikowany przez name.
