@@ -43,4 +43,5 @@ Kafka zapisuje offesty consumergroups w topicu: __customer_offsets Kiedy consume
 - at least once - commituje tylko po tym jak wiadomość zostanie przetworzona (zwykle preferowana) - jak coś pójdzie nie tak to wiadomość zostanie przetworzona ponownie. Trzeba się upewnić, że możliwe ponowne przetworzenie wiadomości nie będzie groźne do systemu
 - exact once - tylko pomiędzy kafkami
 
-
+-----------------------------
+Brkorek discovery - wystarczy że klient połączy się z dowolnym borkerem, a otrzyma w metadanych adresy wszystkich borkerów
