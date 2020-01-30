@@ -39,5 +39,7 @@ Mogą być w grupach. Każda consumer z grupy czyta z min. jednej partycji, a je
 Consumer Offsets
 
 Kafka zapisuje offesty consumergroups w topicu: __customer_offsets Kiedy consumer z grupy przetwarza dane otrzymane od Kafki powinien zapisać offesty tych danych w tym topicu - robione automatyczne. Są 3 możliwości zapisywania tych offsetów:
-- at most one - consumer committuje offesty od razu jak otrzyma wiadomość - jak coś ujdzie potem nie tak to ta wiadomośc jest utracona
+- at most once - consumer committuje offesty od razu jak otrzyma wiadomość - jak coś ujdzie potem nie tak to ta wiadomość jest utracona
+- at least once - commituje tylko po tym jak wiadomość zostanie przetworzona (zwykle preferowana) - jak coś pójdzie nie tak to wiadomość zostanie przetworzona ponownie. Trzeba się upewnić, że możliwe ponowne przetworzenie wiadomości nie będzie groźne do systemu
+
 
