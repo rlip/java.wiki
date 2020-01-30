@@ -23,7 +23,8 @@ kafka-console-producer --broker-list localhost:9092 --topic first_topic
 //czytanie 
 kafka-console-consumer --bootstrap-server localhost:9092 --topic first_topic  
 //przypisujemy consumera do grupy dodając mu parametr --group my-first-application
-//domyślnie czyta tylko nowe, a dodając --from-begining to od początku. Jak ma grupę, to from begining czyta tylko nieprzeczytane przez grupę
+//domyślnie czyta tylko nowe, a dodając --from-begining to od początku. 
+//Jak ma grupę, to from begining czyta tylko nieprzeczytane przez grupę
 ```
 -----------------------------
 ![kafkadiag](https://images.tinypic.pl/i/00997/2o1ria6az0ps.png)
