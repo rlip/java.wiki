@@ -19,6 +19,10 @@ kafka-topics --zookeeper localhost:2181 --topic first_topic --describe
 kafka-console-producer --broker-list localhost:9092 --topic first_topic
 //i z jakimś paramtrem
 kafka-console-producer --broker-list localhost:9092 --topic first_topic --producer-property acks=all
+
+//czytanie 
+kafka-console-consumer --bootstrap-server localhost:9092 --topic first_topic  
+//domyślnie tylko nowe, a dodając --from-begining to od początku
 ```
 -----------------------------
 ![kafkadiag](https://images.tinypic.pl/i/00997/2o1ria6az0ps.png)
