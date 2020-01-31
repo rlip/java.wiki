@@ -97,3 +97,185 @@ Kafka zapisuje offesty consumergroups w topicu: __customer_offsets Kiedy consume
 - też jeden jest liderem - do niego kafka zapisuje, a z pozostałych tylko odczytuje,
 - producery i consumery nie zapisują ani nie czytają z zookeperów 
 - od wersji 0.10 nie przechowuję offsetów consumerów
+-----------------------------
+
+```java
+        <dependency>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+            <version>2.4.0</version>
+        </dependency>
+-----------------------------
+Producer
+-----------------------------
+        Properties properties = new Properties();
+        properties.setProperty(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092");
+        properties.setProperty(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
+        properties.setProperty(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
+
+        KafkaProducer<String, String> producer = new KafkaProducer<>(properties);
+
+        for (int i = 0; i < 10; i++) {
+            ProducerRecord<String, String> record = new ProducerRecord<>(
+                    "first_topic",
+                    "id_" + i,  //klucz niepotrzebny, ale gwarantuje partycje
+                    "hello world " + i);
+//        producer.send(record);  // tak bez callbacka
+            producer.send(record, new Callback() {
+                public void onCompletion(RecordMetadata recordMetadata, Exception e) {
+                    if (e == null) {
+                        logger.info("Producer metadata callback: " +
+                                "\nTopic: " + recordMetadata.topic() +
+                                "\nPartition: " + recordMetadata.partition() +
+                                "\nOffset: " + recordMetadata.offset() +
+                                "\nTimestamp: " + recordMetadata.timestamp());
+                    } else {
+                        logger.error("Error while producing", e);
+                    }
+                }
+            }); //.get(); - tak można zmienić na synchroniczne
+        }
+        producer.flush();
+        producer.close(); // flush + close
+    }
+-----------------------------
+ConsumerDemo
+-----------------------------
+        Properties properties = new Properties();
+        properties.setProperty(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092");
+        properties.setProperty(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+        properties.setProperty(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+        properties.setProperty(ConsumerConfig.GROUP_ID_CONFIG, "my-fourth-application");
+        properties.setProperty(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
+
+        KafkaConsumer<String, String> consumer = new KafkaConsumer<>(properties);
+        consumer.subscribe(Arrays.asList("first_topic"));
+
+        while (true){
+            ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(100));
+            for(ConsumerRecord<String, String> record : records){
+                logger.info("key: " + record.key() +", value: " + record.value());
+                logger.info("partition: " + record.partition() +", offset: " + record.offset());
+            }
+        }
+-----------------------------
+ConsumerDemoAssignSeek
+-----------------------------
+        TopicPartition partitionToReadFrom = new TopicPartition("first_topic", 0);
+        long offsetToReadFrom = 15L;
+        consumer.assign(Arrays.asList(partitionToReadFrom));
+
+        //seek
+        consumer.seek(partitionToReadFrom, offsetToReadFrom);
+
+        int numberOfMessagesToRead = 5;
+        boolean keepOnReading = true;
+        int numberOfMessagesReadSoFar = 0;
+
+        while (keepOnReading){
+            ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(100));
+
+            for(ConsumerRecord<String, String> record : records){
+                numberOfMessagesReadSoFar += 1;
+
+                logger.info("key: " + record.key() +", value: " + record.value());
+                logger.info("partition: " + record.partition() +", offset: " + record.offset());
+
+                if(numberOfMessagesReadSoFar >= numberOfMessagesToRead){
+                    keepOnReading = false; //to exit while loop
+                    break; //to exit for loop
+                }
+            }
+        }
+-----------------------------
+ConsumerWithThread
+-----------------------------
+ public static void main(String[] args) {
+        new ConsumerDemoWithThread().run();
+    }
+
+    private void run() {
+        Logger logger = LoggerFactory.getLogger(ConsumerRunnable.class.getName());
+        CountDownLatch latch = new CountDownLatch(1);
+
+        logger.info("Creating the consumer thread");
+        ConsumerRunnable myConsumerRunnable = new ConsumerRunnable(
+                "127.0.0.1:9092",
+                "my-sixth-application",
+                "first_topic",
+                latch
+        );
+
+        Thread myThread = new Thread(myConsumerRunnable);
+        myThread.start();
+
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            logger.info("Caught shutdown hook");
+            myConsumerRunnable.shutdown();
+            try {
+                latch.await();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            logger.info("Application has exited");
+        }));
+
+        try {
+            latch.await();
+        } catch (InterruptedException e) {
+            logger.error("Application is interrupted", e);
+        } finally {
+            logger.info("Application is closing");
+        }
+    }
+
+    public static class ConsumerRunnable implements Runnable {
+        private Logger logger = LoggerFactory.getLogger(ConsumerRunnable.class.getName());
+
+        private CountDownLatch latch;
+        private KafkaConsumer<String, String> consumer;
+
+        public ConsumerRunnable(
+                String bootstrapServers,
+                String groupId,
+                String topic,
+                CountDownLatch latch) {
+            this.latch = latch;
+
+            Properties properties = new Properties();
+            properties.setProperty(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+            properties.setProperty(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+            properties.setProperty(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+            properties.setProperty(ConsumerConfig.GROUP_ID_CONFIG, groupId);
+            properties.setProperty(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
+
+            consumer = new KafkaConsumer<>(properties);
+            consumer.subscribe(Collections.singletonList(topic));
+        }
+
+        @Override
+        public void run() {
+            try {
+                while (true) {
+                    ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(100));
+
+                    for (ConsumerRecord<String, String> record : records) {
+                        logger.info("key: {}, value: {}", record.key(), record.partition());
+                        logger.info("partition: {}, offset: {}", record.partition(), record.offset());
+                    }
+                }
+            } catch (WakeupException e) {
+                logger.info("Received shutdown signal");
+            } finally {
+                consumer.close();
+                latch.countDown();
+            }
+        }
+
+        public void shutdown() {
+            //the wakeup method is a special method to interrupt consumer.poll()
+            //it will throw the exception WakeupException
+            consumer.wakeup();
+        }
+    }
+```
