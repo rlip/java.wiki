@@ -22,7 +22,8 @@
 200 - success
 404 - resource not found
 400 - bad request
-201 - created
+201 - created i zwraca coś
+204 - coś zrobi i nic nie zwraca
 401 - unauthoarized
 500 - server error 
 ```
