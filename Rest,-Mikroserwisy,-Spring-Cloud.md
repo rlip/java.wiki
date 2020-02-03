@@ -18,7 +18,8 @@
 
 
 # Rest
-
+| |
+|---------------------------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | 200 Ok                    	| Successful requests other than creations and deletions.                                                                                                                                                                                                                                                           	|
 | 201 Created               	| Successful creation of a queue, topic, temporary queue, temporary topic, session, producer, consumer, listener, queue browser, or message.                                                                                                                                                                        	|
 | 204 No Content            	| Successful deletion of a queue, topic, session, producer, or listener.                                                                                                                                                                                                                                            	|
