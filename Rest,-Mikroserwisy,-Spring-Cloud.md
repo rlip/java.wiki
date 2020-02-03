@@ -44,7 +44,7 @@
 * HTTP POST http://www.appdomain.com/users/123/accounts
 
 ### PUT - aktualizacja
-201 - jeśli utworzy, 200 (OK) or 204 (No Content)
+201 - jeśli utworzy, jeśli zmodyfikowany: 200 (OK) - ze statusem or 204 (No Content) -bez treści
 
 * HTTP PUT http://www.appdomain.com/users/123
 * HTTP PUT http://www.appdomain.com/users/123/accounts/456
