@@ -25,6 +25,7 @@
 201 - created
 401 - unauthoarized
 500 - server error 
+```
 ---------------------------
 ### GET 200-ok, 404-not found
 
@@ -48,11 +49,12 @@
 * HTTP DELETE http://www.appdomain.com/users/123
 * HTTP DELETE http://www.appdomain.com/users/123/accounts/456
 
+
 ![](https://images.tinypic.pl/i/00997/iehn0vppzdn9.png)
 
 Consumer first
 Liczba mnoga w nazwach np. users
-```
+
 
 # Spring Cloud Config
 https://cloud.spring.io/spring-cloud-config/reference/html/
