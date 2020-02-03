@@ -16,9 +16,9 @@
 - [Exception Handling](#Exception-Handling)
 - [Walidacja](#Walidacja)
 
-```
-#Rest
 
+#Rest
+```
 200 - success
 404 - resource not found
 400 - bad request
