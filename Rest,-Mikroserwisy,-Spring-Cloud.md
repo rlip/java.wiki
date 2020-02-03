@@ -27,24 +27,28 @@
 500 - server error 
 ```
 ---------------------------
-### GET 200-ok, 404-not found
+### GET 
+200-ok, 404-not found
 
 * HTTP GET http://www.appdomain.com/users
 * HTTP GET http://www.appdomain.com/users?size=20&page=5
 * HTTP GET http://www.appdomain.com/users/123
 * HTTP GET http://www.appdomain.com/users/123/address
 
-### POST - tworzenie nowych - 201 - jeśli utworzy, 200 (OK) or 204 (No Content)
+### POST - tworzenie nowych
+201 - jeśli utworzy, 200 (OK) or 204 (No Content)
  
 * HTTP POST http://www.appdomain.com/users
 * HTTP POST http://www.appdomain.com/users/123/accounts
 
-### PUT - ktualizacja - 201 - jeśli utworzy, 200 (OK) or 204 (No Content)
+### PUT - aktualizacja
+201 - jeśli utworzy, 200 (OK) or 204 (No Content)
 
 * HTTP PUT http://www.appdomain.com/users/123
 * HTTP PUT http://www.appdomain.com/users/123/accounts/456
 
-### DELETE - 200 (OK), 202 - (Accepted) - jeśli usuwanie w kolejce, 204 (No Content) - jeśli nie zawiera encji, 404 (NOT FOUND) jeśli nie ma
+### DELETE
+200 (OK), 202 - (Accepted) - jeśli usuwanie w kolejce, 204 (No Content) - jeśli nie zawiera encji, 404 (NOT FOUND) jeśli nie ma
 
 * HTTP DELETE http://www.appdomain.com/users/123
 * HTTP DELETE http://www.appdomain.com/users/123/accounts/456
