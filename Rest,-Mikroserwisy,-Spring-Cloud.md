@@ -17,11 +17,12 @@
 - [Walidacja](#Walidacja)
 
 
-#Rest
+# Rest
 ```
 200 - success
 404 - resource not found
-400 - bad request
+400 - bad request - źle sformatowany
+404 - NOT FOUND 
 201 - created i zwraca coś
 204 - coś zrobi i nic nie zwraca
 401 - unauthoarized
