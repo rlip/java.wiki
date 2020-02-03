@@ -50,7 +50,7 @@
 * HTTP PUT http://www.appdomain.com/users/123/accounts/456
 
 ### DELETE
-200 (OK), 202 - (Accepted) - jeśli usuwanie w kolejce, 204 (No Content) - jeśli nie zawiera encji, 404 (NOT FOUND) jeśli nie ma
+200 (OK) - jeśli zawiera status, 202 - Accepted - jeśli usuwanie w kolejce, 204 (No Content) - jeśli nic nie zawiera, 404 (NOT FOUND) jeśli nie ma
 
 * HTTP DELETE http://www.appdomain.com/users/123
 * HTTP DELETE http://www.appdomain.com/users/123/accounts/456
