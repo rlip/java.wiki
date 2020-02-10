@@ -18,6 +18,7 @@ ctrl + alt + l - formatowanie
 
 Zmiana na raz:
 alt + shift + mouseclick lub ctrl + ctrl + up/down lub przytrzymanie środkowego klawisza myszy 
+
 ctrl strzałka - przeskakiwanie całego wyrazu
 alt + f1 - select in
 ctrl + shit + z - powtórz
@@ -25,17 +26,21 @@ ctrl + shift + j - join - jedna linia
 2x shift i builder w actions
 ctrl + y - delete line
 ctrl + f12 - struktura pliku
+
 /////// Przeszukiwanie
 ctrl + f - włączenie
 enter (lub f3) - następne znalezione
 shift + f3 - poprzednie znalezione
+
 /////// Przejścia
 ctrl + b (albo f4) - przejście do deklaracji klasy/interfejsu
 ctrl - alt + b - przejście do implementacji klasy / interfejsu
+
 /////// Błędy
 F2 - następny błąd
 ctrl + f1 - dokumentacja błędu
 alt + enter - poprawa błędu
+
 /////// Wydzielanie
 ctrl + o - wybór metody klas wyższych do nadpisania
 ctrl + alt + v - wydzielenie do zmiennej
@@ -43,11 +48,13 @@ ctrl + alt + m - wydzielenie do metody
 ctrl + alt + c - wydzielenie stałej
 ctrl + alf + f - wydzielenie do zmiennej
 ctrl + alt + p - zmienna jako parametr
+
 /////// Zmienianie
 shift + f6 zmienia wszędzie w kodzie!
 /////// Auto uzupełnianie
 ctrl + shift + enter - dopełnia nawiasy np. w for czy if, też po wpisaniu warunku przenosi do wpisywania treści
 ctrl + alt + t - dodawanie try/catch, if, etc...
+
 /////// Podpowiedzi:
 ctrl + space - wyświetlanie podpowiedzi, można też zmienić stałą - wybranie przez tab podmienia tekst, a nie dopisuje
 ctrl + shift + space - wyświetlanie podpowiedzi - tylko odpowiednie dla danego kontekstu
@@ -55,17 +62,19 @@ ctrl + shift + space - wyświetlanie podpowiedzi - tylko odpowiednie dla danego 
 ctrl + p - sygnatura metody
 ctrl + q - dokumentacja metody
 ctrl + shift + i - definicja w popup
+
 /////// Zaznaczanie:
 alt + j - zaznacza te same symbole
 alt + shift + j - odznacza te same symbole
 ctrl + alt + shift + j - zaznacza te same symbole w całym pliku
 ctrl + shift + f7 - podświetla wszystkie użycia w aktualnym pliku
+ctrl + w - zaznaczenie bloku - zwiększanie
+shift + ctrl + w - zaznaczenie bloku - zmniejszenie
+
 /////// Zwijanie:
 ctrl + NumPad -/+ - zwiniecie/rozwinięcie aktualnego bloku
 ctrl + shift + NumPad -/+  - zwiniecie/rozwinięcie wszystkich bloków
-/////// Zaznaczanie:
-ctrl + w - zaznaczenie bloku - zwiększanie
-shift + ctrl + w - zaznaczenie bloku - zmniejszenie
+
 /////// Przenoszenie:
 alt + shift + góra/dół - przenoszenie 1 linii
 ctrl + shift + góra/dół - przenoszenie metody
