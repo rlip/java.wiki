@@ -29,7 +29,7 @@ crtl + alt + v - wydzielenie do zmiennej
 ctrl + alt + m - wydzielenie do metody
 ctrl + alt + c - wydzielenie stałej
 ctrl + alf + f - wydzielenie do zmiennej
-ctrl + alt + p - zmienna jako paramtr
+ctrl + alt + p - zmienna jako parametr
 /////// Zmienianie
 shift + f6 zmienia wszędzie w kodzie!
 /////// Auto uzupełnianie
@@ -39,6 +39,7 @@ ctrl + space - wyświetlanie podpowiedzi, można też zmienić stałą - wybrani
 ctrl + shift + space - wyświetlanie podpowiedzi - tylko odpowiednie dla danego kontekstu
 2x (ctrl + shift + space) - podpowiedź przy return
 ctrl + p - sygnatura metody
+ctrl + q - dokumnetacja metody
 /////// Zanzaczanie:
 alt + j - zaznacza te same symbole
 alt + shift + j - odzazcza te same symbole
