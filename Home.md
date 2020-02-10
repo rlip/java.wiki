@@ -16,7 +16,8 @@
 
 ctrl + alt + l - formatowanie
 
-alt + shift + mouseclick lub ctrl + ctrl + up/down lub przytrzymanie środkowego klawisza myszy - można wszystko na raz zmieniać
+Zmiana na raz:
+alt + shift + mouseclick lub ctrl + ctrl + up/down lub przytrzymanie środkowego klawisza myszy 
 ctrl strzałka - przeskakiwanie całego wyrazu
 alt + f1 - select in
 ctrl + shit + z - powtórz
@@ -36,8 +37,8 @@ F2 - następny błąd
 ctrl + f1 - dokumentacja błędu
 alt + enter - poprawa błędu
 /////// Wydzielanie
-crtl + o - wybór metody klas wyższych do nadpisania
-crtl + alt + v - wydzielenie do zmiennej
+ctrl + o - wybór metody klas wyższych do nadpisania
+ctrl + alt + v - wydzielenie do zmiennej
 ctrl + alt + m - wydzielenie do metody
 ctrl + alt + c - wydzielenie stałej
 ctrl + alf + f - wydzielenie do zmiennej
