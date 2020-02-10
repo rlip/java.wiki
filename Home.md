@@ -15,11 +15,7 @@
 ```
 alt + enter - tam gdzie błąd
 ctrl + alt + l - fromatowanie
-crtl + o - wybór metody klas wyższych do nadpisania
-crtl + alt + v - wydzielenie do zmiennej
-ctrl + alt + m - wydzielenie do metody
-ctrl + alt + c - wydzielenie stałej
-ctrl + alf + f - wydzielenie do zmiennej
+
 alt + shift + mouseclick lub ctrl + ctrl + up/down lub przytrzymanie środkowego klawisza myszy - można wszystko na raz zmieniać
 ctrl strzałka - przeskakiwanie całego wyrazu
 alt + f1 - select in
@@ -27,9 +23,20 @@ ctrl + shit + z - powtórz
 ctrl + shift + j - join - jedna linia
 2x shift i builder w actions
 ctrl + y - delete line
+/////// Wydzielanie
+crtl + o - wybór metody klas wyższych do nadpisania
+crtl + alt + v - wydzielenie do zmiennej
+ctrl + alt + m - wydzielenie do metody
+ctrl + alt + c - wydzielenie stałej
+ctrl + alf + f - wydzielenie do zmiennej
+ctrl + alt + p - zmienna jako paramtr
+/////// Zmienianie
+shift + f6 zmienia wszędzie w kodzie!
+/////// Auto uzupełnianie
+ctrl + shift + enter - dopełnia nawiasy np. w for czy if, też po wpisaniu warunku przenosi do wpisywania treści
 /////// Podpowiedzi:
-ctrl + space - wyświetlanie podpowiedzi
-ctrl + shift + space - wyświetlanie podpowiedzi - tylko odpowiednie dla danego contekstu
+ctrl + space - wyświetlanie podpowiedzi, można też zmienić stałą - wybranie przez tab podmnienia tekst, a nie dopisuje
+ctrl + shift + space - wyświetlanie podpowiedzi - tylko odpowiednie dla danego kontekstu
 2x (ctrl + shift + space) - podpowiedź przy return
 /////// Zanzaczanie:
 alt + j - zaznacza te same symbole
