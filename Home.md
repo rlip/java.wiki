@@ -27,6 +27,24 @@ ctrl + shit + z - powtórz
 ctrl + shift + j - join - jedna linia
 2x shift i builder w actions
 ctrl + y - delete line
+/////// Podpowiedzi:
+ctrl + space - wyświetlanie podpowiedzi
+ctrl + shift + space - wyświetlanie podpowiedzi - tylko odpowiednie dla danego contekstu
+2x (ctrl + shift + space) - podpowiedź przy return
+/////// Zanzaczanie:
+alt + j - zaznacza te same symbole
+alt + shift + j - odzazcza te same symbole
+ctrl + alt + shift + j - zaznacza te same symbole w całym pliku
+/////// Zwijanie:
+ctrl + NumPad -/+ - zwiniecie/rozwinięcie aktualnego bloku
+ctrl + shift + NumPad -/+  - zwiniecie/rozwinięcie wszystkich bloków
+/////// Zaznaczanie:
+ctrl + w - zaznaczenie bloku - zwiększanie
+shift + ctrl + w - zaznaczenie bloku - zmniejszenie
+/////// Przenoszenie:
+alt + shift + góra/dół - przenoszenie 1 lini
+ctrl + shift + góra/dół - przenoszenie metody
+
 ```
 # Komendy
 ```
