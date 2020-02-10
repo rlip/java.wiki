@@ -38,6 +38,7 @@ ctrl + shift + enter - dopełnia nawiasy np. w for czy if, też po wpisaniu waru
 ctrl + space - wyświetlanie podpowiedzi, można też zmienić stałą - wybranie przez tab podmnienia tekst, a nie dopisuje
 ctrl + shift + space - wyświetlanie podpowiedzi - tylko odpowiednie dla danego kontekstu
 2x (ctrl + shift + space) - podpowiedź przy return
+ctrl + p - sygnatura metody
 /////// Zanzaczanie:
 alt + j - zaznacza te same symbole
 alt + shift + j - odzazcza te same symbole
