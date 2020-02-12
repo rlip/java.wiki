@@ -200,16 +200,35 @@ Są też mapy do prymitywów:
                 }).forEach(System.out::println);
 ```
 ### FlatMap
+W optionalach:
 ```java
-// Zamiast Optional<Optional<String>>
+// Optional<Optional<String>> - nie zwiększa to bezpieczeństwa od nula
 assertEquals(Optional.of(Optional.of("STRING")), 
   Optional
   .of("string")
   .map(s -> Optional.of("STRING")));
-// można to zrobić jako Optional<String>, bo nie zwiększa to bezpieczeństwa od nula
+
+// więc można zrobić jako Optional<String>
 assertEquals(Optional.of("STRING"), Optional
   .of("string")
   .flatMap(s -> Optional.of("STRING")));
+```
+
+W streem:
+```java
+List<List<String>> list = Arrays.asList(
+  Arrays.asList("a"),
+  Arrays.asList("b"));
+System.out.println(list);
+
+Otrzymamy list of lists [[a], [b]]. Z faltMap:
+
+System.out.println(list
+  .stream()
+  .flatMap(Collection::stream)
+  .collect(Collectors.toList()));
+
+Bedzie to [a, b]. 
 ```
 
 ### forEach,findFirst,anyMatch,allMatch,noneMatch
