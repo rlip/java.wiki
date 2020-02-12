@@ -348,6 +348,7 @@ public static long generateSerialNumber() {
 ```    
 
 # Moduły
+Może będzie potrzebny Maven 2 integration plugin
 W każdym module w src trzeba utworzyć module-info.java:
 ``` java
 module pl.clockworkjava.MainModule {
