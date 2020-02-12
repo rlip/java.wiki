@@ -11,6 +11,7 @@
 - [Stream](#Stream)
 - [Filter](#Filter)
 - [Map](#Map)
+- [FlatMap](#FlatMap)
 - [forEach,findFirst,anyMatch,allMatch,noneMatch](#forEachfindFirstanyMatchallMatchnoneMatch)
 - [Reduce](#Reduce)
 - [Collect](#Collect)
@@ -198,6 +199,19 @@ Są też mapy do prymitywów:
                     }
                 }).forEach(System.out::println);
 ```
+### FlatMap
+```java
+// Zamiast Optional<Optional<String>>
+assertEquals(Optional.of(Optional.of("STRING")), 
+  Optional
+  .of("string")
+  .map(s -> Optional.of("STRING")));
+// można to zrobić jako Optional<String>, bo nie zwiększa to bezpieczeństwa od nula
+assertEquals(Optional.of("STRING"), Optional
+  .of("string")
+  .flatMap(s -> Optional.of("STRING")));
+```
+
 ### forEach,findFirst,anyMatch,allMatch,noneMatch
 >forEach - przyjmuje consumera (coś co coś przyjmuje i nic nie zwraca)
 
