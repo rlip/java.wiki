@@ -168,7 +168,7 @@ Klasa, albo można też zrobić na kolekcjach, jednokrotnego użytku
         Stream.generate(() -> Math.random()).limit(10).forEach((v) -> System.out.println(v));
         Stream.generate(Math::random).limit(10).forEach(System.out::println); //losowy
         Stream.iterate(0, i->i+2).limit(20).forEach(System.out::println); // 20 liczb parzystych
-        Są też streemy pymitywów, np InsStreem.rangeClosed(5,100).filter(i->i%2==0).forEach(System.out::println);
+        Są też streamy pymitywów, np InsStreem.rangeClosed(5,100).filter(i->i%2==0).forEach(System.out::println);
 ```
 ### Filter
 odfiltrowuje dane na streamach, przyjmuje predykat (zwracający booleanna), przepuszcza dane go spełniające
@@ -214,21 +214,21 @@ assertEquals(Optional.of("STRING"), Optional
   .flatMap(s -> Optional.of("STRING")));
 ```
 
-W streem:
+W stream:
 ```java
 List<List<String>> list = Arrays.asList(
   Arrays.asList("a"),
   Arrays.asList("b"));
 System.out.println(list);
 
-Otrzymamy list of lists [[a], [b]]. Z faltMap:
+// Otrzymamy list of lists [[a], [b]]. Z faltMap:
 
 System.out.println(list
   .stream()
   .flatMap(Collection::stream)
   .collect(Collectors.toList()));
 
-Bedzie to [a, b]. 
+// Bedzie to [a, b]. 
 ```
 
 ### forEach,findFirst,anyMatch,allMatch,noneMatch
