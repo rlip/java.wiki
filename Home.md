@@ -348,7 +348,8 @@ public static long generateSerialNumber() {
 ```    
 
 # Moduły
-Może będzie potrzebny Maven 2 integration plugin
+Może będzie potrzebny Maven 2 integration plugin.
+Przy migracji można użyć rpogramu z bin - jdebs, który wypisze zalezne moduły
 W każdym module w src trzeba utworzyć module-info.java:
 ``` java
 module pl.clockworkjava.MainModule {
