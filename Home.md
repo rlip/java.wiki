@@ -3,12 +3,7 @@
 - [Biblioteki](#biblioteki)
 - [Cache](#cache)
 - [Spring](#spring)
-    + [WEB:](#web-)
 - [Hibernate](#hibernate)
-    + [Fetch](#fetch)
-    + [Cascade](#cascade)
-    + [Encje:](#encje-)
-    + [Inne:](#inne-)
 - [Kolekcje](#kolekcje)
 - [Wątki](#w-tki)
 - [JDBC](#jdbc)
@@ -18,8 +13,6 @@
 - [Ficzery](#ficzery)
 - [Adotacje](#adotacje)
 - [Typy zmiennych](#typy-zmiennych)
-    + [producer--extends, consumer-super](#producer--extends--consumer-super)
-    + [Kontener heterogeniczny](#kontener-heterogeniczny)
 - [Zadanie](#zadanie)
 
 # Skróty
