@@ -1,3 +1,24 @@
+# CodeReview
+- używać StringUtils.equals do porównywania stringów, nie będzie null pointa
+- lepiej porównać "string".equals() niż odwrotnie bo to w cudzysłowiu nie będzie nigdy nullem
+- tworzyć statyczne, finalne i niezmienne tablice jeśli nie mają się zmieniać
+```java
+    private static final List<String> PRODUCT_GROUP_LIST_TO_EXCLUDE_NO_STANDARD_OFFER;
+
+    static {
+        PRODUCT_GROUP_LIST_TO_EXCLUDE_NO_STANDARD_OFFER = Collections.unmodifiableList(Arrays.asList(
+                ProductGroup.GPR_CC.name(),
+                ProductGroup.GPR_CF.name(),
+                ProductGroup.GPR_PL.name(),
+                ProductGroup.GPR_OD.name(),
+                ProductGroup.GPR_TL.name(),
+                ProductGroup.GPR_OL.name(),
+                ProductGroup.GPR_IC.name()
+        ));
+}
+```
+
+
 # Dobre praktyki
 - łatwość wprowadzenia zmian i bez naruszania struktury
 - luźne wiązania
