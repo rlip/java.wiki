@@ -12,6 +12,7 @@
 - Zamiast listOfSpouses.size() == 0 wydajniej jest użyć isEmpty
 - Zamiast toLowerCase().equals("false") mozna uzyć equalsIgnoreCase
 - Boolean.TRUE.equals(Boolean.valueOf(regulationsParam))
+- StringUtils.in(getParameterValue(parameters, parameterName), parameterValue, parameterValue2)
 ```java
     private static final List<String> PRODUCT_GROUP_LIST_TO_EXCLUDE_NO_STANDARD_OFFER;
 
