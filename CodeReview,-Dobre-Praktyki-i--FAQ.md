@@ -5,6 +5,7 @@
 - lepiej porównać "string".equals() niż odwrotnie bo to w cudzysłowiu nie będzie nigdy nullem
 - tworzyć statyczne, finalne i niezmienne tablice jeśli nie mają się zmieniać
 - public static final TAK_NAYWAC
+- można ezrobić elseif żebby było mniej zagnieżdzeń, ale lepiew wyciągnąć do metody
 ```java
     private static final List<String> PRODUCT_GROUP_LIST_TO_EXCLUDE_NO_STANDARD_OFFER;
 
