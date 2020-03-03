@@ -1,6 +1,7 @@
 # CodeReview
 - używać StringUtils.equals do porównywania stringów, nie będzie null pointa
-- jak ma być nie puste StringUtils.isNotEmpty(overdraftAccountIban)
+- StringUtils.getBooleanFromString() zamiast porównywania np. do string
+- Czy nie puste - StringUtils.isNotEmpty(overdraftAccountIban)
 - lepiej porównać "string".equals() niż odwrotnie bo to w cudzysłowiu nie będzie nigdy nullem
 - tworzyć statyczne, finalne i niezmienne tablice jeśli nie mają się zmieniać
 ```java
