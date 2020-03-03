@@ -8,6 +8,7 @@
 - można robić elseif żeby było mniej zagnieżdżeń, ale lepiej wyciągnąć do metody
 - nie używac pętli for(int i=0; lepiej tą co literuje po każdym elemencie albo stream 
 - nie numerować zmiennych, tylko nadawać znaczące nazwy
+- if zawsze w klamerkach
 ```java
     private static final List<String> PRODUCT_GROUP_LIST_TO_EXCLUDE_NO_STANDARD_OFFER;
 
