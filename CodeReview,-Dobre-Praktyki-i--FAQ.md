@@ -9,6 +9,8 @@
 - nie używac pętli for(int i=0; lepiej tą co literuje po każdym elemencie albo stream 
 - nie numerować zmiennych, tylko nadawać znaczące nazwy
 - if zawsze w klamerkach
+- Zamiast listOfSpouses.size() == 0 wydajniej jest użyć isEmpty
+- Zamiast toLowerCase().equals("false") mozna uzyć equalsIgnoreCase
 ```java
     private static final List<String> PRODUCT_GROUP_LIST_TO_EXCLUDE_NO_STANDARD_OFFER;
 
