@@ -117,5 +117,17 @@ public class Audience {
     public void demandRefund() {
         System.out.println("Buu! Oddajcie pieniądze za bilety!");
     }
+///Albo wszystko w jednej:
+    @Around("execution(* concert.Performance.perform(..))")
+    public void watchPerformance(ProceedingJoinPoint jp) {
+        try {
+            System.out.println("Widzowie wyciszają telefony komórkowe.");
+            System.out.println("Widzowie zajmują miejsca.");
+            jp.proceed();
+            System.out.println("Brawooo! Oklaski!");
+        } catch (Throwable t) {
+            System.out.println("Buu! Oddajcie pieniądze za bilety!");
+        }
+    }
 }
 ```
