@@ -1,3 +1,18 @@
+- [CodeReview](#codereview)
+- [Dobre praktyki](#dobre-praktyki)
+- [FAQ](#faq)
+        * [final](#final)
+        * [finally](#finally)
+        * [finalize](#finalize)
+        * [Pola interfejsu](#pola-interfejsu)
+        * [Autoboxing](#autoboxing)
+        * [Servlet](#servlet)
+        * [TDD](#tdd)
+        * [SPRING](#spring)
+        * [Typy numeryczne](#typy-numeryczne)
+        * [Uogólnienia (generyki, generic type)](#uog-lnienia--generyki--generic-type-)
+        * [Różnica między == a equals](#r--nica-mi-dzy----a-equals)
+
 # CodeReview
 - używać StringUtils.equals do porównywania stringów, nie będzie null pointa
 - StringUtils.getBooleanFromString() zamiast porównywania np. do string
