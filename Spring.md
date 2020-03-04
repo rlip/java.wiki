@@ -82,3 +82,40 @@ execution(* concert.Performance.perform()) and !bean('woodstock')
 ```
 ![rysunek 4.4](https://files.tinypic.pl/i/00999/cfub976vlu6j.png)
 ![rysunek 4.5](https://files.tinypic.pl/i/00999/6w7qukmaxadi.png)
+
+```java
+@Configuration
+@EnableAspectJAutoProxy // to potrzebne
+@ComponentScan
+public class ConcertConfig {
+}
+
+
+@Aspect
+public class Audience {
+    // Żeby nie powtarzać punktu przecięcia przed każdą klasą to można zrobić tak
+    @Pointcut("execution(* concert.Performance.perform(..))")
+    public void performance() {
+    }
+
+    @Before("performance()")
+    public void silenceCellPhones() {
+        System.out.println("Widzowie wyciszają telefony komórkowe");
+    }
+
+    @Before("performance()")
+    public void takeSeats() {
+        System.out.println("Widzowie zajmują miejsca");
+    }
+
+    @AfterReturning("performance()")
+    public void applause() {
+        System.out.println("Brawooo! Oklaski!");
+    }
+
+    @AfterThrowing("performance()")
+    public void demandRefund() {
+        System.out.println("Buu! Oddajcie pieniądze za bilety!");
+    }
+}
+```
