@@ -76,6 +76,9 @@ package concert;
 public interface Performance {
 public void perform();
 }
+
+execution(* concert.Performance.perform()) and !bean('woodstock')
+//porada aspektu zostanie wpleciona do wszystkich komponentów, które mają nazwę różną od woodstock
 ```
 ![rysunek 4.4](https://files.tinypic.pl/i/00999/cfub976vlu6j.png)
 ![rysunek 4.5](https://files.tinypic.pl/i/00999/6w7qukmaxadi.png)
