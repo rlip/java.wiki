@@ -4,7 +4,7 @@
 - [Wiązanie właściwości](#wi-zanie-w-a-ciwo-ci)
 - [Aspekty](#aspekty)
 
-### Profile 
+# Profile 
 Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze. Ustawia się je jako spring.profiles.active lub gdy nie ustawiona to spring.profiles.default na wiele sposobów s90. Może być aktywnych wile profili na raz.
 ```java
 @Configuration @Profile("dev")
@@ -26,7 +26,7 @@ public class PersistenceTest {
 
 - jeśli to nie wystarcza można tworzyć własne adnotacje będące kwalityfikatorami s103
 
-### Zasięg
+# Zasięg
 Ustawia się za pomocą @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE) stasowanej z @Bean lub @Component s102
 - Singleton — jedna instancja komponentu tworzona dla całej aplikacji;
 - Prototype (prototyp) — jedna instancja komponentu tworzona za każdym razem, gdy komponent jest wstrzykiwany lub pobierany z kontekstu aplikacji Springa;
@@ -51,7 +51,7 @@ this.shoppingCart = shoppingCart;
 ...
 }
 ```
-### Wiązanie właściwości
+# Wiązanie właściwości
 ```java
 @Configuration
 @PropertySource("classpath:/com/soundsystem/app.properties")  //deklaracja źródła właściwości
@@ -68,7 +68,7 @@ env.getProperty("disc.artist"));
 }
 ```
 
-### Aspekty
+# Aspekty
 Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod jakąś funkcję i wywołać przed albo po niej s35
 
 - Before — Funkcjonalność porady jest wykonywana przed wywołaniem metody z poradą.
