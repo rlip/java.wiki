@@ -71,3 +71,10 @@ Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod 
 - After-throwing — Funkcjonalność porady jest wykonywana po zgłoszeniu wyjątku przez metodę z poradą.
 - Around — Porada realizuje tę samą funkcjonalność zarówno przed wywołaniem, jak i po zakończeniu metody z poradą. s121, s133
 
+```java
+package concert;
+public interface Performance {
+public void perform();
+}
+```
+![rysunek 4.4](https://files.tinypic.pl/i/00999/cfub976vlu6j.png)
