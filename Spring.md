@@ -1,3 +1,9 @@
+- [Profile](#profile)
+- [Usuwanie niejednoznaczności](#usuwanie-niejednoznaczno-ci)
+- [Zasięg](#zasi-g)
+- [Wiązanie właściwości](#wi-zanie-w-a-ciwo-ci)
+- [Aspekty](#aspekty)
+
 ### Profile 
 Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze. Ustawia się je jako spring.profiles.active lub gdy nie ustawiona to spring.profiles.default na wiele sposobów s90. Może być aktywnych wile profili na raz.
 ```java
