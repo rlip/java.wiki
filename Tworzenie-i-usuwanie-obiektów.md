@@ -1,3 +1,4 @@
+# Tworzenie i usuwanie obiektów
 - decimal lepszy do liczb od float (błąd zaokrąglenia)
 - 0 i 1 to jedyne dopuszczalne literały, reszta jako stałe
 - deklaracja zmiennej blisko użycia,
