@@ -86,6 +86,7 @@ https://www.baeldung.com/spring-security-method-security
 
 # Aspekty
 Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod jakąś funkcję i wywołać przed albo po niej s35
+Można też aspekterm dodać implementację innego interfejsu jakieś klasie (ten naprawdę to obiektowi ją opakowującemu)
 
 - Before — Funkcjonalność porady jest wykonywana przed wywołaniem metody z poradą.
 - After — Funkcjonalność porady jest wykonywana po zakończeniu działania metody z poradą, niezależnie od wyniku jej działania.
@@ -150,6 +151,41 @@ public class Audience {
         } catch (Throwable t) {
             System.out.println("Buu! Oddajcie pieniądze za bilety!");
         }
+    }
+}
+```
+### Dodanie implementacji nowego interfejsu klasie
+```java
+public interface Encoreable {
+    void makeBis();
+}
+----
+@Component
+public class EncoreableImpl implements Encoreable {
+    @Override
+    public void makeBis() {
+        System.out.println("Robię BIS!!!");
+    }
+}
+----
+@Aspect
+public class EncoreableIntroducer {
+    //value - typ komponentów, które mają implementować interfejs, znak plusa na końcu oznacza,
+    // że chodzi o podtyp Performance, a nie o interfejs sam w sobie
+    //defaultImpl - identyfikuje klasy, które dostarczą implementacji dla wprowadzenia
+    //Statyczna właściwość opatrzona adnotacją @DeclareParents określa wprowadzany interfejs
+    @DeclareParents(value="concert.Performance+", defaultImpl=EncoreableImpl.class)
+    public static Encoreable encoreable;
+}
+----
+@Component
+public class Starter implements CommandLineRunner {
+    @Autowired
+    Performance performance;
+    @Override
+    public void run(String... strings) {
+        performance.perform();
+        ((Encoreable) performance).makeBis();
     }
 }
 ```
