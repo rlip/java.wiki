@@ -2,6 +2,7 @@
 - [Usuwanie niejednoznaczności](#usuwanie-niejednoznaczno-ci)
 - [Zasięg](#zasi-g)
 - [Wiązanie właściwości](#wi-zanie-w-a-ciwo-ci)
+- [Spring security](#spring-security)
 - [Aspekty](#aspekty)
 
 # Profile 
@@ -67,6 +68,21 @@ env.getProperty("disc.title"),   // Pobieranie wartości właściwości
 env.getProperty("disc.artist"));
 }
 ```
+
+# Spring security
+``` java
+@Configuration
+@EnableGlobalMethodSecurity(
+        securedEnabled = true,
+        jsr250Enabled = true,
+        prePostEnabled = true)
+```
+
+securedEnabled – enables the spring @Secured annotation.
+jsr250Enabled – enables the JSR-250 standard java security annotations.
+prePostEnabled – enables the spring @PreAuthorize and PostAuthorize annotations.
+
+https://www.baeldung.com/spring-security-method-security
 
 # Aspekty
 Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod jakąś funkcję i wywołać przed albo po niej s35
