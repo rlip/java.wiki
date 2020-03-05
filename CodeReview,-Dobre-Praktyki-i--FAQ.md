@@ -2,7 +2,7 @@
 - [Dobre praktyki](#dobre-praktyki)
 - [Praktyki](#praktyki)
 - [Nazewnictwo](#nazewnictwo)
-- [Tworzenie i usuwanie obiektów](#tworzenie-i-usuwanie-obiekt-w)
+- [Tworzenie i usuwanie obiektów](#tworzenie-i-usuwanie-obiektów)
 - [FAQ](#faq)
         * [final](#final)
         * [finally](#finally)
