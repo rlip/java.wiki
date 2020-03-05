@@ -1,5 +1,8 @@
 - [CodeReview](#codereview)
 - [Dobre praktyki](#dobre-praktyki)
+- [Praktyki](#praktyki)
+- [Nazewnictwo](#nazewnictwo)
+- [Tworzenie i usuwanie obiektów](#tworzenie-i-usuwanie-obiekt-w)
 - [FAQ](#faq)
         * [final](#final)
         * [finally](#finally)
@@ -12,6 +15,7 @@
         * [Typy numeryczne](#typy-numeryczne)
         * [Uogólnienia (generyki, generic type)](#uog-lnienia--generyki--generic-type-)
         * [Różnica między == a equals](#r--nica-mi-dzy----a-equals)
+
 
 # CodeReview
 - używać StringUtils.equals do porównywania stringów, nie będzie null pointa
@@ -74,7 +78,37 @@
 - metody i pola CamelCase, pierwsza mała
 - stałe (statyczne pole final) - dużymi z podkreślnikami
 - nazwy parametrów typu: jedna litera: T dla dowolnego typu, E dla typu elementów kolekcji, K oraz V dla typów kluczy i wartości w odwzorowaniach oraz X dla wyjątków. Typem zwracanym przez funkcję jest najczęściej R. Sekwencją dowolnych typów może być T, U, V lub T1, T2, T3.
+# Tworzenie i usuwanie obiektów
+- decimal lepszy do liczb od float (błąd zaokrąglenia)
+- 0 i 1 to jedyne dopuszczalne literały, reszta jako stałe
+- deklaracja zmiennej blisko użycia,
+- w switch jako default błędy
+- należy używać typów prostych zamiast opakowanych typów prostych i uważać na niezamierzone operacje autoboxingu
+- nie przechowywać referencji do obiektów jeśli nie będą już używane np. w tablicy (można przypisać im wartość null)
+- nie należy korzystać z oczyszczaczy, a w przypadku Javy 8 lub wcześniejszej — z finalizatorów, poza mechanizmami „siatek bezpieczeństwa” lub zwalniania niekrytycznych zasobów systemu operacyjnego
+- klasa reprezentująca zasób wymagający zamknięcia powinna implementować interfejs AutoCloseable. Potem można robić try z zasobami:
 
+```java
+try (InputStream in = new FileInputStream(src);
+        OutputStream out = new FileOutputStream(dst)) {
+      byte[] buf = new byte[BUFFER_SIZE];
+      int n;
+      while ((n = in.read(buf)) >= 0)
+         out.write(buf, 0, n);
+   }
+```
+- jeśli coś ma być wydajne to zamiast tworzyć ciągle nowe obiekty można zapisać np. pattern do zmiennej finalnej:
+
+```java
+public class RomanNumerals {
+   private static final Pattern ROMAN = Pattern.compile(
+      "^(?=.)M*(C[MD]|D?C{0,3})"
+      + "(X[CL]|L?X{0,3})(I[XV]|V?I{0,3})$");
+   static boolean isRomanNumeral(String s) {
+      return ROMAN.matcher(s).matches();
+   }
+}
+```
 # FAQ
 
 ##### final
