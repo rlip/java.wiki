@@ -22,6 +22,7 @@ ctrl + alt + l - formatowanie
 
 Zmiana na raz:
 alt + shift + mouseclick lub ctrl + ctrl + up/down lub przytrzymanie środkowego klawisza myszy 
+ctrl + alt + shift + j - zaznaczenie i edycja wszystkich wystąpień w aktualnym pliku
 
 ctrl strzałka - przeskakiwanie całego wyrazu
 alt + f1 - select in
