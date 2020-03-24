@@ -1,14 +1,14 @@
 
-|                        |                                           |wyłączenie cacha|
+|                        |                                           |uwagi|
 |------------------------|-------------------------------------------|----------------|
-| FreeMarker             | spring-boot-starter-freemarker            |spring.groovy.template.cache|
-| Groovy Templates       | spring-boot-starter-groovy-templates      |spring.groovy.template.cache|
+| FreeMarker             | spring-boot-starter-freemarker            ||
+| Groovy Templates       | spring-boot-starter-groovy-templates      ||
 | JavaServer Pages (JSP) | Brak (dostarczana przez Tomcat lub Jetty) |uwaga - nie można użyć z jar|
-| Mustache               | spring-boot-starter-mustache              |spring.mustache.cache|
-| Thymeleaf              | spring-boot-starter-thymeleaf             |spring.thymeleaf.cache|
+| Mustache               | spring-boot-starter-mustache              ||
+| Thymeleaf              | spring-boot-starter-thymeleaf             ||
  
  
- 
+ Normalnie trzeba wyłączyc cache szablonów, chyba że używamy DevTools - wtedy to robi to za nas
 
 # Thymeleaf
 ```java
