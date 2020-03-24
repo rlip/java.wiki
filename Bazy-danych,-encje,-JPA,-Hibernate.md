@@ -64,7 +64,7 @@ Traning
     @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_training"), inverseJoinColumns = @JoinColumn(name="id_employee"))
     private List<Employee> employees;
 ```
-### hibernate
+### Hibernate
 ``` java
     persistence.xml w META-INF, lub hibernate.cfg.xml
 
