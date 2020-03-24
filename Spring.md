@@ -85,6 +85,8 @@ public class UserController {
     public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
 
 ```
+# Bazy danych
+Możemy dać do do katalogu src/main/resources pliki schema.sql i data.sql - wtedy spring boot uruchomi je
 
 
 # Profile 
