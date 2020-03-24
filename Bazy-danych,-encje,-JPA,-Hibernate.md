@@ -1,6 +1,5 @@
 
-# Encje
-
+### Encje
 
 ``` java
     @Entity(name = "someThing") - nazwa nie potrzebna
@@ -37,12 +36,6 @@
    }) // coś takego można przed encją, potem takie odwołanie
     entityManager.createNamedQuery("Student.byName", Student.class).setParameter("name", "Ania").getResultList().forEach(System.out::println);
 ``` 
-``` java
-    persistence.xml w META-INF, lub hibernate.cfg.xml
-
-    EntityManagerFactory factory = Persistence.createEntityManagerFactory("MyPersistence");
-    EntityManager entityManager = factory.createEntityManager();
-```
 
 ```java
 Company:
@@ -70,6 +63,13 @@ Traning
     @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
     @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_training"), inverseJoinColumns = @JoinColumn(name="id_employee"))
     private List<Employee> employees;
+```
+### hibernate
+``` java
+    persistence.xml w META-INF, lub hibernate.cfg.xml
+
+    EntityManagerFactory factory = Persistence.createEntityManagerFactory("MyPersistence");
+    EntityManager entityManager = factory.createEntityManager();
 ```
 
 
