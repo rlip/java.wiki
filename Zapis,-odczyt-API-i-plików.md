@@ -1,3 +1,7 @@
+- [Zapis do pliku](#zapis-do-pliku)
+- [Wysyłanie danych](#wysy-anie-danych)
+- [Pobieranie danych](#pobieranie-danych)
+
 ### Zapis do pliku
 ```java
 
