@@ -61,13 +61,26 @@ import javax.validation.constraints.NotBlank;
 ```    
 ### MVC:
 ``` java
-@Controller
-@RequestMapping("/knights")
+@RequestMapping("/api/user")
+@SuppressWarnings("unused")
+public class UserController {
 
+    @GetMapping("/currentUser")
+    public ApiResponse getCurrentUser(@CurrentUser UserPrincipal userPrincipal) {
+
+    @GetMapping("/zipCodeAutocomplete")
+    public List<ZipCode> zipCodeAutocomplete(@NotBlank @RequestParam("searchValue") String searchValue) {
+        return userService.getZipCodesLikeSearchValueLimited(searchValue);
+    }
+/////////////////////////////
+    @PostMapping("/login")
+    public ApiResponse login(@Valid @RequestBody LoginRequest loginRequest) {
+/////////////////////////////        
 public String getKnight(@RequestParam("id") Integer id, Model model) { // jeśli robimy ?id=
 
-@RequestMapping("/knight/delete/{id}")
- public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
+    @RequestMapping("/knight/delete/{id}")
+    public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
+
 ```
 
 
