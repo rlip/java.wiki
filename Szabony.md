@@ -1,11 +1,11 @@
 
-|                        |                                           |
-|------------------------|-------------------------------------------|
-| FreeMarker             | spring-boot-starter-freemarker            |
-| Groovy Templates       | spring-boot-starter-groovy-templates      |
-| JavaServer Pages (JSP) | Brak (dostarczana przez Tomcat lub Jetty) |
-| Mustache               | spring-boot-starter-mustache              |
-| Thymeleaf              | spring-boot-starter-thymeleaf             |
+|                        |                                           |wyłączenie cacha|
+|------------------------|-------------------------------------------|----------------|
+| FreeMarker             | spring-boot-starter-freemarker            |spring.groovy.template.cache|
+| Groovy Templates       | spring-boot-starter-groovy-templates      |spring.groovy.template.cache|
+| JavaServer Pages (JSP) | Brak (dostarczana przez Tomcat lub Jetty) |uwaga - nie można użyć z jar|
+| Mustache               | spring-boot-starter-mustache              |spring.mustache.cache|
+| Thymeleaf              | spring-boot-starter-thymeleaf             |spring.thymeleaf.cache|
  
  
  
