@@ -8,6 +8,7 @@
 - [JDBC](#jdbc)
 - [Moduły](#modu-y)
 - [Wersje](#wersje)
+- [Szablony](szablony)
 - [Projektowanie i dokumentowanie klas przeznaczonych do dziedziczenia](#projektowanie-i-dokumentowanie-klas-przeznaczonych-do-dziedziczenia)
 - [Equals, Cloneable Comparable](#equals--cloneable-comparable)
 - [Ficzery](#ficzery)
@@ -271,6 +272,38 @@ JDK 1.3 = 47
 JDK 1.2 = 46
 JDK 1.1 = 45
 ```
+# Szablony
+
+|                        |                                           |uwagi|
+|------------------------|-------------------------------------------|----------------|
+| FreeMarker             | spring-boot-starter-freemarker            ||
+| Groovy Templates       | spring-boot-starter-groovy-templates      ||
+| JavaServer Pages (JSP) | Brak (dostarczana przez Tomcat lub Jetty) |uwaga - nie można użyć z jar|
+| Mustache               | spring-boot-starter-mustache              ||
+| Thymeleaf              | spring-boot-starter-thymeleaf             ||
+ 
+ 
+ Normalnie trzeba wyłączyc cache szablonów, chyba że używamy DevTools - wtedy to robi to za nas
+
+# Thymeleaf
+```java
+<dependency>   
+    <groupId>org.springframework.boot</groupId> 
+    <artifactId>spring-boot-starter-thymeleaf</artifactId> 
+</dependency>
+```
+#### dana z atrybutu żądania
+```java
+<p th:text="${message}">Miejsce zarezerwowane dla wiadomości.</p>
+```
+#### pętle
+```java
+<div th:each="ingredient : ${wrap}">   
+            <input name="ingredients" type="checkbox" th:value="${ingredient.id}" />   
+            <span th:text="${ingredient.name}">SKŁADNIK</span><br/> 
+</div>
+```
+
 # Projektowanie i dokumentowanie klas przeznaczonych do dziedziczenia
 
 Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstruktor klasy nadrzędnej jest wywoływany przed konstruktorem podklasy. Bezpieczne jest wywoływanie metod prywatnych, metod oznaczonych jako final i metod statycznych z poziomu konstruktora, bo żadnej z nich nie można przesłonić. Podobnie metody clone i readObject jak implementujemy Cloneable i Serializable. Na koniec, jeżeli decydujesz się implementować interfejs Serializable w klasie podlegającej dziedziczeniu, a klasa posiada metodę readResolve lub writeReplace, musisz zadeklarować metody readResolve lub writeReplace jako zabezpieczone, a nie jako prywatne. Jeżeli metody te będą prywatne, zostaną bez żadnego ostrzeżenia zignorowane w klasach pochodnych.
