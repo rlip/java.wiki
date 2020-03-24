@@ -120,10 +120,22 @@ Toy myToy = max(toys).orElseThrow(TemperTantrumException::new);
 # Solid
 
 ### S - Single Responsibility Principle - Pojedyncza odpowiedzialność
-Klasa (albo metoda) robi tylko jedną rzecz na raz:
-jeśli zapisuję bo bazy danych to nie wyświetlam na ekranie itp.
-Skupienie się na dobrze na jednej rzeczy
+Klasa (albo metoda) ma pojedynczą odpowiedzialność. Nigdy nie istnieje więcej niż 1 powód do modyfikacji
+Czyli jak 2 osoby chcą coś innego od obiektu to rozdzielić to na 2 klasy, albo jak jest coś stałego i coś co może się zmienić to najlepiej to rozdzielić tak, że zostaje stała klasa i np. fileSaver(Book book) używany do zapisu
 
 ### O - Open Close Principle - otwartość na rozszerzenia, zamknięcie na modyfikacje
-Nie musimy modyfikować kodu, żeby coś zmienić
+Przy zmianie wymagań nie powinien być zmieniany stary kod, ale dodawany nowy, który rozszerza zachowanie
+Można:
+- zastosować wzorzec strategia (co masz zrobić dostajesz w klasie dostarczonej np. w konstruktorze)
+- zrobić klasę abstrakcyjną
+
+### L - Liscov Substition Principle - Zasada podstawienia Liscov
+Korzystanie z funkcji klasy bazowej musi być również możliwe w przypadku podstawienia klas pochodnych
+
+### I - Interface Separation Pricible - Zasada segregacji interfejsów
+Wiele dedykowanych interfejsów jest lepsze niż jeden ogólny
+
+### D - Dependency Inversion Principle - Zasada odwrócenia zależności - 
+
+
 
