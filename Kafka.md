@@ -7,8 +7,9 @@
   * [Consumer Offsets](#consumer-offsets)
   * [Broker discovery](#broker-discovery)
   * [Zookeeper](#zookeeper)
+  * [Przykłady java](#przyk-ady-java)
   
-
+-----------------------------
 1. Wiadomości w partycjach są zapisywane w kolejności w jakiej zostały wysłane
 2. Consumery czytają wiadomości w kolejności w jakiej zostały zapisane w partycji
 3. Jeśli replication factor wynosi N to consumery i producery mogą tolerować n - 1 zepsutych brokerów, więc dobrze jakby wynosił 3
@@ -110,7 +111,7 @@ wystarczy że klient połączy się z dowolnym borkerem, a otrzyma w metadanych 
 - producery i consumery nie zapisują ani nie czytają z zookeperów 
 - od wersji 0.10 nie przechowuję offsetów consumerów
 -----------------------------
-
+### Przykłady java
 ```java
         <dependency>
             <groupId>org.apache.kafka</groupId>
