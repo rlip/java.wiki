@@ -5,7 +5,7 @@
     <artifactId>spring-boot-starter-thymeleaf</artifactId> 
 </dependency>
 ```
-#### dana z atrybutu rządania
+#### dana z atrybutu żądania
 ```java
 <p th:text="${message}">Miejsce zarezerwowane dla wiadomości.</p>
 ```
