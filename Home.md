@@ -9,6 +9,10 @@
 - [Moduły](#modu-y)
 - [Wersje](#wersje)
 - [Projektowanie i dokumentowanie klas przeznaczonych do dziedziczenia](#projektowanie-i-dokumentowanie-klas-przeznaczonych-do-dziedziczenia)
+- [Equals, Cloneable Comparable](#equals--cloneable-comparable)
+    + [Equals](#equals)
+    + [Cloneable](#cloneable)
+    + [Comparable](#comparable)
 - [Ficzery](#ficzery)
 - [Adotacje](#adotacje)
 - [Typy zmiennych](#typy-zmiennych)
@@ -273,6 +277,31 @@ JDK 1.1 = 45
 # Projektowanie i dokumentowanie klas przeznaczonych do dziedziczenia
 
 Konstruktory nie mogą wywoływać metod, które można przesłaniać, bo konstruktor klasy nadrzędnej jest wywoływany przed konstruktorem podklasy. Bezpieczne jest wywoływanie metod prywatnych, metod oznaczonych jako final i metod statycznych z poziomu konstruktora, bo żadnej z nich nie można przesłonić. Podobnie metody clone i readObject jak implementujemy Cloneable i Serializable. Na koniec, jeżeli decydujesz się implementować interfejs Serializable w klasie podlegającej dziedziczeniu, a klasa posiada metodę readResolve lub writeReplace, musisz zadeklarować metody readResolve lub writeReplace jako zabezpieczone, a nie jako prywatne. Jeżeli metody te będą prywatne, zostaną bez żadnego ostrzeżenia zignorowane w klasach pochodnych.
+
+# Equals, Cloneable Comparable
+### Equals
+x.equals(x) musi zwracać true,
+x.equals(null) musi zwracać false,
+jak x.equals(y) to y.equals(x)
+jak x.equals(y) i y.equals(z) to x.equals(z) 
+Trzeba uważać z dziedziczeniem. Zamiast tego można stosować kompozycję - czyli w klasie zapisać obiekt, który miałby być dziedziczony.
+Czyli porównać czy jest ten sam obiekt (Float.compare(float, float) dla float, Double.compare(double, double), == dla pozostałych prostych, equals dla obiektów
+
+### Cloneable
+Jak już jakaś klasa go implementuje to trzeba pamiętać, żeby wywołać super.clone na parencie i skopiować wszystkie jej pola (uważać na referencje). Ale lepiej udostępnić konstruktor kopiujący lub fabrykę kopiującą. Tablice można kopiować przez clone.
+
+### Comparable
+Implementować, jeśli obiekty klasy mają jakiś naturalny porządek
+```java
+private static final Comparator<PhoneNumber> COMPARATOR =
+        comparingInt((PhoneNumber pn) -> pn.areaCode)
+           .thenComparingInt(pn -> pn.prefix)
+           .thenComparingInt(pn -> pn.lineNum);
+public int compareTo(PhoneNumber pn) {
+   return COMPARATOR.compare(this, pn);
+}
+```
+
 
 # Ficzery
 - można importować statycznie, a potem używać np. stałych statycznych bez nazwy klasy: import static com.effectivejava.science.PhysicalConstants.*;
