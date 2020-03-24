@@ -1,7 +1,9 @@
 # Thymeleaf
+#### dana z atrybutu rządania
 ```java
 <p th:text="${message}">Miejsce zarezerwowane dla wiadomości.</p>
 ```
+#### pętle
 ```java
 <div th:each="ingredient : ${wrap}">   
             <input name="ingredients" type="checkbox" th:value="${ingredient.id}" />   
