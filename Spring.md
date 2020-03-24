@@ -121,13 +121,6 @@ public class DesignTacoController {
      return "redirect:/";
    }
 ```
-```
-
-
-
-# Bazy danych
-Możemy dać do do katalogu `src/main/resources` pliki `schema.sql` i `data.sql` - wtedy spring boot uruchomi je
-
 
 # Profile 
 Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze. Ustawia się je jako spring.profiles.active lub gdy nie ustawiona to spring.profiles.default na wiele sposobów s90. Może być aktywnych wile profili na raz.
