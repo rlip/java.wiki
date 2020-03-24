@@ -85,6 +85,35 @@ public class UserController {
     public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
 
 ```
+Tak można robić obiekt, który będzie zapisany w sesji i będdzie dostępny w różnych kontrollerach:
+```java
+@Controller 
+@RequestMapping("/design") 
+@SessionAttributes("order") 
+public class DesignTacoController {
+   @ModelAttribute(name = "order")
+   public Order order() {
+     return new Order();
+   }
+   @ModelAttribute(name = "taco")
+   public Taco taco() {
+     return new Taco();
+   }
+   @PostMapping
+   public String processDesign(@Valid Taco design, Errors errors,  @ModelAttribute Order order) {
+     if (errors.hasErrors()) {
+       return "design";
+     }
+     Taco saved = designRepo.save(design);
+     order.addDesign(saved);
+     return "redirect:/orders/current";
+   }
+ }
+```
+```
+
+
+
 # Bazy danych
 Możemy dać do do katalogu `src/main/resources` pliki `schema.sql` i `data.sql` - wtedy spring boot uruchomi je
 
