@@ -1,4 +1,4 @@
-Typ wyliczeniowy, nie można tworzyć jego instancji. Moża dopisywać mu własne fukcje. Ma też metodę toString i values() w standardzie.
+Typ wyliczeniowy, nie można tworzyć jego instancji. Można dopisywać mu własne funkcje. Ma też metodę toString i values() w standardzie. Można też po prostu wypisać stałe
 ```java
 public enum EmailReportStatus {
 
@@ -7,7 +7,7 @@ public enum EmailReportStatus {
     COMPLETED(3),
     ERROR(-1);
 
-    private final int codeNr;
+    private final int codeNr; // Kody tez mogą być stringiem
 
     EmailReportStatus(int codeNr) {
         this.codeNr = codeNr;
