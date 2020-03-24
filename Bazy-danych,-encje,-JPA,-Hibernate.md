@@ -49,7 +49,8 @@ public interface UserChatRepository extends JpaRepository<UserChat, Long> {
     void setAllAsReadByUser(@Param("user") User user);
 }
 ```
-Możliwe operacje:
+
+Na początku `find, read, get` (te 3 są równoważne) albo `count`, potem:
 * Equals, Between.
 * IsAfter, After, IsBefore, Before
 * IsGreaterThan, GreaterThan, IsGreaterThanEqual, GreaterThanEqual.
