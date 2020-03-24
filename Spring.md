@@ -5,6 +5,62 @@
 - [Spring security](#spring-security)
 - [Aspekty](#aspekty)
 
+# Spring
+
+``` java
+@Component - przed nazwą klasy - które klasy mają być zainicjowane przez Springa
+@Repository - działa jak wyżej, ale żeby programista wiedział że to klasa do operacji crud
+@Service - j.w. ale to klasa metody biznesowe dotyczące jakieś logiki
+@Scope("prototype") - za każdym razem jest tworzony nowy komponent, domyślnie jest singleton
+@Autowired - przed wartością, konstruktorem, bądź seterem, spring tam wsczyknie komponent 
+
+@Qualifier(value="lancelot") - podawany przed zmienną lub przed zmienną w konstruktorze,
+dzieki temu jak mamy więcej beenów o takiej samej klasie to wstrzykujemy bean o poddanej nazwie
+@Primary jeśli w konfigu to ustawimy dla jakiegoś beena których jest więcej, to wtedy ten będzie wybrany
+
+@PropertySource("classpath:castle.properties") - przed klasą, ustawia źródło wartości
+@Value("${my.castle.name:Domyslna nazwa zamku}") - przed wartością - ustawienie jakiejś wartości przez springa w tym przypadku z konfiguracji 
+
+@SpringBootApplication - główna klasa aplikacji
+@ImportResource("classpath:config/spring-config.xml") - to jeśli używamy konfiguracji xml
+@ComponentScan - można dać przed główną klasą, żeby wypisać miejsca lub klasy, które ma spring zainicjować
+@ComponentScan(basePackageClasses = {Starter.class, Castle.class, Quest.class, Knight.class})
+@ComponentScan({"com.clockworkjava.kursspring", "com.clockworkjava.component"})
+
+@PostConstruct i @PreDestroy - wywołane po utworzeniu / przed usunięciem komponentu
+
+@Overrride - info dla kompilatora, że nadpisujemy coś
+
+@RunWith(SpringRunner.class)
+@SpringBootTest - to i to wyżej nad klasą testującą dodaje kontekst springa, ale wtedy wczytuje się dużo dłużej niż jakby było bez tego
+
+@EnableScheduling - to nad klasą główną
+@Scheduled(fixedDelay = 1000) i to nad jakąś metodą pozwoli na wykonywanie tej metody co sekundę, fixRate - czas liczony od momentu uruchomienia, initialDelay - opóźnienie
+
+@Bean(name="lonelyHeartsClubBand")
+public CompactDisc sgtPeppers() {
+return new SgtPeppers();
+} // to w konfiguracji tworzy komponent do springowego kontekstu. Name może zmienić nazwę
+//Tak też można od razu coś wstrzyknąć
+@Beanpublic CDPlayer cdPlayer() {
+return new CDPlayer(sgtPeppers());
+}
+
+
+
+```    
+### WEB:
+``` java
+@Controller
+@RequestMapping("/knights")
+
+public String getKnight(@RequestParam("id") Integer id, Model model) { // jeśli robimy ?id=
+
+@RequestMapping("/knight/delete/{id}")
+ public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
+```
+
+
 # Profile 
 Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze. Ustawia się je jako spring.profiles.active lub gdy nie ustawiona to spring.profiles.default na wiele sposobów s90. Może być aktywnych wile profili na raz.
 ```java
