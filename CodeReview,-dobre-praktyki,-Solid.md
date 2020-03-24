@@ -131,11 +131,14 @@ Można:
 
 ### L - Liscov Substition Principle - Zasada podstawienia Liscov
 Korzystanie z funkcji klasy bazowej musi być również możliwe w przypadku podstawienia klas pochodnych
+Klasa dziecko nie może zmieniać za dużo, np. nie może być tak, że setter szerokości ustawia też długość w kwadracie, bo jeśli będziemy chcieli gdzieś użyć kwadratu jako prostokąta to mu nie ustawimy różnej szerokości i długości
 
 ### I - Interface Separation Pricible - Zasada segregacji interfejsów
-Wiele dedykowanych interfejsów jest lepsze niż jeden ogólny
+Wiele dedykowanych interfejsów jest lepsze niż jeden ogólny. Klasa nie powinna implementować całego dużego interfejsu jeśli nie używa go w całości. Powinno się podzielić ten interfejs na małe części. Interfejs powinien odzwierciedlać potrzeby klienta.
 
-### D - Dependency Inversion Principle - Zasada odwrócenia zależności - 
+### D - Dependency Inversion Principle - Zasada odwrócenia zależności
+Klasa wymaga źródła danych, nie interesuje ją szczegóły dostarczenia tych danych, bo mogą być różne:
+Nie może być tak, że np. jakiś reader przyjmuje obiekty o danej klasie, zamiast tego powinien przyjmować obiekty z określonym interfejsem
 
 
 
