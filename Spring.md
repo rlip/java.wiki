@@ -72,11 +72,14 @@ public class UserController {
     public List<ZipCode> zipCodeAutocomplete(@NotBlank @RequestParam("searchValue") String searchValue) {
         return userService.getZipCodesLikeSearchValueLimited(searchValue);
     }
+
 /////////////////////////////
     @PostMapping("/login")
     public ApiResponse login(@Valid @RequestBody LoginRequest loginRequest) {
+
 /////////////////////////////        
-public String getKnight(@RequestParam("id") Integer id, Model model) { // jeśli robimy ?id=
+    @RequestMapping("/knight")
+    public String getKnight(@RequestParam("id") Integer id, Model model) { // jeśli robimy ?id=
 
     @RequestMapping("/knight/delete/{id}")
     public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
