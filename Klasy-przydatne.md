@@ -1,3 +1,9 @@
+- [Arrays](#arrays)
+- [Objects](#objects)
+- [Files](#files)
+- [Random, Math, Robot](#random--math--robot)
+- [StringJoiner](#stringjoiner)
+
 ### Arrays
 * .asList
 * .binarySearch - wyszukuje parametr param w podanej tablicy array[]
