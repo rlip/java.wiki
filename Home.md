@@ -5,7 +5,6 @@
 - [Hibernate](#hibernate)
 - [Kolekcje](#kolekcje)
 - [Wątki](#w-tki)
-- [JDBC](#jdbc)
 - [Moduły](#modu-y)
 - [Wersje](#wersje)
 - [Szablony](szablony)
@@ -196,20 +195,10 @@ public static long generateSerialNumber() {
 ```
 
 
-# JDBC
-``` java
-    Connection connection = DriverManager.getConnection("org.h2.Driver", "", "");
-    Statement statement = connection.createStatement();
-    
-    String insert = "INSERT INTO STUDENT VALUES(" + student.getId() + ",'" + student.getName() + "')";
-    statement.execute(insert); 
-    
-    ResultSet resultSet = statement.executeQuery(select);
-```    
 
 # Moduły
 Może będzie potrzebny Maven 2 integration plugin.
-Przy migracji można użyć rpogramu z bin - jdebs, który wypisze zalezne moduły
+Przy migracji można użyć programu z bin - jdebs, który wypisze zależne moduły
 W każdym module w src trzeba utworzyć module-info.java:
 ``` java
 module pl.clockworkjava.MainModule {
