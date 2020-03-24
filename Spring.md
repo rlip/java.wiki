@@ -45,11 +45,21 @@ return new SgtPeppers();
 @Beanpublic CDPlayer cdPlayer() {
 return new CDPlayer(sgtPeppers());
 }
+```
+### Formularze
+##### Walidacja
+```java
+import javax.validation.constraints.Digits; 
+import javax.validation.constraints.Pattern; 
+import org.hibernate.validator.constraints.CreditCardNumber; 
+import javax.validation.constraints.NotBlank;
 
-
-
+@NotBlank(message="Podanie imienia i nazwiska jest obowiązkowe.")
+@CreditCardNumber(message="To nie jest prawidłowy numer karty kredytowej.")
+@Pattern(regexp="^(0[1-9]|1[0-2])([\\/])([1-9][0-9])$", message="Wartość musi być w formacie MM/RR.")
+@Digits(integer=3, fraction=0, message="Nieprawidłowy kod CVV.")
 ```    
-### WEB:
+### MVC:
 ``` java
 @Controller
 @RequestMapping("/knights")
