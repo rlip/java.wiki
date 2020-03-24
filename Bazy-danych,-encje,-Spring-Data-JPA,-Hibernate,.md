@@ -1,3 +1,9 @@
+- [Encje](#encje)
+- [Spring Data JPA](#spring-data-jpa)
+- [Inne:](#inne-)
+- [Hibernate](#hibernate)
+- [Fetch](#fetch)
+- [Cascade](#cascade)
 
 ### Encje
 
@@ -16,7 +22,7 @@
     @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_training"), inverseJoinColumns = @JoinColumn(name="id_employee"))
     private List<Employee> employees;
 ```
-### JpaRepository
+### Spring Data JPA
 ```java
 @Repository
 public interface UserFbGroupRepository extends JpaRepository<UserFbGroup, Long> {
