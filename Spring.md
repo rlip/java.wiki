@@ -86,7 +86,7 @@ public class UserController {
 
 ```
 # Bazy danych
-Możemy dać do do katalogu src/main/resources pliki schema.sql i data.sql - wtedy spring boot uruchomi je
+Możemy dać do do katalogu `src/main/resources` pliki `schema.sql` i `data.sql` - wtedy spring boot uruchomi je
 
 
 # Profile 
