@@ -85,11 +85,11 @@ public class UserController {
     public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
 
 ```
-Tak można robić obiekt, który będzie zapisany w sesji i będdzie dostępny w różnych kontrollerach:
+Tak można robić obiekt, który będzie zapisany w sesji i będzie dostępny w różnych kontrolerach:
 ```java
 @Controller 
 @RequestMapping("/design") 
-@SessionAttributes("order") 
+@SessionAttributes("order") //wskazuje obiekty modelu, które powinny pozostać w sesji i być dostępne w wielu żądaniach.
 public class DesignTacoController {
    @ModelAttribute(name = "order")
    public Order order() {
@@ -101,6 +101,7 @@ public class DesignTacoController {
    }
    @PostMapping
    public String processDesign(@Valid Taco design, Errors errors, @ModelAttribute Order order) {
+// @ModelAttribute określa, że wartość pochodzi z modelu, a Spring MVC nie będzie dołączać do niego parametrów żądania.
      if (errors.hasErrors()) {
        return "design";
      }
