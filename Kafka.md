@@ -7,6 +7,7 @@
   * [Consumer Offsets](#consumer-offsets)
   * [Broker discovery](#broker-discovery)
   * [Zookeeper](#zookeeper)
+  
 
 * Wiadomości w partycjach są zapisywane w kolejności w jakiej zostały wysłane
 * Consumery czytają wiadomości w kolejności w jakiej zostały zapisane w partycji
