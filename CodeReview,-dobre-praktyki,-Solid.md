@@ -116,3 +116,14 @@ Jeśli tworzymy metodę, która nie zawsze będzie w stanie zwrócić wartość,
 ```java 
 // Wykorzystanie obiektu opcjonalnego do zgłoszenia wybranego wyjątku
 Toy myToy = max(toys).orElseThrow(TemperTantrumException::new);
+
+# Solid
+
+### S - Single Responsibility Principle - Pojedyncza odpowiedzialność
+Klasa (albo metoda) robi tylko jedną rzecz na raz:
+jeśli zapisuję bo bazy danych to nie wyświetlam na ekranie itp.
+Skupienie się na dobrze na jednej rzeczy
+
+### O - Open Close Principle - otwartość na rozszerzenia, zamknięcie na modyfikacje
+Nie musimy modyfikować kodu, żeby coś zmienić
+
