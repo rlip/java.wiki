@@ -1,3 +1,15 @@
+
+|                        |                                           |
+|------------------------|-------------------------------------------|
+| FreeMarker             | spring-boot-starter-freemarker            |
+| Groovy Templates       | spring-boot-starter-groovy-templates      |
+| JavaServer Pages (JSP) | Brak (dostarczana przez Tomcat lub Jetty) |
+| Mustache               | spring-boot-starter-mustache              |
+| Thymeleaf              | spring-boot-starter-thymeleaf             |
+ 
+ 
+ 
+
 # Thymeleaf
 ```java
 <dependency>   
