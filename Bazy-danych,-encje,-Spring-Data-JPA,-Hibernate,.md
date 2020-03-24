@@ -4,6 +4,7 @@
 - [Hibernate](#hibernate)
 - [Fetch](#fetch)
 - [Cascade](#cascade)
+- [JDBC](#jdbc)
 
 ### Encje
 
@@ -153,6 +154,17 @@ Kaskadowanie operacji na encjach oznacza, że jeśli wykonamy konkretną operacj
 @JsonIgnore - dla jednej strony, żeby nie było nieskończonych pętli
 
 W SpringBoot możemy dać do do katalogu `src/main/resources` pliki `schema.sql` i `data.sql` - wtedy spring boot uruchomi je
+
+# JDBC
+``` java
+    Connection connection = DriverManager.getConnection("org.h2.Driver", "", "");
+    Statement statement = connection.createStatement();
+    
+    String insert = "INSERT INTO STUDENT VALUES(" + student.getId() + ",'" + student.getName() + "')";
+    statement.execute(insert); 
+    
+    ResultSet resultSet = statement.executeQuery(select);
+```    
 
 
 
