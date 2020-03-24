@@ -9,10 +9,10 @@
   * [Zookeeper](#zookeeper)
   
 
-- Wiadomości w partycjach są zapisywane w kolejności w jakiej zostały wysłane
-- Consumery czytają wiadomości w kolejności w jakiej zostały zapisane w partycji
-- Jeśli replication factor wynosi N to consumery i producery mogą tolerować n - 1 zepsutych brokerów, więc dobrze jakby wynosił 3
-- Dopóki jest stała liczba partycji to ten sam klucz będzie szedł na tą samą partycję 
+1. Wiadomości w partycjach są zapisywane w kolejności w jakiej zostały wysłane
+2. Consumery czytają wiadomości w kolejności w jakiej zostały zapisane w partycji
+3. Jeśli replication factor wynosi N to consumery i producery mogą tolerować n - 1 zepsutych brokerów, więc dobrze jakby wynosił 3
+4. Dopóki jest stała liczba partycji to ten sam klucz będzie szedł na tą samą partycję 
 -----------------------------
 ### Komendy:
 ```java
