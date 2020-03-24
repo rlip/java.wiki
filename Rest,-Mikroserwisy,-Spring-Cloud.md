@@ -1,3 +1,4 @@
+- [Rest](#rest)
 - [Spring Cloud Config](#spring-cloud-config)
 - [Feign proxy](#feign-proxy)
 - [Ribbon Load Balancer](#ribbon-load-balancer)
