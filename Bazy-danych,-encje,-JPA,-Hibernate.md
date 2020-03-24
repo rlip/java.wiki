@@ -1,63 +1,6 @@
 
-# Hibernate
+# Encje
 
-### Fetch
-Argument fetch określa sposób, w jaki powiązane obiekty są pobierane z bazy. Przyjmuje enum FetchType, który ma dwie wartości:
-
-* **EAGER** – obiekty powiązane z użyciem tego FetchType będą automatycznie wyciągane z bazy przez Hibernate, przy wczytaniu obiektu bazowego
-* **LAZY** – obiekty z FetchType.LAZY nie będą pobierane od razu razem z obiektem bazowym, a dopiero wtedy, gdy ich zażądamy.
-@OneToMany i @ManyToMany mają domyślnie FetchType.LAZY, to jednak @OneToOne i @ManyToOne mają domyślnie zdefiniowany FetchType.EAGER
-
-### Cascade
-
-Kaskadowanie operacji na encjach oznacza, że jeśli wykonamy konkretną operację na obiekcie to obiekty powiązane relacją też zostaną poddane tej operacji. Jeśli chcemy je włączyć, podajemy do argumentu cascade enum CascadeType, który przyjmuje wartości:
-
-* **PERSIST** – kaskada przy metodzie persist(), czyli zapisywaniu nowego obiektu w bazie
-* **MERGE** – kaskada przy metodzie merge(), czyli modyfikowaniu obiektu już istniejącego w bazie
-* **REMOVE** – kaskada przy metodzie remove(), czyli usuwaniu obiektu z bazy
-* **DETACH** – kaskada przy metodzie detach(), która wyrzuca dany obiekt z puli obiektów oczekujących na zapisanie w bazie
-* **REFRESH** – kaskada przy metodzie refresh(), służącej do ponownego załadowywania obiektów z bazy
-* **ALL** – kaskada dla wszystkich powyższych operacji
-
-@JsonIgnore - dla jednej strony, żeby nie było nieskończonych pętli
-
-``` java
-    persistence.xml w META-INF, lub hibernate.cfg.xml
-
-    EntityManagerFactory factory = Persistence.createEntityManagerFactory("MyPersistence");
-    EntityManager entityManager = factory.createEntityManager();
-```
-
-```java
-Company:
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
-    @JoinColumn(name="id_company_detail")
-    private CompanyDetail companyDetail;
-
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "company", cascade = {CascadeType.PERSIST, CascadeType.DETACH, CascadeType.MERGE, CascadeType.REFRESH})
-    private List<Property> properties;
-
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @JoinColumn(name="id_company")
-    private Set<Department> departments;
-
-    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
-    @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_employee"), inverseJoinColumns = @JoinColumn(name="id_training"))
-    private List<Employee> employee;
---------------------------
-Property
-    @ManyToOne
-    @JoinColumn(name="id_company")
-    private Company company;
---------------------------
-Traning
-    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
-    @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_training"), inverseJoinColumns = @JoinColumn(name="id_employee"))
-    private List<Employee> employees;
-```
-
-
-### Encje:    
 
 ``` java
     @Entity(name = "someThing") - nazwa nie potrzebna
@@ -94,3 +37,60 @@ Traning
    }) // coś takego można przed encją, potem takie odwołanie
     entityManager.createNamedQuery("Student.byName", Student.class).setParameter("name", "Ania").getResultList().forEach(System.out::println);
 ``` 
+``` java
+    persistence.xml w META-INF, lub hibernate.cfg.xml
+
+    EntityManagerFactory factory = Persistence.createEntityManagerFactory("MyPersistence");
+    EntityManager entityManager = factory.createEntityManager();
+```
+
+```java
+Company:
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+    @JoinColumn(name="id_company_detail")
+    private CompanyDetail companyDetail;
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "company", cascade = {CascadeType.PERSIST, CascadeType.DETACH, CascadeType.MERGE, CascadeType.REFRESH})
+    private List<Property> properties;
+
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name="id_company")
+    private Set<Department> departments;
+
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
+    @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_employee"), inverseJoinColumns = @JoinColumn(name="id_training"))
+    private List<Employee> employee;
+--------------------------
+Property
+    @ManyToOne
+    @JoinColumn(name="id_company")
+    private Company company;
+--------------------------
+Traning
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
+    @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_training"), inverseJoinColumns = @JoinColumn(name="id_employee"))
+    private List<Employee> employees;
+```
+
+
+### Fetch
+Argument fetch określa sposób, w jaki powiązane obiekty są pobierane z bazy. Przyjmuje enum FetchType, który ma dwie wartości:
+
+* **EAGER** – obiekty powiązane z użyciem tego FetchType będą automatycznie wyciągane z bazy przez Hibernate, przy wczytaniu obiektu bazowego
+* **LAZY** – obiekty z FetchType.LAZY nie będą pobierane od razu razem z obiektem bazowym, a dopiero wtedy, gdy ich zażądamy.
+@OneToMany i @ManyToMany mają domyślnie FetchType.LAZY, to jednak @OneToOne i @ManyToOne mają domyślnie zdefiniowany FetchType.EAGER
+
+### Cascade
+
+Kaskadowanie operacji na encjach oznacza, że jeśli wykonamy konkretną operację na obiekcie to obiekty powiązane relacją też zostaną poddane tej operacji. Jeśli chcemy je włączyć, podajemy do argumentu cascade enum CascadeType, który przyjmuje wartości:
+
+* **PERSIST** – kaskada przy metodzie persist(), czyli zapisywaniu nowego obiektu w bazie
+* **MERGE** – kaskada przy metodzie merge(), czyli modyfikowaniu obiektu już istniejącego w bazie
+* **REMOVE** – kaskada przy metodzie remove(), czyli usuwaniu obiektu z bazy
+* **DETACH** – kaskada przy metodzie detach(), która wyrzuca dany obiekt z puli obiektów oczekujących na zapisanie w bazie
+* **REFRESH** – kaskada przy metodzie refresh(), służącej do ponownego załadowywania obiektów z bazy
+* **ALL** – kaskada dla wszystkich powyższych operacji
+
+@JsonIgnore - dla jednej strony, żeby nie było nieskończonych pętli
+
+
