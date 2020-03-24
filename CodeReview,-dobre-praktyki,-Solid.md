@@ -116,6 +116,7 @@ Jeśli tworzymy metodę, która nie zawsze będzie w stanie zwrócić wartość,
 ```java 
 // Wykorzystanie obiektu opcjonalnego do zgłoszenia wybranego wyjątku
 Toy myToy = max(toys).orElseThrow(TemperTantrumException::new);
+```
 
 # Solid
 
