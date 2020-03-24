@@ -1,3 +1,11 @@
+- [Porównywanie stringów](#por-wnywanie-string-w)
+- [Przekazywanie obiektów](#przekazywanie-obiekt-w)
+- [Kopiowanie obiektów](#kopiowanie-obiekt-w)
+- [Wyrażenia warunkowe](#wyra-enia-warunkowe)
+- [Zagadka operatora private](#zagadka-operatora-private)
+- [double](#double)
+- [URL -> URI](#url----uri)
+
 ### Porównywanie stringów
 
 ```java
