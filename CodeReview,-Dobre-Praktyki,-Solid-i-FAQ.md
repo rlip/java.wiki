@@ -5,18 +5,7 @@
 - [Nazewnictwo](#nazewnictwo)
 - [Tworzenie i usuwanie obiektów](#tworzenie-i-usuwanie-obiekt-w)
 - [Optional](#optional)
-- [FAQ](#faq)
-        * [final](#final)
-        * [finally](#finally)
-        * [finalize](#finalize)
-        * [Pola interfejsu](#pola-interfejsu)
-        * [Autoboxing](#autoboxing)
-        * [Servlet](#servlet)
-        * [TDD](#tdd)
-        * [SPRING](#spring)
-        * [Typy numeryczne](#typy-numeryczne)
-        * [Uogólnienia (generyki, generic type)](#uog-lnienia--generyki--generic-type-)
-        * [Różnica między == a equals](#r--nica-mi-dzy----a-equals)
+- [Solid](#solid)
 
 
 # CodeReview
