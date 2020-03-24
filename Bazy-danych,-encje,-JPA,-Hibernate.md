@@ -16,6 +16,39 @@
     @JoinTable(name = "employee_training", joinColumns = @JoinColumn(name = "id_training"), inverseJoinColumns = @JoinColumn(name="id_employee"))
     private List<Employee> employees;
 ```
+### JpaRepository
+```java
+@Repository
+public interface UserFbGroupRepository extends JpaRepository<UserFbGroup, Long> {
+
+    Optional<UserFbGroup> findFirstByFbGroupAndUser(FbGroup fbGroup, User user);
+
+    List<UserFbGroup> findByUserAndIsGroupVisibleOnHisGroupList(User user, Boolean isGroupVisibleOnHisGroupList);
+
+    @Transactional
+    void deleteByUser(User user);
+}
+////
+public interface UserChatRepository extends JpaRepository<UserChat, Long> {
+
+    @Query("SELECT uch1 FROM Chat ch " +
+            "INNER JOIN ch.userChats uch1 INNER JOIN ch.userChats uch2 " +
+            "WHERE uch1.user = :firstUser AND uch2.user = :secondUser")
+    Optional<UserChat> findBetweenTwoUsers(@Param("firstUser") User firstUser, @Param("secondUser") User secondUser);
+
+
+    @Query("SELECT uchat FROM UserChat uchat " +
+            "INNER JOIN FETCH uchat.chat chat " +
+            "WHERE uchat.user = :user " +
+            "ORDER BY chat.lastMessageAt DESC")
+    List<UserChat> findByUserOrderByLastMessageAtDesc(@Param("user") User user);
+
+    @Transactional
+    @Modifying
+    @Query("update UserChat uchat set uchat.hasUnreadMessages = false where uchat.user = :user")
+    void setAllAsReadByUser(@Param("user") User user);
+}
+
 ### Inne:
 ``` java    
     @PersistenceContext 
