@@ -48,6 +48,32 @@ public interface UserChatRepository extends JpaRepository<UserChat, Long> {
     @Query("update UserChat uchat set uchat.hasUnreadMessages = false where uchat.user = :user")
     void setAllAsReadByUser(@Param("user") User user);
 }
+```
+Możliwe operacje:
+* Equals, Between.
+* IsAfter, After. 
+* IsGreaterThan, GreaterThan.
+* IsGreaterThanEqual, GreaterThanEqual.
+* IsBefore, Before.
+* IsLessThan, LessThan.
+* IsLessThanEqual, LessThanEqual.
+* IsBetween, Between.
+* IsNull, Null.
+* IsNotNull, NotNull.
+* IsIn, In.
+* IsNotIn, NotIn.
+* IsStartingWith, StartingWith, StartsWith.
+* IsEndingWith, EndingWith, EndsWith. 
+* IsContaining, Containing, Contains. 
+* IsLike, Like. 
+* IsNotLike, NotLike. 
+* IsTrue, True. 
+* IsFalse, False. 
+* Is, Equals. 
+* IsNot, Not. 
+* IgnoringCase, IgnoresCase.
+* AllIgnoringCase, AllIgnoresCase - stosuje dla wszystkich operacji porównywania ciągów tekstowych
+np. `List<Order> findByDeliveryToAndDeliveryCityAllIgnoresCase(String deliveryTo, String deliveryCity);`
 
 ### Inne:
 ``` java    
