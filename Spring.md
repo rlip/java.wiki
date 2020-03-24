@@ -110,6 +110,16 @@ public class DesignTacoController {
      return "redirect:/orders/current";
    }
  }
+// jak już nie chcemy przechowywać obiektu w sesji to robimy setComplete
+   @PostMapping
+   public String processOrder(@Valid Order order, Errors errors, SessionStatus sessionStatus) {
+     if (errors.hasErrors()) {
+       return "orderForm";
+     }
+     orderRepo.save(order);
+     sessionStatus.setComplete();
+     return "redirect:/";
+   }
 ```
 ```
 
