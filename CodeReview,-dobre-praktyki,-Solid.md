@@ -140,6 +140,7 @@ Wiele dedykowanych interfejsów jest lepsze niż jeden ogólny. Klasa nie powinn
 ### D - Dependency Inversion Principle - Zasada odwrócenia zależności
 Klasa wymaga źródła danych, nie interesuje ją szczegóły dostarczenia tych danych, bo mogą być różne:
 Nie może być tak, że np. jakiś reader przyjmuje obiekty o danej klasie, zamiast tego powinien przyjmować obiekty z określonym interfejsem
-
+Wysokopoziomowe moduły nie powinny zależeć od modułów niskopoziomowych. Zależności pomiędzy nimi powinny być wyrażone przez intrefejsy. Interfejs nie powinien być zależny od implementacji. To implementacja powinna być zależna od interfejsu. 
+Naprawa poprzez wstrzykiwanie zależności
 
 
