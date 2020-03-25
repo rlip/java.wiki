@@ -122,7 +122,7 @@ Toy myToy = max(toys).orElseThrow(TemperTantrumException::new);
 
 ### S - Single Responsibility Principle - Pojedyncza odpowiedzialność
 Klasa (albo metoda) ma pojedynczą odpowiedzialność. Nigdy nie istnieje więcej niż 1 powód do modyfikacji
-Czyli jak 2 osoby chcą coś innego od obiektu to rozdzielić to na 2 klasy, albo jak jest coś stałego i coś co może się zmienić to najlepiej to rozdzielić tak, że zostaje stała klasa i np. fileSaver(Book book) używany do zapisu
+Czyli jak 2 osoby chcą coś innego od obiektu to rozdzielić to na 2 klasy, albo jak jest coś stałego i coś co może się zmienić to najlepiej to rozdzielić tak, że zostaje stała klasa i np. fileSaver(Book book) używany do zapisu. Trzeba używać z głową, jak będzie za dużo klas to też będzie trudno się połapać. Zwykle wystarcza aby klasa nie łamała różnych poziomów abstrakcji.
 
 ### O - Open Close Principle - otwartość na rozszerzenia, zamknięcie na modyfikacje
 Przy zmianie wymagań nie powinien być zmieniany stary kod, ale dodawany nowy, który rozszerza zachowanie
