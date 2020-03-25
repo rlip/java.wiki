@@ -132,7 +132,7 @@ Można:
 
 ### L - Liscov Substition Principle - Zasada podstawienia Liscov
 Korzystanie z funkcji klasy bazowej musi być również możliwe w przypadku podstawienia klas pochodnych
-Klasa dziecko nie może zmieniać za dużo, np. nie może być tak, że setter szerokości ustawia też długość w kwadracie, bo jeśli będziemy chcieli gdzieś użyć kwadratu jako prostokąta to mu nie ustawimy różnej szerokości i długości
+Klasa dziecko nie może zmieniać za dużo, np. nie może być tak, że setter szerokości ustawia też długość w kwadracie, bo jeśli będziemy chcieli gdzieś użyć kwadratu jako prostokąta to mu nie ustawimy różnej szerokości i długości. Metoda nadpisywana musi mieć taki same przyjmowane parametry, zwracane i w takich samych okolicznościach zwracać takiego samego typu wyjątki.
 
 ### I - Interface Separation Pricible - Zasada segregacji interfejsów
 Wiele dedykowanych interfejsów jest lepsze niż jeden ogólny. Klasa nie powinna implementować całego dużego interfejsu jeśli nie używa go w całości. Powinno się podzielić ten interfejs na małe części. Interfejs powinien odzwierciedlać potrzeby klienta.
