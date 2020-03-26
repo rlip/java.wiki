@@ -193,13 +193,15 @@ env.getProperty("disc.artist"));
         securedEnabled = true,
         jsr250Enabled = true,
         prePostEnabled = true)
+public class SecurityConfig extends WebSecurityConfigurerAdapter {
 ```
 
 securedEnabled – enables the spring @Secured annotation.
 jsr250Enabled – enables the JSR-250 standard java security annotations.
-prePostEnabled – enables the spring @PreAuthorize and PostAuthorize annotations.
+prePostEnabled – enables the spring @PreAuthorize and @PostAuthorize annotations.
 
 https://www.baeldung.com/spring-security-method-security
+Tabelka do configa - Spring w akcji V str 127 i 128
 
 # Aspekty
 Można w konfigu deklarować coś jako aspekt, i można to tam podłączyć pod jakąś funkcję i wywołać przed albo po niej s35
