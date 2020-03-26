@@ -9,7 +9,8 @@
 - [Adapter](#Adapter)
 - [Dekorator](#Dekorator)
 - [Fasada](#Fasada)
-
+>Pozostałe
+- [Metoda szablonowa](#Metoda-szablonowa)
 # Wzorce kreacyjne
 
 ### Wzorzec budowniczy
