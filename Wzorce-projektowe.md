@@ -5,12 +5,13 @@
 >Wzorce-czynnościowe
 - [Obserwator](#Obserwator)
 - [Strategia](#Strategia)
+- [Metoda szablonowa](#Metoda-szablonowa)
 >Wzorce-strukturalne
 - [Adapter](#Adapter)
 - [Dekorator](#Dekorator)
 - [Fasada](#Fasada)
 >Pozostałe
-- [Metoda szablonowa](#Metoda-szablonowa)
+
 # Wzorce kreacyjne
 
 ### Wzorzec budowniczy
@@ -174,6 +175,35 @@ Czyli można dynamicznie takie strategie ustawiać obiektowi i je zmieniać w ra
     }
 ```
 
+### Metoda szablonowa
+
+Jej zadaniem jest zdefiniowanie metody, będącej szkieletem algorytmu. Algorytm ten może być następnie dokładnie definiowany w klasach pochodnych. Niezmienna część algorytmu zostaje opisana w metodzie szablonowej, której klient nie może nadpisać (final). W metodzie szablonowej wywoływane są inne metody, reprezentujące zmienne kroki algorytmu. Mogą one być abstrakcyjne lub definiować domyślne zachowania. Klient, który chce skorzystać z algorytmu, może wykorzystać domyślną implementację bądź może utworzyć klasę pochodną i nadpisać metody opisujące zmienne fragmenty algorytmu.
+
+```java
+public abstract class AbstractExporter {
+
+    private final Report report;
+    private final PrintStream out;
+
+    AbstractExporter(Report report, PrintStream out) {
+        this.report = report;
+        this.out = out;
+    }
+
+    public final void export() { //stała metoda dla wszystkich klas pochodnych
+        beforeLabels(out);
+        handleLabels(out, report.getLabels());
+        afterLabels(out);
+
+        beforeRecords(out);
+        handleRecords();
+        afterRecords(out);
+    }
+
+    protected void beforeLabels(PrintStream out) { // metoda jak ta można nadpisać
+    }
+...
+```
 # Wzorce strukturalne
 
 Wzorce modelujące związki pomiędzy klasami, żeby były luźno powiązane. Łączenie, integracja różnych klas.
