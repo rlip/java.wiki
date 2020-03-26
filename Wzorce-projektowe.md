@@ -179,6 +179,8 @@ Czyli można dynamicznie takie strategie ustawiać obiektowi i je zmieniać w ra
 
 Jej zadaniem jest zdefiniowanie metody, będącej szkieletem algorytmu. Algorytm ten może być następnie dokładnie definiowany w klasach pochodnych. Niezmienna część algorytmu zostaje opisana w metodzie szablonowej, której klient nie może nadpisać (final). W metodzie szablonowej wywoływane są inne metody, reprezentujące zmienne kroki algorytmu. Mogą one być abstrakcyjne lub definiować domyślne zachowania. Klient, który chce skorzystać z algorytmu, może wykorzystać domyślną implementację bądź może utworzyć klasę pochodną i nadpisać metody opisujące zmienne fragmenty algorytmu.
 
+Plusy: łatwo wprowadza się alternatywne implementacje, redukcja duplikacji kodu. 
+Minusy: może trudna w utrzymaniu i sporo ogranicz kilentów - bo muszą się trzymać zdefiniowanych kroków 
 ```java
 public abstract class AbstractExporter {
 
