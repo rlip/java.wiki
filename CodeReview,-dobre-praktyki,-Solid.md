@@ -38,6 +38,27 @@
                 ProductGroup.GPR_IC.name()
         ));
 }
+--------------------------
+private final List<Order> orders;
+
+    private OrderDao() {
+        this.orders = new ArrayList<>();
+        try {
+            readOrders();
+        } catch (FileNotFoundException ex) {
+            System.err.println("Please ensure the required CSV files are present: " + ex.getMessage());
+            System.exit(1);
+        } catch (WarehouseException ex) {
+            System.err.println("Failed to initialize the warehouse: " + ex.getMessage());
+            System.exit(2);
+        }
+    }
+
+    public Collection<Order> getOrders() {
+        return orders.stream()
+            .map(Order::new)
+            .collect(Collectors.toUnmodifiableList());
+    }
 ```
 
 # Dobre praktyki
