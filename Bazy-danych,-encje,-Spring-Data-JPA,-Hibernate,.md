@@ -6,6 +6,16 @@
 - [Cascade](#cascade)
 - [JDBC](#jdbc)
 
+W SpringBoot możemy dać do do katalogu `src/main/resources` pliki `schema.sql` i `data.sql` - wtedy spring boot uruchomi je. Można też wypisać nazwy plików w spring.datasource.schema. i spring.datasource.data.
+```java
+spring:
+   datasource:
+     schema:
+     - order-schema.sql
+     - ingredient-schema.sql    
+     data:     
+     - ingredients.sql
+```
 ### Encje
 
 ``` java
@@ -153,7 +163,7 @@ Kaskadowanie operacji na encjach oznacza, że jeśli wykonamy konkretną operacj
 
 @JsonIgnore - dla jednej strony, żeby nie było nieskończonych pętli
 
-W SpringBoot możemy dać do do katalogu `src/main/resources` pliki `schema.sql` i `data.sql` - wtedy spring boot uruchomi je
+
 
 # JDBC
 ``` java
