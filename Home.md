@@ -112,6 +112,19 @@ Guava - duuużo rzeczy
 Apache commons
 ```
 
+# Logowanie
+Tak można zmienic path i poziom logowania
+```java
+logging:
+   path: /var/logs/
+   file: TacoCloud.log
+   level:
+     root: WARN
+     org:
+       springframework:
+         security: DEBUG
+```
+
 # Cache
 https://www.baeldung.com/spring-cache-tutorial, trzeba wączyc potem
 ```java
