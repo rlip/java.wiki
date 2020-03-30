@@ -2,7 +2,7 @@
 - [Formularze](#formularze)
 - [MVC](#mvc)
 - [Profile](#profile)
-- [Zasięg](#zasi-g)
+- [Zasięg](#zasięg)
 - [Wiązanie właściwości](#wi-zanie-w-a-ciwo-ci)
 - [Spring security](#spring-security)
 - [Aspekty](#aspekty)
