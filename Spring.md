@@ -220,6 +220,7 @@ jsr250Enabled – enables the JSR-250 standard java security annotations.
 prePostEnabled – enables the spring @PreAuthorize and @PostAuthorize annotations.
 
 https://www.baeldung.com/spring-security-method-security
+
 Tabelka do configa - Spring w akcji V str 127 i 128
 
 # Aspekty
