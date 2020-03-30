@@ -3,7 +3,7 @@
 - [MVC](#mvc)
 - [Profile](#profile)
 - [Zasięg](#zasięg)
-- [Wiązanie właściwości](#wi-zanie-w-a-ciwo-ci)
+- [Wiązanie właściwości](#wiązanie-właściwości)
 - [Spring security](#spring-security)
 - [Aspekty](#aspekty)
 
