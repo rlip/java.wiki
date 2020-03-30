@@ -1,3 +1,6 @@
+- [Spring](#spring)
+    + [Formularze](#formularze)
+    + [MVC:](#mvc-)
 - [Profile](#profile)
 - [Usuwanie niejednoznaczności](#usuwanie-niejednoznaczno-ci)
 - [Zasięg](#zasi-g)
