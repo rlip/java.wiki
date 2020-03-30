@@ -86,7 +86,8 @@ public class UserController {
     public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
 
 /////////////////////////////
-@RestController @RequestMapping(path="/design", produces="application/json") Obsługa żądań do /design. @CrossOrigin(origins="*") Pozwala na żądania między domenami.
+@RestController @RequestMapping(path="/design", produces="application/json") //Obsługa żądań do /design
+@CrossOrigin(origins="*") //Pozwala na żądania między domenami.
 public class DesignTacoController {
 
 /////////////////////////////
