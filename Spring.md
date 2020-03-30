@@ -98,6 +98,14 @@ public class DesignTacoController {
 public Taco postTaco(@RequestBody Taco taco) {
    return tacoRepo.save(taco); 
 }
+/////////////////////////////
+@DeleteMapping(„/{orderId}") 
+@ResponseStatus(code=HttpStatus.NO_CONTENT) 
+public void deleteOrder(@PathVariable("orderId") Long orderId) {
+   try {
+     repo.deleteById(orderId);
+   } catch (EmptyResultDataAccessException e) {
+}
 
 /////////////////////////////
 @PatchMapping(path="/{orderId}", consumes="application/json")  // przykład aktualizacji częściowej
