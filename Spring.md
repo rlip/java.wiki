@@ -1,6 +1,6 @@
 - [Spring](#spring)
     + [Formularze](#formularze)
-    + [MVC:](#mvc-)
+    + [MVC](#mvc)
 - [Profile](#profile)
 - [Usuwanie niejednoznaczności](#usuwanie-niejednoznaczno-ci)
 - [Zasięg](#zasi-g)
@@ -63,7 +63,7 @@ import javax.validation.constraints.NotBlank;
 @Pattern(regexp="^(0[1-9]|1[0-2])([\\/])([1-9][0-9])$", message="Wartość musi być w formacie MM/RR.")
 @Digits(integer=3, fraction=0, message="Nieprawidłowy kod CVV.")
 ```    
-### MVC:
+### MVC
 ``` java
 @RequestMapping("/api/user")
 @SuppressWarnings("unused")
