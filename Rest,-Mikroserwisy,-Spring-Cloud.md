@@ -46,8 +46,8 @@
 * HTTP POST http://www.appdomain.com/users
 * HTTP POST http://www.appdomain.com/users/123/accounts
 
-### PUT - aktualizacja
-PUT to w zasadzie aktualizacja pełna, do częściowej jest PATH `@PatchMapping(path="/{orderId}", consumes="application/json")`
+### PUT - aktualizacja pełna (zastąpienie)
+### PATH - aktualizacja częściowa
 201 - jeśli utworzy, jeśli zmodyfikowany: 200 (OK) - ze statusem or 204 (No Content) -bez treści
 
 * HTTP PUT http://www.appdomain.com/users/123
