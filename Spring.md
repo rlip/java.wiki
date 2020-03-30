@@ -88,9 +88,16 @@ public class UserController {
     public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
 
 /////////////////////////////
-@RestController @RequestMapping(path="/design", produces="application/json") //Obsługa żądań do /design
+@RestController @RequestMapping(path="/design", produces="application/json") // Obsługa żądań do /design
 @CrossOrigin(origins="*") //Pozwala na żądania między domenami.
 public class DesignTacoController {
+
+/////////////////////////////
+@PostMapping(consumes="application/json")
+@ResponseStatus(HttpStatus.CREATED) // zwraca 201
+public Taco postTaco(@RequestBody Taco taco) {
+   return tacoRepo.save(taco); 
+}
 
 /////////////////////////////
 @PatchMapping(path="/{orderId}", consumes="application/json")  // przykład aktualizacji częściowej
