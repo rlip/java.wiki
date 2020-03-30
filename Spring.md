@@ -42,7 +42,8 @@ public CompactDisc sgtPeppers() {
 return new SgtPeppers();
 } // to w konfiguracji tworzy komponent do springowego kontekstu. Name może zmienić nazwę
 //Tak też można od razu coś wstrzyknąć
-@Beanpublic CDPlayer cdPlayer() {
+@Bean
+public CDPlayer cdPlayer() {
 return new CDPlayer(sgtPeppers());
 }
 ```
@@ -84,7 +85,22 @@ public class UserController {
     @RequestMapping("/knight/delete/{id}")
     public String deleteKnight(@PathVariable("id") Integer id, Model model) { // jeśli robimy /id
 
+/////////////////////////////
+@RestController @RequestMapping(path="/design", produces="application/json") Obsługa żądań do /design. @CrossOrigin(origins="*") Pozwala na żądania między domenami.
+public class DesignTacoController {
+
+/////////////////////////////
+@PatchMapping(path="/{orderId}", consumes="application/json")  // przykład aktualizacji częściowej
+public Order patchOrder(@PathVariable("orderId") Long orderId, @RequestBody Order patch) {
+Order order = repo.findById(orderId).get();
+   if (patch.getDeliveryName() != null) {
+     order.setDeliveryName(patch.getDeliveryName());   
+   }
+   return repo.save(order);
+}
 ```
+
+
 Tak można robić obiekt, który będzie zapisany w sesji i będzie dostępny w różnych kontrolerach:
 ```java
 @Controller 
