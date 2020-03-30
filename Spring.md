@@ -156,6 +156,15 @@ public class DesignTacoController {
    }
 ```
 
+
+Dodanie hiperłączy w rest - HATEOAS. Spring w akcji V - 6.2.1
+```java
+<dependency>   
+   <groupId>org.springframework.boot</groupId>
+   <artifactId>spring-boot-starter-hateoas</artifactId>
+</dependency>
+```
+
 # Profile 
 Można korzystać z profili w konfiguracjach przed nazwą klasy lub metody, s90+. Komponenty bez profili przypisywane są zawsze. Ustawia się je jako spring.profiles.active lub gdy nie ustawiona to spring.profiles.default na wiele sposobów s90. Może być aktywnych wile profili na raz.
 ```java
