@@ -63,6 +63,26 @@ import javax.validation.constraints.NotBlank;
 @Digits(integer=3, fraction=0, message="Nieprawidłowy kod CVV.")
 ```    
 # MVC
+Aplikacje Springa mogą używać rest na kilka sposobów:-
+- RestTemplate - prosty synchroniczny klient dostarczny przez Spring
+- Traverson - synchroniczny, obsługujący hiperłącza klient, dostarczany przez Spring Hateoas
+- WebClient - reaktywny, asynchroniczny, wprowadzony w Spring 5
+
+### Rest template
+Ma wiele operacji, w zależności od tego jak i co chcemy wysłać i otrzymać i jakie restowe zapytanie chcemy wywołać. 
+```java
+RestTemplate rest = new RestTemplate(); //lub
+@Bean 
+public RestTemplate restTemplate() {
+   return new RestTemplate();
+}
+//////////////////
+public Ingredient createIngredient(Ingredient ingredient) {
+   return rest.postForObject("http://localhost:8080/ingredients", ingredient, Ingredient.class);
+}
+```
+
+### Pozostałe
 ``` java
 @RequestMapping("/api/user")
 @SuppressWarnings("unused")
