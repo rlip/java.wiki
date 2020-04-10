@@ -213,7 +213,7 @@ Wzorce modelujące związki pomiędzy klasami, żeby były luźno powiązane. Ł
 Rozszerza funkcjonalność na podstawie innego obiektu. Obiektu starego nie zmieniamy, a nowy adoptowujemy do nowych wymagań.
 Można np. połączyć nim różne api, ale raczej unikać żeby nie było za dużego zamieszania.
 
-Robi się nową klasę, która albo rozszerza poprzednią albo ma jako pole tą poprzednią i na niej wywołuje się stare lub noowe fuknkcjonalności
+Robi się nową klasę, która albo rozszerza poprzednią albo lepiej - ma jako pole tą poprzednią i na niej wywołuje się stare lub nowe funkcjonalności
 ```java
 OffitialTrippingEmployee ofMike = new OffitialTrippingEmployee(mike); //rozszerzeamy fukcjonalność mika nie zmieniająć jego klasy
 ofMike.goToClient();
