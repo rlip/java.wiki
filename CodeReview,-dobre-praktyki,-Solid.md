@@ -25,6 +25,7 @@
 - StringUtils.in(getParameterValue(parameters, parameterName), parameterValue, parameterValue2)
 - jeżeli controller zwraca List<SomeOjbect> to możesz go zawołać asList(restTemplate.postForObject("/path", request,SomeOjbect[].class)) 
 - longToInt:  Math.toIntExact
+- sprawdzanie czy nie null .filter(Objects::nonNull)
 ```java
 private static final List<String> PRODUCT_GROUP_LIST_TO_EXCLUDE_NO_STANDARD_OFFER;
 
