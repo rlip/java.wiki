@@ -1,5 +1,12 @@
 # Reactor
-Mono i Flux to implementacje publishera Mono strumienia reaktywnego. Można je tworzyć na postawie tablicy, listy, strumienia, czy wartości po przecinku. Dają większe możliwości od strumieni funkcyjnych: filter, map, flatmap (przekształcanie asynchroniczne), ale też distinct, skip, take, generowanie wartości(Flux.range, Flux.interval), parowanie 2 strumieni(zip, mergeWith), wybór pierwszego (first), czy operowanie na czasie jak delay, buforowanie, bądź zebranie wszystkiego do obiektu Flux zawierającego listę\: buffer(), buffer(liczbaEl).
+Mono i Flux to implementacje publishera Mono strumienia reaktywnego. Można je tworzyć na postawie tablicy, listy, strumienia, czy wartości po przecinku. Dają większe możliwości od strumieni funkcyjnych: 
+* filter, map, flatmap (przekształcanie asynchroniczne), 
+* distinct, skip, take, 
+* generowanie wartości(Flux.range, Flux.interval),
+* parowanie 2 strumieni(zip, mergeWith),
+* wybór pierwszego (first), 
+* operowanie na czasie jak delay,
+* buforowanie, bądź zebranie wszystkiego do obiektu Flux zawierającego listę: buffer(), buffer(liczbaEl).
 
 ```java
 Mono zawierający listę:
