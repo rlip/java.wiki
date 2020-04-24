@@ -5,8 +5,9 @@ Mono i Flux to implementacje publishera Mono strumienia reaktywnego. Można je t
 * generowanie wartości(Flux.range, Flux.interval),
 * parowanie 2 strumieni(zip, mergeWith),
 * wybór pierwszego (first), 
-* operowanie na czasie jak delay,
-* buforowanie, bądź zebranie wszystkiego do obiektu Flux zawierającego listę: buffer(), buffer(liczbaEl).
+* operowanie na czasie jak delay, delayElements(Duration.ofSeconds(1))
+* buforowanie, bądź zebranie wszystkiego do obiektu Flux zawierającego listę: fruitFlux.buffer(), fruitFlux.buffer(liczbaEl)
+* sprawdzenie, czy wszystkie, lub którykolwiek spełnia podane kryteria: animalFlux.all(), animalFlux.any()
 
 ```java
 Mono zawierający listę:
