@@ -1,5 +1,5 @@
 # Reactor
-Mono i Flux to implementacje publishera Mono strumienia reaktywnego. Można je tworzyć na postawie tablicy, listy, strumienia, czy wartości po przecinku. Dają większe możliwości od strumieni funkcyjnych: 
+Mono (od 0 do 1 elementów) i Flux to implementacje publishera Mono strumienia reaktywnego. Można je tworzyć na postawie tablicy, listy, strumienia, czy wartości po przecinku. Dają większe możliwości od strumieni funkcyjnych: 
 * filter, map, flatmap (przekształcanie asynchroniczne), 
 * distinct, skip, take, 
 * generowanie wartości(Flux.range, Flux.interval),
