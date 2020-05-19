@@ -1,4 +1,4 @@
-# Rx java
+# Rx
 
 ```java
 Observable<String> observable = Obaservable.just("Kowalski Jan");
