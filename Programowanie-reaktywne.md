@@ -1,3 +1,12 @@
+# Rx java
+
+```java
+Observable<String> observable = Obaservable.just("Kowalski Jan");
+observable.map(s -> s.toUpperCase())
+          .subscribe(s -> log.info(s)
+```
+
+
 # Reactor
 Mono (od 0 do 1 elementów) i Flux to implementacje publishera Mono strumienia reaktywnego. Można je tworzyć na postawie tablicy, listy, strumienia, czy wartości po przecinku. Dają większe możliwości od strumieni funkcyjnych: 
 * filter, map, flatmap (przekształcanie asynchroniczne), 
