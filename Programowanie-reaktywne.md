@@ -1,3 +1,14 @@
+# Spring Webflux
+
+To reaktywny spring mvc
+```java
+<dependency>
+   <groupId>org.springframework.boot</groupId>
+   <artifactId>spring-boot-starter-webflux</artifactId>
+</dependency>
+```
+
+
 # Rx
 
 ```java
