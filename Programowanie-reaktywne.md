@@ -3,6 +3,11 @@
 To reaktywny spring mvc. Używa Netty zamiast Tomcata. Kontroller zwraca Mono lub Flux, może też współpracować z typami RxJava: Observable, Single i Completable.
 ![](https://images.tinypic.pl/i/01006/p14jffg1omtj.png)
 ```java
+@GetMapping("/recent") 
+public Flux<Taco> recentTacos() {
+   return Flux.fromIterable(tacoRepo.findAll()).take(12);
+}
+-----------------------------------
 <dependency>
    <groupId>org.springframework.boot</groupId>
    <artifactId>spring-boot-starter-webflux</artifactId>
