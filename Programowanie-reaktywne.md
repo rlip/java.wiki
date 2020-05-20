@@ -1,6 +1,6 @@
 # Spring Webflux
 
-To reaktywny spring mvc
+To reaktywny spring mvc. Używa Netty zamiast Tomcata. Kontroller zwraca Mono lub Flux, może też współpracować z typami RxJava: Observable, Single i Completable.
 ![](https://images.tinypic.pl/i/01006/p14jffg1omtj.png)
 ```java
 <dependency>
@@ -10,7 +10,7 @@ To reaktywny spring mvc
 ```
 
 
-# Rx
+# RxJava
 
 ```java
 Observable<String> observable = Obaservable.just("Kowalski Jan");
