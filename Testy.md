@@ -11,6 +11,17 @@ spy - wszystko działa jak w oryginale, możemy coś nadpisać
 
 
 ### junit5 + mockito
+Zalety:
+``java
+@DisplayName("Naza testu")
+assertAll(
+() -> assertEquals( ... ),
+() -> assertEquals( ... ),
+); 
+
+
+assertThrows(Błąd.class, metodaZBłędem)
+```
 ```java
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
