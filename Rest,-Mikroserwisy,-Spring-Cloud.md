@@ -326,8 +326,12 @@ Można zrobić, że jak będzie jakieś runtime exception to zwróci jakieś dom
 ```
 
 # Swagger - dokumentacja
+
+
 /swagger-ui.html   --html
 /v2/api-docs   --json
+
+swagger-codegen-maven-plugin - pozwala na wygenerowanie klienta api z jsona
 
 ```java
 		<dependency>
@@ -381,6 +385,9 @@ public Customer getCustomer(@ApiParam(value= "Unique id of customer", example = 
 
 
 ```
+
+
+
 
 # Filtrowanie
 ### Statyczne
