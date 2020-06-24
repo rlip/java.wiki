@@ -350,6 +350,7 @@ public class SwaggerConfig {
         return new Docket(DocumentationType.SWAGGER_2)
          .select()
          .paths(PathSelector.ant("/api/**"))  //tu można wymienić jakie ścieżki nas interesują, jeśli nie wszystkie
+         .apis(RequestHandlerSelectors.basePackage("com.commarch.custormer.api.rest")) // to jak wyżej, tylko ogranicza do pakietu
          .build()
          .apiInfo(createApiInfo()));
         
