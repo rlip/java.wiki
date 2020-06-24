@@ -337,7 +337,7 @@ Można zrobić, że jak będzie jakieś runtime exception to zwróci jakieś dom
 		</dependency>
 		<dependency>
 			<groupId>io.springfox</groupId>
-			<artifactId>springfox-swagger-ui</artifactId>
+			<artifactId>springfox-swagger-ui</artifactId>  // to jest dla strony html
 			<version>2.4.0</version>
 		</dependency>
 /////////////
@@ -346,10 +346,39 @@ Można zrobić, że jak będzie jakieś runtime exception to zwróci jakieś dom
 public class SwaggerConfig {
 
     @Bean
-    public Docket api() {
-        return new Docket(DocumentationType.SWAGGER_2);
+    public Docket api() {  //to służy do ustawiania opisów dokumentacji
+        return new Docket(DocumentationType.SWAGGER_2)
+         .select()
+         .paths(PathSelector.ant("/api/**"))  //tu można wymienić jakie ścieżki nas interesują, jeśli nie wszystkie
+         .build()
+         .apiInfo(createApiInfo()));
+        
+    }
+
+    private createApiInfo(){
+          return ApiInfo(
+           "Customer API",
+           "Customer database",
+           "1.01",
+           "comarch.com/termsOfService",
+           new Contact(
+                      "Roman L",
+                      "comarch.com",
+                      "limpr@gmail.com"
+           ),
+           "licencja",
+           "comarch.com/licence"
+          )
     }
 }
+///////////////
+//to nie obowiązkowe, dodaje do opisu
+@GetMaping
+@ApiOperation(value = "Find customer by id", notes = "Resturns by given id")
+public Customer getCustomer(@ApiParam(value= "Unique id of customer", example = "145") @PathVariable int id) { 
+}
+
+
 ```
 
 # Filtrowanie
