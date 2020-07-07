@@ -176,6 +176,26 @@ w junit4:
         Assertions.assertEquals(1, electricityMeter.getKwh());
     }
 ----------------------------------------
+
+    @DisplayName("Should not throw exceptions When saveConsentList")
+    @Test
+    public void shouldNotThrowExceptionsWhenSaveConsentList() {
+        doNothing()
+                .when(restTemplate)
+                .put(
+                        isA(URI.class),
+                        isA(Object.class)
+                );
+
+        //When, Then
+        assertDoesNotThrow(() -> {
+            List<SaveCustomerConsentRequest> saveCustomerConsentRequestList = new ArrayList<>();
+            saveCustomerConsentRequestList.add(new SaveCustomerConsentRequest());
+            customerConsentClient.saveConsentList(saveCustomerConsentRequestList);
+        });
+    }
+
+----------------------------------------
 //mozna grupować testy
 @RunWith(JUnitPlatform.class)
 //@SelectPackages("electricity") // tak można cały pakiet
