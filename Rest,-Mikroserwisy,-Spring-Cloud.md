@@ -127,6 +127,21 @@ public interface CurrencyExchangeServiceProxy {
    // i w metodzie:
     CurrencyConversionBeen response = currencyExchangeServiceProxy.retrieveExchangeValue(from, to);
 //////
+Nowsze:
+<dependency>
+   <groupId>org.springframework.cloud</groupId>
+   <artifactId>spring-cloud-starter-openfeign</artifactId>
+</dependency>
+--
+ @Configuration
+ @EnableFeignClients
+ public RestClientConfiguration { }
+--
+@FeignClient("ingredient-service")
+public interface IngredientClient {
+   @GetMapping("/ingredients/{id}")
+   Ingredient getIngredient(@PathVariable("id") String id);
+}
 ```
 # Ribbon Load Balancer
 <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId> to też dodaje ribona
