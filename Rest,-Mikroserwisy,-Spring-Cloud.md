@@ -129,6 +129,7 @@ public interface CurrencyExchangeServiceProxy {
 //////
 ```
 # Ribbon Load Balancer
+<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId> to też dodaje ribona
 ```java
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
@@ -189,7 +190,7 @@ public class NetflixEurekaNamingServerApplication {
            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
         </dependency>
 /////
-eureka.client.service-url.default-zone=http://localhost:8761
+eureka.client.service-url.default-zone=http://localhost:8761/eureka/
 /////
 @EnableDiscoveryClient
 @SpringBootApplication
