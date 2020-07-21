@@ -154,6 +154,12 @@ spring.application.name=netflix-eureka-naming-server
 server.port=8761
 eureka.client.register-with-eureka=false
 eureka.client.fetch-registry=false
+--
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+		</dependency>
+
 ////
 @EnableEurekaServer
 @SpringBootApplication
@@ -163,7 +169,7 @@ public class NetflixEurekaNamingServerApplication {
 ```java
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
-			<artifactId>spring-cloud-starter-eureka</artifactId>
+			<artifactId>spring-cloud-starter-eureka</artifactId>  //nazwa z netflix jest nowsza
 			<version>1.4.7.RELEASE</version>
 		</dependency>
 /////
