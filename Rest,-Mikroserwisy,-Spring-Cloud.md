@@ -152,8 +152,8 @@ currency-exchange-service.ribbon.listOfServers=http://localhost:8000,http://loca
 ```java
 spring.application.name=netflix-eureka-naming-server
 server.port=8761
-eureka.client.register-with-eureka=false
-eureka.client.fetch-registry=false
+eureka.client.register-with-eureka=false    //czy zarejestrwowąć się jako usługa na innych egzemplarzach eureki
+eureka.client.fetch-registry=false   //czy pobierać rejestr z innych eurek (to i to wyżej, jest po to żeby niebyło błędu przy lokalnym uruchomieniu)
 --
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
@@ -172,6 +172,22 @@ public class NetflixEurekaNamingServerApplication {
 			<artifactId>spring-cloud-starter-eureka</artifactId>  //nazwa z netflix jest nowsza
 			<version>1.4.7.RELEASE</version>
 		</dependency>
+--------------nowsze:
+        <properties>
+           <spring-cloud.version>Finchley.SR1</spring-cloud.version>
+        </properties>
+---
+        <dependency>       
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-dependencies</artifactId>
+            <version>${spring-cloud.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+        <dependency>
+           <groupId>org.springframework.cloud</groupId>
+           <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
 /////
 eureka.client.service-url.default-zone=http://localhost:8761
 /////
@@ -180,8 +196,8 @@ eureka.client.service-url.default-zone=http://localhost:8761
 public class CurrencyConversionServiceApplication {
 
 ```
-Tak mi coś nie działa jak wyrejestrowanie serwisu po jego zatrzymaniu ale jak dodałem eureka.server.enableSelfPreservation=false to zaczęło działać
-
+eureka.server.enableSelfPreservation=false - wyłącza tryb utrzymania egzemplarza (serwisy powinny odnawiać rejestrację co 30 sekund,
+jak nie zrobią tego 3 razy albo usługa jest utrzymywana (przy true), lub wyrejestrowana (przy false). True jest dobre na produkcję, żeby w przypadku chwilowych problemów z siecią nie wyrejestrowywać serwisów. 
 
 
 
