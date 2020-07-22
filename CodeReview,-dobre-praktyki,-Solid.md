@@ -27,7 +27,7 @@
 - longToInt:  Math.toIntExact
 - sprawdzanie czy nie null .filter(Objects::nonNull)
 - czas:
-``java
+```java
 LocalDateTime.from(statusRequestBackwardsCompilant.getResumeDate())
 .toInstant()
 .atZone(ZoneId.systemDefault()));
