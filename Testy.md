@@ -36,7 +36,7 @@ import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 //@SpringBootTest -- włączyć jeśli kontekst
-@ExtendWith(MockitoExtension.class)
+@ExtendWith(MockitoExtension.class) // @Mock włączamy albo tak, albo przez MockitoAnnotations::initMocks, a bez tego można i tak użyć Mockito.mock
 public class TodoBusinessImpMockInjectTest {
 
     @Mock
