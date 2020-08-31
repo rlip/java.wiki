@@ -195,6 +195,10 @@ w junit4:
         });
     }
 
+ assertThatThrownBy(() -> new DictionaryEntrySystemMaskFilter(""))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Maska systemu nie może być pusta");
+
 ----------------------------------------
 //mozna grupować testy
 @RunWith(JUnitPlatform.class)
