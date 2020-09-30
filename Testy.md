@@ -1,6 +1,8 @@
 - [junit5 + mockito](#junit5---mockito)
-- [Hamcrest](#hamcrest---dodaje-troch--macher-w)
+- [Hamcrest - dodaje trochę macherów](#hamcrest---dodaje-troch--macher-w)
 - [Groovy](#groovy)
+- [testy mvc java](#testy-mvc-java)
+- [testy mvc groovy](#testy-mvc-groovy)
 
 stub - jeśli jedyną rzeczą które chcemy zrobić z daną klasą to zasymulować zwracanie czegoś dla jakieś funkcji
 
