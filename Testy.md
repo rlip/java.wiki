@@ -478,3 +478,75 @@ class PublisherSpec extends Specification {
 }
 ```
 
+# testy mvc java
+```java
+@ExtendWith(MockitoExtension.class)
+class RegonDataControllerTest {
+
+    private MockMvc mockMvc;
+
+    @Mock
+    private RegonDataService regonDataService;
+
+    @InjectMocks
+    private RegonDataController controller;
+
+    private static final String NIP = "1234";
+    private static final String PROCESS_NUMBER = "ABC123";
+    private static final int DATA_VALIDITY_DAYS = 15;
+
+    @BeforeEach
+    public void init() {
+        mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+    }
+
+    @DisplayName("Should status ok when patch findRegonDataByNip")
+    @Test
+    void shouldStatusOkWhenPatchFindRegonDataByNip() throws Exception {
+        mockMvc.perform(
+                patch(REGON_DATA + REGISTERED_PROCESSES + "/" + PROCESS_NUMBER)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nip\":\"" + NIP + "\",\"dataValidityDays\":" + DATA_VALIDITY_DAYS + "}")
+        )
+                .andExpect(status().isOk());
+    }
+```
+# testy mvc groovy
+
+```java
+class RegonDataControllerTest extends Specification {
+    public static final String NIP = "1234"
+    public static final String PROCESS_NUMBER = "ABC123"
+    public static final int DATA_VALIDITY_DAYS = 15
+
+    private static Gson gson = new Gson()
+
+    def regonDataService
+    def objectParamsController
+    private MockMvc mockMvc
+
+    void setup() {
+        regonDataService = Mock(RegonDataService)
+        regonDataService.findRegonDataByNip(_ as String, _ as String, _ as int) >> new RegonDataResponse()
+        objectParamsController = new RegonDataController(regonDataService)
+        mockMvc = MockMvcBuilders.standaloneSetup(objectParamsController).build()
+    }
+
+    def "Should status ok When patch findRegonDataByNip"() {
+        when:
+        Map params = [
+                nip             : NIP,
+                dataValidityDays: DATA_VALIDITY_DAYS
+        ]
+        def results = mockMvc.perform(
+                patch(REGON_DATA + REGISTERED_PROCESSES + "/" + PROCESS_NUMBER)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(gson.toJson(params))
+        )
+        then:
+        results
+                .andExpect(status().isOk())
+        1 * regonDataService.findRegonDataByNip(NIP, PROCESS_NUMBER, DATA_VALIDITY_DAYS)
+    }
+```
+
