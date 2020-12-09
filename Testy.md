@@ -4,7 +4,7 @@
 - [testy mvc java](#testy-mvc-java)
 - [testy mvc groovy](#testy-mvc-groovy)
 
-stub - jeśli jedyną rzeczą które chcemy zrobić z daną klasą to zasymulować zwracanie czegoś dla jakieś funkcji
+stub - symulacja jakiegoś zachowania, stosujemy jeśli jedyną rzeczą które chcemy zrobić z daną klasą to zasymulować zwracanie czegoś dla jakieś funkcji
 
 mock - to co stub, ale ważne są interakcje, że taka metoda została wykonana odpowienią liczbe razy i może w prawidłowej kolejności
 
