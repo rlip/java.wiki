@@ -173,6 +173,7 @@ LinkedHashMap - zapamiętuje kolejność
 TreeMap - kolejność naturalna
 ```
 # Wątki
+Callable, albo Runnable.
 ``` java
 Executors.newFixedThreadPool() // ExecutorService mające 2 wątki
 Executors.newScheduledThreadPool(2) // ScheduledExecutorService mające 2 wątki
