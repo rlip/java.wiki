@@ -6,7 +6,7 @@
 
 stub - symulacja jakiegoś zachowania, stosujemy jeśli jedyną rzeczą które chcemy zrobić z daną klasą to zasymulować zwracanie czegoś dla jakieś funkcji
 
-mock - to co stub, ale ważne są interakcje, że taka metoda została wykonana odpowienią liczbe razy i może w prawidłowej kolejności
+mock - to co stub, ale ważne są interakcje, ale możemy tu spawdzić jaka metoda została wykonana ile razy i może w prawidłowej kolejności
 
 spy - wszystko działa jak w oryginale, możemy coś nadpisać
 
