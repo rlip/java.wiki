@@ -4,6 +4,222 @@
 - [testy mvc java](#testy-mvc-java)
 - [testy mvc groovy](#testy-mvc-groovy)
 
+
+
+ Spis treści
+Wprowadzenie
+Jednostka w testach jednostkowych
+Granice jednostki
+Bohaterowie testów jednostkowych – mock i stub
+Czym jest stub?
+Czym jest mock?
+Jaka jest różnica pomiędzy mock i stub?
+Biblioteka Mockito
+Tworzenie mock’ów
+Weryfikacja wywołań metod
+Stub czy mock?
+Używanie mock’ów a higiena
+Dodatkowe materiały do nauki
+Zadanie do wykonania
+Podsumowanie
+Samouczkowy newsletter
+Profil Samouczka na Facebooku
+WprowadzeniePermalink
+Zanim przejdę do omówienia obiektów pomocniczych mock1 i stub, muszę wyjaśnić kilka pojęć związanych z testami jednostkowymi.
+
+Jednostka w testach jednostkowychPermalink
+W artykule wprowadzającym do testów jednostkowych wspomniałem o definicji jednostki. Jednostka to fragment kodu, który testowany jest przy pomocy testów jednostkowych. W większości przypadków jest to pojedyncza klasa.
+
+Projekty programistyczne zawierają wiele klas. Klasy te, zgodnie z zasadą pojedynczej odpowiedzialności (ang. Single Responsibility Principle) będącą częścią SOLID, powinny być odpowiedzialne za jedną funkcjonalność. W praktyce sprowadza się to do tego, że klasa posiada zależności, które pomagają tę funkcjonalność wykonać.
+
+Na przykład klasa odpowiedzialna za wyszukanie najtańszego połączenia lotniczego pomiędzy Wrocławiem a Barceloną zależna jest od innych klas, które udostępniają ceny połączeń u różnych operatorów.
+
+Klasa odpowiedzialna za wyszukanie najtańszego samochodu do wynajęcia porównuje oferty różnych agencji zajmujących się wynajmem.
+
+Z kolei klasa odpowiedzialna za znalezienie najtańszej podróży może korzystać z obu wcześniej wspomnianych klas. Może to prowadzić do skomplikowanej sieci zależności.
+
+
+Przykładowy diagram zależności klas
+Granice jednostkiPermalink
+W takiej sieci każda klasa może być jednostką, która ma swój zestaw testów jednostkowych. Zależności klasy są poza granicami jednostki.
+
+Szczególnie jeśli wymagają dostępu do zewnętrznych źródeł danych, takich jak baza danych, pliki na dysku twardym czy zewnętrze API udostępniane przez HTTP.
+
+Test jednostkowy powinien testować wyłącznie jednostkę. Zależności będące poza nią nie powinny być testowane w testach jednostkowych 2. Innymi słowy wszystko co jest poza granicami jednostki powinno być w trakcie testów “wyłączone”.
+
+Biorąc pod uwagę diagram, który pokazałem wcześniej testy jednostkowe klasy TripPlanner powinny odpowiednio obsłużyć zależność od klas FlightScanner i CarRental. Do odpowiedniego obsłużenia tego typu zależności w testach jednostkowych służą obiekty typu mock czy stub.
+
+Pobierz opracowania zadań z rozmów kwalifikacyjnych
+
+Przygotowałem rozwiązania kilku zadań algorytmicznych z rozmów kwalifikacyjnych. Rozkładam je na czynniki pierwsze i pokazuję różne sposoby ich rozwiązania. Dołącz do grupy ponad 6147 Samouków, którzy jako pierwsi dowiadują się o nowych treściach na blogu, a prześlę je na Twój e-mail.
+
+Dodaj mnie do newslettera
+Bohaterowie testów jednostkowych – mock i stubPermalink
+Poniżej możesz zobaczyć przykładową klasę, która może być użyta do agregowania lotów udostępnianych przez różnych przewoźników:
+
+public interface Airline {
+    List<Flight> findFlight(String departureAirport,
+                            String destinationAirport,
+                            LocalDate flightDate) throws FlightException;
+}
+public class FlightScanner {
+
+    private final Airline[] airlines;
+
+    public FlightScanner(Airline... airlines) {
+        this.airlines = airlines;
+    }
+
+    public Flight findCheapestFlight(String departure, String destination, LocalDate flightDate) {
+        Optional<Flight> cheapestFlight = Arrays.stream(airlines)
+                .map(a -> {
+                    try {
+                        return a.findFlight(departure, destination, flightDate);
+                    } catch (FlightException e) {
+                        // log
+                        List<Flight> empty = Collections.emptyList();
+                        return empty;
+                    }
+                })
+                .flatMap(List::stream)
+                .min(Comparator.comparing(Flight::getPrice));
+
+        return cheapestFlight.orElse(null);
+    }
+}
+Klasa FlightScanner używa wielu przewoźników. Zależność ta dostarczona jest w konstruktorze w formie tablicy obiektów implementujących interfejs Airline. Następnie w metodzie findCheapestFlight loty zwracane przez różnych przewoźników są agregowane. Metoda zwraca najtańszy lot spełniający warunki, albo null jeśli lot nie zostanie znaleziony.
+
+Do utworzenia testów jednostkowych dla klasy FlightScanner potrzebne są instancje implementujące interfejs Airline. Rzeczywiste obiekty, które pobierają dane z linii lotniczych nie są dobrym pomysłem z kilku powodów:
+
+testy jednostkowe stają się testami integracyjnymi,
+testy jednostkowe zależą od stanu zewnętrznych usług, które czasami mogą nie działać,
+zewnętrzne usługi mogą zwracać różne dane w zależności od czasu ich wywołania,
+wydłuża się czas trwania testów jednostkowych (odpytywanie zewnętrznego API zabiera czas).
+W związku z tymi wadami powstaje potrzeba zastąpienia rzeczywistej implementacji interfejsu Airline obiektem pomocniczym używanym wyłącznie w trakcie testów.
+
+Samodzielne pisanie klas stub’ów czy mock’ów nie jest potrzebne. Przykłady, które tu pokazuję mają służyć wyłącznie zrozumieniu co dzieje się w trakcie użycia obiektów tego typu. W praktyce klasy te tworzone są w dużo prostszy sposób przy użyciu dedykowanych bibliotek. Jedną z nich, Mockito, opisuję w dalszej części artykułu.
+
+Czym jest stub?Permalink
+Stub to obiekt, który w testach służy do imitowania właściwej implementacji. Jego zadaniem jest wyłącznie zwrócenie zadanej wartości. Przykładowy test jednostkowy używający kilku obiektów typu stub może wyglądać następująco:
+
+class FlightScannerTestStubs {
+
+    private Airline stub1 = (departureAirport, destinationAirport, flightDate) -> Collections.singletonList(
+        new Flight("AB1234", new BigDecimal(100), "WRO", "BCN")
+    );
+
+    private Airline stub2 = (departureAirport, destinationAirport, flightDate) -> Collections.singletonList(
+        new Flight("AB2345", new BigDecimal(200), "WRO", "BCN")
+    );
+
+    private Airline stub3 = (departureAirport, destinationAirport, flightDate) -> { throw new FlightException("BOOM!"); };
+
+    @Test
+    void shouldFindLowestPrice() {
+        FlightScanner flightScanner = new FlightScanner(stub1, stub2, stub3);
+        assertThat(flightScanner.findCheapestFlight("not", "important", null).getFlightNumber(), is("AB1234"));
+    }
+}
+Interfejs Airline jest interfejsem funkcyjnym. Dzięki temu w przykładzie mogłem użyć wyrażeń lambda. Instancje stub1, stub2 i stub3 zachowują się w ten sam sposób przy każdym ich wywołaniu.
+
+Dzięki tym obiektom zastąpiłem zależności klasy FlightScanner. Wartości zwracane przez te obiekty użyte są do wyszukania najtańszego lotu. W tym przypadku kod najtańszego lotu to AB1234. Lot ten zwrócony jest przez obiekt stub1.
+
+Czym jest mock?Permalink
+Mock to obiekt, którego używa się zamiast rzeczywistej implementacji w trakcie testów jednostkowych. Pozwala on na określenie jakich interakcji spodziewamy się w trakcie testów. Następnie można sprawdzić czy spodziewane interakcje rzeczywiście wystąpiły.
+
+Przykładowa implementacja mock’a interfejsu Airline może wyglądać następująco:
+
+private static final class AirlineMock implements Airline {
+
+    private static final class MethodInvocation {
+        String departureAirport;
+        String arrivalAirport;
+        LocalDate flightDate;
+
+        MethodInvocation(String departureAirport, String arrivalAirport, LocalDate flightDate) {
+            this.departureAirport = departureAirport;
+            this.arrivalAirport = arrivalAirport;
+            this.flightDate = flightDate;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            MethodInvocation methodInvocation = (MethodInvocation) o;
+            return Objects.equals(departureAirport, methodInvocation.departureAirport) &&
+                    Objects.equals(arrivalAirport, methodInvocation.arrivalAirport) &&
+                    Objects.equals(flightDate, methodInvocation.flightDate);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(departureAirport, arrivalAirport, flightDate);
+        }
+    }
+
+    private final Set<MethodInvocation> invocations = new HashSet<>();
+
+    void verifyCalled(String departureAirport, String destinationAirport, LocalDate flightDate) {
+        boolean wasCalled = invocations.contains(new MethodInvocation(departureAirport, destinationAirport, flightDate));
+        if (!wasCalled) {
+            throw new AssertionError("One of the expected invocations wasn't called!");
+        }
+    }
+
+    @Override
+    public List<Flight> findFlight(String departureAirport, String destinationAirport, LocalDate flightDate) {
+        invocations.add(new MethodInvocation(departureAirport, destinationAirport, flightDate));
+        return Collections.emptyList();
+    }
+}
+Teraz rozbiję ten kod na mniejsze fragmenty.
+
+Klasa AirlineMock reprezentująca mock’a zwiera jeden atrybut – zbiór. Wewnątrz tego zbioru trzymane są parametry wywołań mock’a. Wartości zbioru reprezentowane są przez klasę wewnętrzną MethodInvocation. Ta klasa grupuje parametry przekazywane do metody findFlight interfejsu Airline.
+
+private final Set<MethodInvocation> invocations = new HashSet<>();
+Klasa AirlineMock implementuje interfejs Airline. Implementacja metody interfejsu Airline bazuje na wcześniej opisanym zbiorze. Każde wywołanie metody dodaje do tego zbioru parametry wywołania metody:
+
+@Override
+public List<Flight> findFlight(String departureAirport, String destinationAirport, LocalDate flightDate) {
+    invocations.add(new MethodInvocation(departureAirport, destinationAirport, flightDate));
+    return Collections.emptyList();
+}
+Kluczowa w tej klasie jest metoda verifyCalled. To właśnie możliwość weryfikowania wywołań odróżnia mock’i od stub’ów:
+
+void verifyCalled(String departureAirport, String destinationAirport, LocalDate flightDate) {
+    boolean wasCalled = invocations.contains(new MethodInvocation(departureAirport, destinationAirport, flightDate));
+    if (!wasCalled) {
+        throw new AssertionError("One of the expected invocations wasn't called!");
+    }
+}
+Użycie mock’a w kodzie testu może wyglądać następująco:
+
+@Test
+void shouldFindLowestPrice() {
+    String departureAirport = "departure";
+    String destinationAirport = "arrival";
+    LocalDate day = LocalDate.of(2018, 9, 22);
+    AirlineMock mock1 = new AirlineMock();
+    AirlineMock mock2 = new AirlineMock();
+
+    FlightScanner flightScanner = new FlightScanner(mock1, mock2);
+    flightScanner.findCheapestFlight(departureAirport, destinationAirport, day);
+
+    mock1.verifyCalled(departureAirport, destinationAirport, day);
+    mock2.verifyCalled(departureAirport, destinationAirport, day);
+}
+
+Mock to stub na sterydach ;).
+
+Stub to obiekt, który podstawiasz w teście za właściwą implementację. Stub pozwala jedynie na określenie zachowania obiektu, który imituje.
+
+Mock to także obiekt, który podstawiasz w teście za właściwą implementację. W tym przypadku, poza określeniem zachowania3 masz możliwość jego weryfikacji. Innymi słowy mock’i pozwalają sprawdzać czy dany obiekt został użyty, jakie metody były wywołane w trakcie testu, jakie parametry były użyte w trakcie tych wywołań.
+
 stub - symulacja jakiegoś zachowania, stosujemy jeśli jedyną rzeczą które chcemy zrobić z daną klasą to zasymulować zwracanie czegoś dla jakieś funkcji
 
 mock - to co stub, ale ważne są interakcje, ale możemy tu spawdzić czy dany obiek został użyty, jaka metoda została wykonana ile razy i może w prawidłowej kolejności
