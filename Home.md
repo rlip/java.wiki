@@ -107,7 +107,11 @@ C:\apache-maven-3.6.0-bin\apache-maven-3.6.0\bin\mvn package spring-boot:repacka
 ```
 # Biblioteki
 ```
-Lombok - biblioteka, żeby było szybciej przez adnotacje
+### Lombok
+@Accessors(chain=true) // chain - setery zwracają this || fluent - getery i setery bez get i set || prefix  - usuwa prefix 
+https://projectlombok.org/features/experimental/Accessors
+
+
 Guava - duuużo rzeczy
 Apache commons
 ```
