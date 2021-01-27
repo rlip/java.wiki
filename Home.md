@@ -524,3 +524,35 @@ List<?> is somewhat analogous to List<? extends Object>. So the difference betwe
 Operator == sprawdza tylko czy są to dokładnie te same obiekty, a to nie jest prawda. Stąd metoda equals — jako mechanizm w Javie do porównania, czy obiekty ‘znaczą to samo’ bardziej niż ‘są tym samym obiektem’.
 
 
+# Wyjątki
+```
+                   +-----------+
+           | Throwable |
+                   +-----------+
+                    /         \
+           /           \
+          +-------+          +-----------+
+          | Error |          | Exception |
+          +-------+          +-----------+
+       /  |  \           / |        \
+         \________/      \______/         \
+                            +------------------+
+    unchecked     checked    | RuntimeException |
+                    +------------------+
+                      /   |    |      \
+                     \_________________/
+                       
+                       unchecked
+```
+
+### checked 
+
+Ma w swojej hierarchii dziedziczenia ma Exception i nie ma RuntimeException. Musi zostać obzłużony, bo inaczej będzie błąd kompilacji. Stosuje się, jeśli może zostać naprawiony.
+
+### unchecked 
+
+Dziedziczy po Error albo RuntimeException. Nie musi zostać obsłużony, ale wywyali program
+
+
+
+
