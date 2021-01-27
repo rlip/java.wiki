@@ -214,6 +214,8 @@ Ustawia się za pomocą @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE) stasowan
 - Session (sesja) — w aplikacji internetowej jedna instancja obiektu utworzona dla każdej sesji;
 - Request (żądanie) — w aplikacji internetowej jedna instancja obiektu utworzona
 dla każdego żądania.
+- application
+- websocket
 
 jak używamy session lub request to trzeba użyć proxy by można te pole tym zainicjalizować przy starcie kontentu, zanim jest sesja czy request s103
 ```java
