@@ -1,8 +1,6 @@
 ```
 mongo // włączmay
-
 show dbs // lista kolekcji
-
 use snacktime // przełączenie na kolekcję snacktime
 ```
 FIND
