@@ -2,8 +2,10 @@
 mongo // włączmay
 show dbs // lista kolekcji
 use snacktime // przełączenie na kolekcję snacktime
+db.stats() // statystki
+db.companies.drop() // usuwa kolekcję companies
 ```
-FIND
+### FIND
 ```
 db.passengers.find() // znajduje wszystko (zwraca kursor)
 db.passengers.find().pretty()  // j.w. z formatowaniem
@@ -21,7 +23,7 @@ db.FavouriteSnack.find({preptime: {$nin:["10m"]}}) // not in preptime 10min
 db.flightData.find({distance: {$gt: 100}})
 db.flightData.findOne({distance: {$gt: 100}})
 ```
-C_UD
+### C_UD
 ```
 db.FavouriteSnack.insertOne({snack: "popcorn"}) //dodaje jeden
 db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}])
@@ -32,5 +34,14 @@ db.flightData.update({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: fals
 db.flightData.replace({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}) // też zamienia
 db.FavouriteSnack.remove({snack: "popcorn"})
 db.FavouriteSnack.deleteOne({snack: "popcorn"})
+db.FavouriteSnack.deleteMany({})
 ```
+### typy
+```
+db.numbers.insertOne({a: NumberInt(1)})
+typeof db.numbers.findOne().a
+```
+
+
+
 
