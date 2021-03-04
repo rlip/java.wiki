@@ -4,26 +4,33 @@ mongo // włączmay
 show dbs // lista kolekcji
 
 use snacktime // przełączenie na kolekcję snacktime
+```
+FIND
+```
+db.FavouriteSnack.find() // znajduje wszystko (zwraca kursor)
+db.FavouriteSnack.find().pretty()  // j.w. z formatowaniem
+db.passengers.find().toArray() // wszystko jako array
+db.passengers.find().forEach(data => {printjson(data.age)})
 
-db.FavouriteSnack.find({}) // znajduje wszystko
-db.FavouriteSnack.find({}).pretty()  // j.w. z formatowaniem
+// Pola
+db.passengers.find({},{name: 1}).pretty() //zwraca id i name
+db.passengers.find({},{name: 1, _id: 0}).pretty() //zwraca tylko name
 
 db.FavouriteSnack.find({"snack": "cupcake"}, {preptime: {$nin:["10m"]}}) 
 db.FavouriteSnack.find({preptime: {$nin:["10m"]}}) // not in preptime 10min
 db.flightData.find({distance: {$gt: 100}})
 db.flightData.findOne({distance: {$gt: 100}})
-
+```
+CRUD
+```
 db.FavouriteSnack.insertOne({snack: "popcorn"}) //dodaje jeden
 db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}])
 
 db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) 
 db.FavouriteSnack.updateMany({preptime: "45m"},{$set: {preptime: "50m"}})
 db.flightData.update({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}); //to zamienia!
-db.flightData.update({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}) // też zamienia
-
-
+db.flightData.replace({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}) // też zamienia
 db.FavouriteSnack.remove({snack: "popcorn"})
 db.FavouriteSnack.deleteOne({snack: "popcorn"})
-
-
 ```
+
