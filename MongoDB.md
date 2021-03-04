@@ -37,6 +37,7 @@ db.FavouriteSnack.deleteOne({snack: "popcorn"})
 db.FavouriteSnack.deleteMany({})
 ```
 ### typy
+liczba - domyślnie float
 ```
 db.numbers.insertOne({a: NumberInt(1)})
 typeof db.numbers.findOne().a
