@@ -5,10 +5,12 @@ use snacktime // przełączenie na kolekcję snacktime
 ```
 FIND
 ```
-db.FavouriteSnack.find() // znajduje wszystko (zwraca kursor)
-db.FavouriteSnack.find().pretty()  // j.w. z formatowaniem
+db.passengers.find() // znajduje wszystko (zwraca kursor)
+db.passengers.find().pretty()  // j.w. z formatowaniem
 db.passengers.find().toArray() // wszystko jako array
 db.passengers.find().forEach(data => {printjson(data.age)})
+db.passengers.findOne({"name" : "Scott Tolib"}).hobbies
+db.flightData.find({"status.description": "on-time"})
 
 // Pola
 db.passengers.find({},{name: 1}).pretty() //zwraca id i name
@@ -19,7 +21,7 @@ db.FavouriteSnack.find({preptime: {$nin:["10m"]}}) // not in preptime 10min
 db.flightData.find({distance: {$gt: 100}})
 db.flightData.findOne({distance: {$gt: 100}})
 ```
-CRUD
+C_UD
 ```
 db.FavouriteSnack.insertOne({snack: "popcorn"}) //dodaje jeden
 db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}])
