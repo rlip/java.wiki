@@ -27,14 +27,18 @@ db.FavouriteSnack.find({preptime: {$nin:["10m"]}}) // not in preptime 10min
 db.flightData.find({distance: {$gt: 100}})
 db.flightData.findOne({distance: {$gt: 100}})
 ```
-### C_UD
+### Create
 ```
 db.FavouriteSnack.insertOne({snack: "popcorn"}) //dodaje jeden
 db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}])
-//domyśnie jest oredered insert - dodaje tak długo, przerwie dodawanie jak będzie błąd. Żeby pominiął błędy trzeba wyłączyć ordered: 
-db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}], {ordered: false})
 db.FavouriteSnack.insert() // tak też można ale nie polecane
 
+//domyśnie jest oredered insert - dodaje tak długo, przerwie dodawanie jak będzie błąd. Żeby pominiął błędy trzeba wyłączyć ordered: 
+db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}], {ordered: false})
+
+```
+### Update, Delete
+```
 db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) 
 db.FavouriteSnack.updateMany({preptime: "45m"},{$set: {preptime: "50m"}})
 db.flightData.update({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}); //to zamienia!
