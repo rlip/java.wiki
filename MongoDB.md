@@ -36,8 +36,13 @@ db.movies.find({$or:[{"rating.average": {$lt: 5 }}, {"rating.average": {$gt: 9.3
 // nie dawać niżej tej sammej nazwy bo się pierwsza nadpisze
 db.movies.find({"rating.average": {$gt: 9}, genres: "Drama"}).count() 
 db.movies.find({"runtime": {$not:  {$eq: 60 }}}).count()  //można też $neq
-//mające pole age (false nie ma)
-db.users.find({age: {$exists: true}})
+
+
+//exists & type
+db.users.find({age: {$exists: true}}) //mające pole age (false nie ma)
+db.users.find({age: {$exists: true, $ne: null}}) //bez nuli
+db.users.find({age: {$type: "number"}})
+
 
 ```
 ### Create
