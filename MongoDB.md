@@ -47,6 +47,8 @@ typeof db.numbers.findOne().a
 ### joiny
 ![lookup](https://raw.githubusercontent.com/rlip/java/master/images/lookUp.png)
 
+### Schema Validation
+![schemaVallidation](https://raw.githubusercontent.com/rlip/java/master/images/schemaVallidation.png)
 
 
 
