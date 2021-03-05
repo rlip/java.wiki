@@ -1,5 +1,6 @@
 https://docs.mongodb.com/manual/reference/operator/query-comparison/
-```
+```javascript
+
 mongo // włączmay
 show dbs // lista baz
 use snacktime // przełączenie na baz snacktime
@@ -10,7 +11,8 @@ db.stats() // statystki
 mongod --help //można m.in. zmienić path do danych i loga
 ```
 ### Find
-```
+```javascript
+
 db.passengers.find() // znajduje wszystko (zwraca kursor)
 db.passengers.find().pretty()  // j.w. z formatowaniem
 db.passengers.find().toArray() // wszystko jako array
@@ -28,7 +30,8 @@ db.flightData.find({distance: {$gt: 100}})
 db.flightData.findOne({distance: {$gt: 100}})
 ```
 ### Create
-```
+```javascript
+
 db.FavouriteSnack.insertOne({snack: "popcorn"}) //dodaje jeden
 db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}])
 db.FavouriteSnack.insert() // tak też można ale nie polecane
@@ -42,7 +45,8 @@ db.FavouriteSnack.insertOne({snack: "popcorn"}, {writeConcern: {w: 1, j: false, 
 
 ```
 ### Update, Delete
-```
+```javascript
+
 db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) 
 db.FavouriteSnack.updateMany({preptime: "45m"},{$set: {preptime: "50m"}})
 db.flightData.update({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}); //to zamienia!
