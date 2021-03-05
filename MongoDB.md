@@ -35,12 +35,19 @@ db.movies.find({$or:[{"rating.average": {$lt: 5 }}, {"rating.average": {$gt: 9.3
 //and można analogicznie jak wyżej lub tak, tylko trzeba uważać żeby
 // nie dawać niżej tej sammej nazwy bo się pierwsza nadpisze
 db.movies.find({"rating.average": {$gt: 9}, genres: "Drama"}).count() 
-db.movies.find({"runtime": {$not:  {$eq: 60 }}}).count()  //można też $neq
+db.movies.find({"runtime": {$not: {$eq: 60 }}}).count()  //można też $neq
 
-//exists & type
+//exists & type & regex & expr
 db.users.find({age: {$exists: true}}) //mające pole age (false nie ma)
 db.users.find({age: {$exists: true, $ne: null}}) //bez nuli
 db.users.find({age: {$type: "number"}})
+db.movies.find({summary: {$regex: /musical/}}).count() // index wydajniejszy
+db.sales.find({$expr: {$gt:["$voulume", "$target"]}}) // related query
+
+//pokaż takie, które mają (if volume jest większe od 190 to odejmniej
+// od volume 20, else volume) większe od target
+db.sales.find({$expr: {$gt: [{$cond: {if: {$gte: ["volume", 190]}, then: {$subtract: ["volume", 20]}, else: "$voulume"}}, "target"]}})
+
 
 ```
 ### Create
