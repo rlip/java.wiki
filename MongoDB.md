@@ -7,7 +7,7 @@ show collections // lista kolekcji
 db.companies.drop() // usuwa baze companies
 db.stats() // statystki
 ```
-### FIND
+### Find
 ```
 db.passengers.find() // znajduje wszystko (zwraca kursor)
 db.passengers.find().pretty()  // j.w. z formatowaniem
@@ -38,13 +38,13 @@ db.FavouriteSnack.remove({snack: "popcorn"})
 db.FavouriteSnack.deleteOne({snack: "popcorn"})
 db.FavouriteSnack.deleteMany({})
 ```
-### typy
+### Typy
 liczba - domyślnie float
 ```
 db.numbers.insertOne({a: NumberInt(1)})
 typeof db.numbers.findOne().a
 ```
-### joiny
+### Joiny
 ![lookup](https://raw.githubusercontent.com/rlip/java/master/images/lookUp.png)
 
 ### Schema Validation
