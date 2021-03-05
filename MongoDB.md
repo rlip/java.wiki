@@ -32,7 +32,8 @@ db.flightData.findOne({distance: {$gt: 100}})
 
 // logiczne
 db.movies.find({$or:[{"rating.average": {$lt: 5 }}, {"rating.average": {$gt: 9.3 }}]}).count()
-//and można analogicznie jak wyżej lub tak
+//and można analogicznie jak wyżej lub tak, tylko trzeba uważać żeby nie dawać niżej
+//tej sammej nazwy bo to nie jest dozwolone
 db.movies.find({"rating.average": {$gt: 9}, genres: "Drama"}).count() 
 
 ```
