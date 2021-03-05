@@ -35,6 +35,8 @@ db.movies.find({$or:[{"rating.average": {$lt: 5 }}, {"rating.average": {$gt: 9.3
 //and można analogicznie jak wyżej lub tak, tylko trzeba uważać żeby
 // nie dawać niżej tej sammej nazwy bo się pierwsza nadpisze
 db.movies.find({"rating.average": {$gt: 9}, genres: "Drama"}).count() 
+db.movies.find({"runtime": {$not:  {$eq: 60 }}}).count()
+db.movies.find({"runtime": {$not:  {$eq: 60 }}}).count()
 
 ```
 ### Create
