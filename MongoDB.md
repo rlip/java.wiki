@@ -32,6 +32,7 @@ db.flightData.findOne({distance: {$gt: 100}})
 
 // logiczne
 db.movies.find({$or:[{"rating.average": {$lt: 5 }}, {"rating.average": {$gt: 9.3 }}]}).count()
+db.movies.find({"rating.average": {$gt: 9}, genres: "Drama"}).count() //and można analogicznie jak wyżej lub tak
 
 ```
 ### Create
