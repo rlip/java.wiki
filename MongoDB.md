@@ -15,6 +15,7 @@ mongod --help //można m.in. zmienić path do danych i loga
 
 db.passengers.find() // znajduje wszystko (zwraca kursor)
 db.passengers.find().pretty()  // j.w. z formatowaniem
+db.passengers.find().count()  // liczba
 db.passengers.find().toArray() // wszystko jako array
 db.passengers.find().forEach(data => {printjson(data.age)})
 db.passengers.findOne({"name" : "Scott Tolib"}).hobbies
