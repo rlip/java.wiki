@@ -43,6 +43,11 @@ db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}], {ordere
 // wtimeout: 200 - po ilu m.sek. ma odrzucić zapis jeśli się od tego czasu nie zapisze 
 db.FavouriteSnack.insertOne({snack: "popcorn"}, {writeConcern: {w: 1, j: false, wtimeout:200}})
 
+//import
+//drop - kasuje, bez tego dodaje
+mongoimport tv-shows.json -d movieData -c movies --jsonArray --drop
+
+
 ```
 ### Update, Delete
 ```javascript
