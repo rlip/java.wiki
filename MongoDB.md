@@ -22,9 +22,16 @@ db.passengers.findOne({"name" : "Scott Tolib"}).hobbies
 db.flightData.find({"status.description": "on-time"})
 
 //sortowanie 1 - asc, -1 - desc
-db.movies.find().sort({"rating.average": -1}).pretty()
+db.movies.find().sort({"rating.average": -1})
+db.movies.find().sort({"rating.average": 1, runtime: -1}) //więcej kolumn
 
-// Pola
+//skip & limit
+
+najpierw sortuje, potem skip, potem limit, niezależnie od kolejności napisania
+db.movies.find().sort({"rating.average": 1, runtime: -1}).skip(100).limit(10)
+
+
+// pola
 db.passengers.find({},{name: 1}).pretty() //zwraca id i name
 db.passengers.find({},{name: 1, _id: 0}).pretty() //zwraca tylko name
 
