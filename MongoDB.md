@@ -54,19 +54,11 @@ db.createCollection("posts", {
     validator: {
         $jsonSchema: {
             bsonType: "object",
-            required: ["title", "text", "creator", "comments"],
+            required: ["title", "comments"],
             properties: {
                 title: {
                     bsonType: "string",
                     description: "must be a string and required"
-                },
-                text: {
-                    bsonType: "string",
-                    description: "must be a string and required"
-                },
-                creator: {
-                    bsonType: "objectId",
-                    description: "must be an objectId and required"
                 },
                 comments: {
                     bsonType: "array",
