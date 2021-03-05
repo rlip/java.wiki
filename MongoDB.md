@@ -57,7 +57,7 @@ db.FavouriteSnack.deleteMany({})
 ```
 ### Typy
 liczba - domyślnie float
-```
+```javascript
 db.numbers.insertOne({a: NumberInt(1)})
 typeof db.numbers.findOne().a
 ```
