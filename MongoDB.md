@@ -50,6 +50,13 @@ typeof db.numbers.findOne().a
 ### Schema Validation
 
 ```json
+db.runCommand({   //zmina walidacji
+  collMod: 'posts',
+  validator: { (jak niżej) },
+  validationAction: 'warn'  // będzie ostrzerzenie a nie błąd przy dodawaniu
+})
+
+// Dodanie walidacji
 db.createCollection("posts", {
     validator: {
         $jsonSchema: {
