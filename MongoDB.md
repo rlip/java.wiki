@@ -30,7 +30,7 @@ db.FavouriteSnack.find({preptime: {$nin:["10m"]}}) // not in preptime 10min
 db.flightData.find({distance: {$gt: 100}})
 db.flightData.findOne({distance: {$gt: 100}})
 
-// artmetyczne
+// logiczne
 db.movies.find({$or:[{"rating.average": {$lt: 5 }}, {"rating.average": {$gt: 9.3 }}]}).count()
 
 ```
