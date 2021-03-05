@@ -35,6 +35,10 @@ db.FavouriteSnack.insert() // tak też można ale nie polecane
 
 //domyśnie jest oredered insert - dodaje tak długo, przerwie dodawanie jak będzie błąd. Żeby pominiął błędy trzeba wyłączyć ordered: 
 db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}], {ordered: false})
+// w:1 - domyślne, w: 0 - bez czekania na potwierdzenie i id
+// j: false - domyślne, j: true - z dziennikiem - zwiększa bezpieczeństwo
+// wtimeout: 200 - po ilu m.sek. ma odrzucić zapis jeśli się od tego czasu nie zapisze 
+db.FavouriteSnack.insertOne({snack: "popcorn"}, {writeConcern: {w: 1, j: false, wtimeout:200}})
 
 ```
 ### Update, Delete
