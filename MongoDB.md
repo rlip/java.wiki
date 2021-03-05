@@ -30,7 +30,6 @@ db.movies.find().sort({"rating.average": 1, runtime: -1}) //więcej kolumn
 najpierw sortuje, potem skip, potem limit, niezależnie od kolejności napisania
 db.movies.find().sort({"rating.average": 1, runtime: -1}).skip(100).limit(10)
 
-
 // pola
 db.passengers.find({},{name: 1}).pretty() //zwraca id i name
 db.passengers.find({},{name: 1, _id: 0}).pretty() //zwraca tylko name
