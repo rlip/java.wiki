@@ -48,7 +48,7 @@ typeof db.numbers.findOne().a
 ![lookup](https://raw.githubusercontent.com/rlip/java/master/images/lookUp.png)
 
 ### Schema Validation
-![schemaVallidation](https://raw.githubusercontent.com/rlip/java/master/images/schemaVallidation.png)
+
 ```json
 db.createCollection("posts", {
     validator: {
@@ -91,5 +91,6 @@ db.createCollection("posts", {
     }
 })
 ```
+![schemaVallidation](https://raw.githubusercontent.com/rlip/java/master/images/schemaVallidation.png)
 
 
