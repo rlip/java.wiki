@@ -31,6 +31,7 @@ db.flightData.findOne({distance: {$gt: 100}})
 ```
 db.FavouriteSnack.insertOne({snack: "popcorn"}) //dodaje jeden
 db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}])
+db.FavouriteSnack.insert() // tak też można ale nie polecane
 
 db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) 
 db.FavouriteSnack.updateMany({preptime: "45m"},{$set: {preptime: "50m"}})
