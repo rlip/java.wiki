@@ -48,7 +48,10 @@ db.sales.find({$expr: {$gt:["$voulume", "$target"]}}) // related query
 // od volume 20, else volume) większe od target
 db.sales.find({$expr: {$gt: [{$cond: {if: {$gte: ["volume", 190]}, then: {$subtract: ["volume", 20]}, else: "$voulume"}}, "target"]}})
 
-
+//size & all
+db.users.find({"hobbies": {$size: 2}}) //co ma 2 hobbies
+db.movies.find({genres: ["Drama", "Horror"]}) //dokładnie co ma tylko "Drama", "Horror" w tej kolejności
+db.movies.find({genres: {$all: ["Drama", "Horror"]}}) //co ma w sobie, bez względu na order
 ```
 ### Create
 ```javascript
