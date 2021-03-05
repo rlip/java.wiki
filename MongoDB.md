@@ -1,10 +1,11 @@
 https://docs.mongodb.com/manual/reference/operator/query-comparison/
 ```
 mongo // włączmay
-show dbs // lista kolekcji
-use snacktime // przełączenie na kolekcję snacktime
+show dbs // lista baz
+use snacktime // przełączenie na baz snacktime
+show collections // lista kolekcji
+db.companies.drop() // usuwa baze companies
 db.stats() // statystki
-db.companies.drop() // usuwa kolekcję companies
 ```
 ### FIND
 ```
@@ -43,6 +44,8 @@ liczba - domyślnie float
 db.numbers.insertOne({a: NumberInt(1)})
 typeof db.numbers.findOne().a
 ```
+### joiny
+![lookup](https://raw.githubusercontent.com/rlip/java/master/images/lookUp.png)
 
 
 
