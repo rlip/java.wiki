@@ -52,6 +52,13 @@ db.sales.find({$expr: {$gt: [{$cond: {if: {$gte: ["volume", 190]}, then: {$subtr
 db.users.find({"hobbies": {$size: 2}}) //co ma 2 hobbies
 db.movies.find({genres: ["Drama", "Horror"]}) //dokładnie co ma tylko "Drama", "Horror" w tej kolejności
 db.movies.find({genres: {$all: ["Drama", "Horror"]}}) //co ma w sobie, bez względu na order
+
+//elemMatch
+//to znajdzie userów którzy mają min. 1 hobby.title sports, i w min. jednym
+//hobby  frequency > 3, ale nie koniecznie tym samym hobby
+db.users.find({$and:[{"hobbies.title": "Sports"}, {"hobbies.frequency": {$gt: 3 }}]}).pretty()
+//tak znajdzie osoby, które mają hobby z tytle Sports i frequency > 3
+db.users.find({hobbies: {$elemMatch: {title: "Sports", frequency: {$gte: 3}}}}).pretty()
 ```
 ### Create
 ```javascript
