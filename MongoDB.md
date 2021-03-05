@@ -49,7 +49,7 @@ typeof db.numbers.findOne().a
 
 ### Schema Validation
 ![schemaVallidation](https://raw.githubusercontent.com/rlip/java/master/images/schemaVallidation.png)
-```
+```javascript
 db.createCollection("posts", {
     validator: {
         $jsonSchema: {
