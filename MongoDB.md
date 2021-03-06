@@ -128,9 +128,15 @@ db.users.updateMany({totalAge: {$gte: 30}}, {$inc: {"hobbies.$[].frequency": -1}
 //pozycji w tablicy, które go spełniają
 db.users.updateMany({"hobbies.frequency": {$gt: 2}}, {$set: {"hobbies.$[el].goodFrequency": true}}, {arrayFilters: [{"el.frequency": {$gt:2}}]})
 
-//dodanie do tablicy nowych elementów, dodatkowo je stortuje po frequency malejąco
+//dodanie do tablicy nowych elementów, dodatkowo je stortuje po frequency malejąco - push
+//można zamist $push dać $addToSet, to nie pozwoli na duplikaty
 db.users.updateMany({name: "Anna"}, {$push: {hobbies: {$each: [{title: "Good Wine2", frequency: 5}, {title: "Hiking3", frequency:4}], $sort: {frequency: -1}}}})
 
+//usuwa określony element z array - pull
+db.users.updateMany({name: "Anna"}, {$pull: {hobbies: {title: "Hiking3"}}})
+
+//usuwa pierwszy element z array (z 1 - uwuwa pierwszy) - pop
+db.users.updateMany({name: "Anna"}, {$pop: {hobbies: -1}})
 
 ```
 
