@@ -114,6 +114,10 @@ db.users.updateMany({}, {$unset:{ isSporty: ""} })
 //zmiana nazwę pola
 db.users.updateMany({}, {$rename:{ age: "totalAge"} })
 
+//insert (jeśli nie istniueje) or update - trzeba ustawić upsert:true
+db.users.updateOne({name: "Maria"}, {$set: {age: "29", hobbies: [{title: "Good food"}]} }, {upsert:true})
+
+
 ```
 
 ### Delete
