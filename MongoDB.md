@@ -93,7 +93,7 @@ mongoimport tv-shows.json -d movieData -c movies --jsonArray --drop
 
 
 ```
-### Update, Replace
+### Update, Replace, inc, min, max, mul
 ```javascript
 
 db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) // podnieni wymienione, resztę zostawi
@@ -103,6 +103,12 @@ db.flightData.replace({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: fal
 
 //inclementuje age o 2 (minus deklementuje), do tego ustawia isSporty
 db.users.updateOne({_id: ObjectId("604225a2f1fe58168f5ff260")}, {$inc: {age: 2}, $set: {isSporty: true}}})
+
+//min zmienia wartość, jeśli nowa wartość będzie mniejsza niż obecna, max odwrtonie
+db.users.updateOne({_id: ObjectId("604225a2f1fe58168f5ff260")}, {$min: {age: 28}})
+//mul mnoży
+db.users.updateOne({_id: ObjectId("604225a2f1fe58168f5ff260")}, {$mul: {age: 2}})
+
 
 
 ```
