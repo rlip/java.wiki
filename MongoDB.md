@@ -93,7 +93,7 @@ mongoimport tv-shows.json -d movieData -c movies --jsonArray --drop
 
 
 ```
-### Update, Replace, inc, min, max, mul, set, unset, rename
+### Update, Replace
 ```javascript
 
 db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) // podnieni wymienione, resztę zostawi
@@ -116,6 +116,20 @@ db.users.updateMany({}, {$rename:{ age: "totalAge"} })
 
 //insert (jeśli nie istniueje) or update - trzeba ustawić upsert:true
 db.users.updateOne({name: "Maria"}, {$set: {age: "29", hobbies: [{title: "Good food"}]} }, {upsert:true})
+
+//do pozycji które mają element w którym zarówno hobbies.title = "Sports" i hobbies.frequency >= 3,
+//dodajmey nowe pole hobbies.highFrequency = true, pozostawiając poprzednie
+db.users.updateMany({hobbies: {$elemMatch: {title: "Sports", frequency: {$gte: 3}}}}, {$set: {"hobbies.$.highFrequency": true}})
+
+//zminiejsza frequency dla każdego elementu w array dla totalAge >= 30
+db.users.updateMany({totalAge: {$gte: 30}}, {$inc: {"hobbies.$[].frequency": -1}})
+
+//dodanie arrayFileer, żeby dodać warunek, który będzie dodawać goodFrequency do
+//pozycji w tablicy, które go spełniają
+db.users.updateMany({"hobbies.frequency": {$gt: 2}}, {$set: {"hobbies.$[el].goodFrequency": true}}, {arrayFilters: [{"el.frequency": {$gt:2}}]})
+
+//dodanie do tablicy nowych elementów, dodatkowo je stortuje po frequency malejąco
+db.users.updateMany({name: "Anna"}, {$push: {hobbies: {$each: [{title: "Good Wine2", frequency: 5}, {title: "Hiking3", frequency:4}], $sort: {frequency: -1}}}})
 
 
 ```
