@@ -90,8 +90,6 @@ db.FavouriteSnack.insertOne({snack: "popcorn"}, {writeConcern: {w: 1, j: false, 
 //import
 //drop - kasuje, bez tego dodaje
 mongoimport tv-shows.json -d movieData -c movies --jsonArray --drop
-
-
 ```
 ### Update, Replace
 ```javascript
@@ -142,10 +140,11 @@ db.users.updateMany({name: "Anna"}, {$pop: {hobbies: -1}})
 
 ### Delete
 ```javascript
-
-db.FavouriteSnack.remove({snack: "popcorn"})
 db.FavouriteSnack.deleteOne({snack: "popcorn"})
 db.FavouriteSnack.deleteMany({})
+
+db.users.drop() // usuwa kolekcję
+db.dropDatabase()
 ```
 
 ### Typy
