@@ -26,13 +26,16 @@ db.movies.find().sort({"rating.average": -1})
 db.movies.find().sort({"rating.average": 1, runtime: -1}) //więcej kolumn
 
 //skip & limit
-
 najpierw sortuje, potem skip, potem limit, niezależnie od kolejności napisania
 db.movies.find().sort({"rating.average": 1, runtime: -1}).skip(100).limit(10)
 
 // pola
 db.passengers.find({},{name: 1}).pretty() //zwraca id i name
 db.passengers.find({},{name: 1, _id: 0}).pretty() //zwraca tylko name
+//szuka z genres: Drama, a wyświetla puste lub genre: Horror
+db.movies.find({genres: "Drama"}, {genres: {$elemMatch: {$eq: "Horror}}})
+//slice wyswietla tylko 2 elementy z array, można też dać [1, 2], wtedy są 2 pomijając 1
+db.movies.find({genres: "Drama"}, {genres: {$slice: 2}, name: 1}})
 
 db.FavouriteSnack.find({"snack": "cupcake"}, {preptime: {$nin:["10m"]}}) 
 db.FavouriteSnack.find({preptime: {$nin:["10m"]}}) // not in preptime 10min
