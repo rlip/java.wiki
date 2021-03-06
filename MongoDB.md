@@ -72,6 +72,7 @@ db.users.find({$and:[{"hobbies.title": "Sports"}, {"hobbies.frequency": {$gt: 3 
 //tak znajdzie osoby, które mają hobby z tytle Sports i frequency > 3
 db.users.find({hobbies: {$elemMatch: {title: "Sports", frequency: {$gte: 3}}}}).pretty()
 ```
+
 ### Create
 ```javascript
 
@@ -92,20 +93,28 @@ mongoimport tv-shows.json -d movieData -c movies --jsonArray --drop
 
 
 ```
-### Update, Delete
+### Update, Replace
 ```javascript
 
-db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) 
-db.FavouriteSnack.updateMany({preptime: "45m"},{$set: {preptime: "50m"}})
-db.flightData.update({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}); //to zamienia!
+db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) // podnieni wymienione, resztę zostawi
+db.FavouriteSnack.updateMany({preptime: "45m"},{$set: {preptime: "50m"}}) // jw
+db.flightData.update({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}); //to zamienia całość!
 db.flightData.replace({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}) // też zamienia
+
+```
+
+### Delete
+```javascript
+
 db.FavouriteSnack.remove({snack: "popcorn"})
 db.FavouriteSnack.deleteOne({snack: "popcorn"})
 db.FavouriteSnack.deleteMany({})
 ```
+
 ### Typy
 liczba - domyślnie float
 ```javascript
+
 db.numbers.insertOne({a: NumberInt(1)})
 typeof db.numbers.findOne().a
 ```
