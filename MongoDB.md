@@ -1,3 +1,13 @@
+- [Find](#find)
+- [Create](#create)
+- [Update, Replace](#update--replace)
+- [Delete](#delete)
+- [Typy](#typy)
+- [Joiny](#joiny)
+- [Indexy](#indexy)
+- [Wykonywanie js](#wykonywanie-js)
+- [Schema Validation](#schema-validation)
+
 https://docs.mongodb.com/manual/reference/operator/query-comparison/
 ```javascript
 
