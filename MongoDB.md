@@ -3,10 +3,10 @@
 - [Update, Replace](#update--replace)
 - [Delete](#delete)
 - [Typy](#typy)
+- [Typy numeryczne](#typy-numeryczne)
 - [Agregacje](#agregacje)
 - [Indexy](#indexy)
 - [Wykonywanie js](#wykonywanie-js)
-- [Typy numeryczne](#typy-numeryczne)
 - [Tranzakcje](#tranzakcje)
 - [Schema Validation](#schema-validation)
 
@@ -166,6 +166,15 @@ liczba - domyślnie float
 db.numbers.insertOne({a: NumberInt(1)})
 typeof db.numbers.findOne().a
 ```
+
+### Typy numeryczne
+```javascript
+db.persons.stats()
+do.persons.insertOne({age: NumberInt("29")}) //int32, zależy od języka, w js domyślnie double
+//NumberLong - 64bit int
+//NumberDecimal - 128bit decimal - bez błędów zaokrąglania
+```
+
 ### Agregacje
 ```javascript
 { $unwind: "hobbies" }, // wypłaszcza tablicę - daje każdy element - kopiując resztę
@@ -278,14 +287,6 @@ for (let i = 0; i < 1000000; i++) {
         "age": Math.floor(Math.random() * 70) + 18 
     })
 }
-```
-
-### Typy numeryczne
-```javascript
-db.persons.stats()
-do.persons.insertOne({age: NumberInt("29")}) //int32, zależy od języka, w js domyślnie double
-//NumberLong - 64bit int
-//NumberDecimal - 128bit decimal - bez błędów zaokrąglania
 ```
 
 ### Tranzakcje
