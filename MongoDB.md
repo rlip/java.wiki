@@ -278,6 +278,23 @@ for (let i = 0; i < 1000000; i++) {
 }
 ```
 
+### Typy numeryczne
+```javascript
+db.persons.stats()
+do.persons.insertOne({age: NumberInt("29")}) //int32, zależy od języka, w js domyślnie double
+//NumberLong - 64bit int
+//NumberDecimal - 128bit decimal - bez błędów zaokrąglania
+```
+
+### Tranzakcje
+```javascript
+const session = db.getMongo().startSession()
+session.startTransaction()
+const usersColl - session.getDatabase("blog").users
+usersColl.deleteMany()
+session.commitTransaction();
+```
+
 ### Schema Validation
 
 ```json
