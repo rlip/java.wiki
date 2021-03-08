@@ -174,7 +174,8 @@ typeof db.numbers.findOne().a
 //filter - ogranicza
 scores: { $filter: { input: '$examScores', as: 'sc', cond: { $gt: ["$$sc.score", 60] } } }
 // bucket - grupuje w podanych zakresach
-
+// jest też sort, skip i limit
+// $out - mozna zapisac od razu w nowej kolekcji
 //filtrowanie, grupowanie i sortowanie
 db.persons.aggregate([
     { $match: { gender: 'female' } },
