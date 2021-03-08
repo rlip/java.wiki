@@ -162,7 +162,7 @@ zapytanie, które zwraca większość wyników kolekcji, jest z indexem wolniejs
 index na parę przyspiesza też wyszukiwanie na 1 element, na 2 już nie
 index przyspiesza i zmiejsza zużycie pamięciu przy sotrowaniu
 jak mamy index na name, i zwracamy bez id, to pobranie samego name jest bardzo szybkie
-możemy też dodawać indexy na array
+możemy też dodawać indexy na array, można tworzyć je w tle
 ```javascript
 db.contacts.getIndexes()
 db.contacts.explain("executionStats").find({"dob.age": {$gt:60}}) //spraw. wydajności
@@ -171,6 +171,9 @@ db.contacts.createIndex({"dob.age": 1, gender: 1}) // index na parę
 db.contacts.createIndex({"email": 1}, {unique: true}) // unikalny
 db.contacts.explain().find({"dob.age": 35}).sort({gender: 1}
 db.contacts.explain("allPlanExecution").. // szczegóły dla wszystkich planów
+db.rating.createIndex({age: 1), backgroud: true}) // bez blokowania cokelkcji
+
+db.contaxts.dropIndex("nazwa_bądz_warunek")
 
 //partial index - jak nie potrzebujemy całej wartości indexu
 db.contacts.createIndex({"dob.age": 1}, {partialFilterExpression: {gender: "male"}})
@@ -180,6 +183,37 @@ db.users.createIndex({email: 1}, {unique: true, partialFilterExpression: {email:
 //ttl index - usuwa elementy po czasie
 db.sessions.createIndex({jakaesPole: 1}, {expireAfterSeconds: 10})
 
+//text index - przydatny do szukania - rozdziela słowa, usuwa mało znaczne i przyspiesza szukanie
+// może być tylko jeden na kolekcję, ale może być na więcej niż 1 polu
+db.products.createIndex({description: "text"})
+db.products.find({$text: {$search: "book"}})
+db.products.find({$text: {$search: "book -t-shirt"}}) //book, ale bez t-sirt
+db.products.find({$text: {$search: "\"awesome book\""}})
+
+db.products.find({$text: {$search: "awesome book"}, {score: {$meta: "textScore"}}})
+.sort({score: {$meta: "textScore"}) //wyszukuje i daje punkty, jak bardzo się zgadza
+
+//można ustawić język, który ma związek z tym jakie słowa będą nieuwzgędniane
+//można też ustawić wagę, dzięki czemu np. description będzie 10 razy ważniejszcze 
+//przy liczeniu score
+db.products.createIndex({title: "test", description: "text"},
+ {default_language: "german", weights: {title: 1, description: 10}})
+
+```
+### Wykonywanie js
+```javascript
+mongo creditrating.js
+
+conn = new Mongo();
+db = conn.getDB("credit");
+
+for (let i = 0; i < 1000000; i++) {
+    db.ratings.insertOne({
+        "person_id": i + 1,
+        "score": Math.random() * 100,
+        "age": Math.floor(Math.random() * 70) + 18 
+    })
+}
 ```
 
 ### Schema Validation
