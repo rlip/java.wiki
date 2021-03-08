@@ -161,6 +161,7 @@ typeof db.numbers.findOne().a
 zapytanie, które zwraca większość wyników kolekcji, jest z indexem wolniejsze niż bez,
 index na parę przyspiesza też wyszukiwanie na 1 element, na 2 już nie
 index przyspiesza i zmiejsza zużycie pamięciu przy sotrowaniu
+jak mamy index na name, i zwracamy bez id, to pobranie samego name jest bardzo szybkie
 ```javascript
 db.contacts.getIndexes()
 db.contacts.explain("executionStats").find({"dob.age": {$gt:60}}) //spraw. wydajności
@@ -168,6 +169,7 @@ db.contacts.createIndex({"dob.age": 1}) // tworzy index, 1 - rosnąco, -1 - male
 db.contacts.createIndex({"dob.age": 1, gender: 1}) // index na parę
 db.contacts.createIndex({"email": 1}, {unique: true}) // unikalny
 db.contacts.explain().find({"dob.age": 35}).sort({gender: 1}
+db.contacts.explain("allPlanExecution").. // szczegóły dla wszystkich planów
 
 //partial index - jak nie potrzebujemy całej wartości indexu
 db.contacts.createIndex({"dob.age": 1}, {partialFilterExpression: {gender: "male"}})
