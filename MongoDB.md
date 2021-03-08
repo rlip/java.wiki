@@ -6,6 +6,8 @@
 - [Agregacje](#agregacje)
 - [Indexy](#indexy)
 - [Wykonywanie js](#wykonywanie-js)
+- [Typy numeryczne](#typy-numeryczne)
+- [Tranzakcje](#tranzakcje)
 - [Schema Validation](#schema-validation)
 
 https://docs.mongodb.com/manual/reference/operator/query-comparison/
