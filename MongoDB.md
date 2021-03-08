@@ -157,6 +157,28 @@ typeof db.numbers.findOne().a
 ### Joiny
 ![lookup](https://raw.githubusercontent.com/rlip/java/master/images/lookUp.png)
 
+### Indexy
+zapytanie, które zwraca większość wyników kolekcji, jest z indexem wolniejsze niż bez,
+index na parę przyspiesza też wyszukiwanie na 1 element, na 2 już nie
+index przyspiesza i zmiejsza zużycie pamięciu przy sotrowaniu
+```javascript
+db.contacts.getIndexes()
+db.contacts.explain("executionStats").find({"dob.age": {$gt:60}}) //spraw. wydajności
+db.contacts.createIndex({"dob.age": 1}) // tworzy index, 1 - rosnąco, -1 - malejąco
+db.contacts.createIndex({"dob.age": 1, gender: 1}) // index na parę
+db.contacts.createIndex({"email": 1}, {unique: true}) // unikalny
+db.contacts.explain().find({"dob.age": 35}).sort({gender: 1}
+
+//partial index - jak nie potrzebujemy całej wartości indexu
+db.contacts.createIndex({"dob.age": 1}, {partialFilterExpression: {gender: "male"}})
+//pratial unique - tylko na elementy, które mają email
+db.users.createIndex({email: 1}, {unique: true, partialFilterExpression: {email: {$exist: true}}})
+
+//ttl index - usuwa elementy po czasie
+db.sessions.createIndex({jakaesPole: 1}, {expireAfterSeconds: 10})
+
+```
+
 ### Schema Validation
 
 ```json
