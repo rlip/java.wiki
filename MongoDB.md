@@ -162,6 +162,7 @@ zapytanie, które zwraca większość wyników kolekcji, jest z indexem wolniejs
 index na parę przyspiesza też wyszukiwanie na 1 element, na 2 już nie
 index przyspiesza i zmiejsza zużycie pamięciu przy sotrowaniu
 jak mamy index na name, i zwracamy bez id, to pobranie samego name jest bardzo szybkie
+możemy też dodawać indexy na array
 ```javascript
 db.contacts.getIndexes()
 db.contacts.explain("executionStats").find({"dob.age": {$gt:60}}) //spraw. wydajności
