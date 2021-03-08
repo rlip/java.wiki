@@ -3,7 +3,7 @@
 - [Update, Replace](#update--replace)
 - [Delete](#delete)
 - [Typy](#typy)
-- [Joiny](#joiny)
+- [Agregacje](#agregacje)
 - [Indexy](#indexy)
 - [Wykonywanie js](#wykonywanie-js)
 - [Schema Validation](#schema-validation)
@@ -164,7 +164,58 @@ liczba - domyślnie float
 db.numbers.insertOne({a: NumberInt(1)})
 typeof db.numbers.findOne().a
 ```
-### Joiny
+### Agregacje
+```javascript
+{ $unwind: "hobbies" }, // wypłaszcza tablicę - daje każdy element - kopiując resztę
+// $push - dodaje elementy do array, addToSet - dodaje tylko unikalne
+{ $group: { _id: { age: "$age" }, allHobbies: { $push: "$hobbies" } } }
+// $slice - wycina z array,
+ { $project: { _id: 0, examScore: { $slice: ["$examScores", 2, 1] } } }
+//filter - ogranicza
+scores: { $filter: { input: '$examScores', as: 'sc', cond: { $gt: ["$$sc.score", 60] } } }
+// bucket - grupuje w podanych zakresach
+
+//filtrowanie, grupowanie i sortowanie
+db.persons.aggregate([
+    { $match: { gender: 'female' } },
+    { $group: { _id: { state: "$location.state" }, totalPersons: { $sum: 1 } } },
+    { $sort: { totalPersons: -1 } }
+]).pretty();
+// konwersje - działają od wersji 4
+db.persons.aggregate([
+    {
+      $project: {
+        _id: 0,
+        gender: 1,
+        birthdate: { $convert: { input: '$dob.date', to 'date'} }, //konwercja daty, można też date: {$toDate: "$dob.date"}
+        age: "$dob.age",
+        fullName: {
+          $concat: [
+            { $toUpper: { $substrCP: ['$name.first', 0, 1] } }, //pierwsza litera imienia będzie duża
+            {
+              $substrCP: [
+                '$name.first',
+                1,
+                { $subtract: [{ $strLenCP: '$name.first' }, 1] } //reszta nazwy
+              ]
+            },
+            ' ',
+            { $toUpper: { $substrCP: ['$name.last', 0, 1] } },  //analogicznie z nazwiskiem
+            {
+              $substrCP: [
+                '$name.last',
+                1,
+                { $subtract: [{ $strLenCP: '$name.last' }, 1] }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]).pretty();
+
+
+```
 ![lookup](https://raw.githubusercontent.com/rlip/java/master/images/lookUp.png)
 
 ### Indexy
