@@ -47,8 +47,7 @@
 * HTTP POST http://www.appdomain.com/users
 * HTTP POST http://www.appdomain.com/users/123/accounts
 
-### PUT - aktualizacja pełna (zastąpienie)
-### PATH - aktualizacja częściowa
+### PUT - aktualizacja pełna (zastąpienie) ### PATH - aktualizacja częściowa
 201 - jeśli utworzy, jeśli zmodyfikowany: 200 (OK) - ze statusem or 204 (No Content) -bez treści
 
 * HTTP PUT http://www.appdomain.com/users/123
