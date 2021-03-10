@@ -61,12 +61,72 @@ import javax.validation.constraints.NotBlank;
 @CreditCardNumber(message="To nie jest prawidłowy numer karty kredytowej.")
 @Pattern(regexp="^(0[1-9]|1[0-2])([\\/])([1-9][0-9])$", message="Wartość musi być w formacie MM/RR.")
 @Digits(integer=3, fraction=0, message="Nieprawidłowy kod CVV.")
-```    
+```   
+
+# Mapowanie automatyczne
+```java
+import org.mapstruct.Mapper;
+
+@Mapper(componentModel = "spring")
+interface ProductMapper {
+    ProductDto toDto(Product product);
+    Product toModel(ProductDto productDto);
+    ProductListItemDto toListItemDto(Product product);
+}
+
+``` 
 # MVC
 Aplikacje Springa mogą używać rest na kilka sposobów:-
 - RestTemplate - prosty synchroniczny klient dostarczny przez Spring
 - Traverson - synchroniczny, obsługujący hiperłącza klient, dostarczany przez Spring Hateoas
 - WebClient - reaktywny, asynchroniczny, wprowadzony w Spring 5
+
+obsługa błędów np.:
+```java
+// w kontrollerze:
+    @ExceptionHandler(AbstractException.class)
+    ResponseEntity<ErrorDtoWithDescription> handleException(AbstractException exception) {
+        return ErrorDtoWithDescription.from(exception).asHttpResponse();
+    }
+////
+@Getter
+public class AbstractException extends RuntimeException implements DigiPayException {
+
+	protected final Integer httpStatus;
+	protected final String description;
+
+	public AbstractException(String message, Integer status, String description) {
+		super(message);
+		this.httpStatus = status;
+		this.description = description;
+	}
+}
+////
+public class BadRequestException extends AbstractException {
+
+	public BadRequestException(String message) {
+		super(HttpStatus.BAD_REQUEST.getReasonPhrase(), HttpStatus.BAD_REQUEST.value(), "The incoming request has a bad syntax: " + message);
+	}
+}
+////
+public class ErrorDtoWithDescription {
+    @JsonIgnore
+    Integer httpStatus;
+    String message;
+    String description;
+
+    public static ErrorDtoWithDescription from(AbstractException exception) {
+        return new ErrorDtoWithDescription(exception.getHttpStatus(),
+                exception.getMessage(),
+                exception.getDescription());
+    }
+    public ResponseEntity<ErrorDtoWithDescription> asHttpResponse() {
+        return ResponseEntity
+                .status(httpStatus)
+                .body(this);
+    }
+
+```
 
 ### Rest template
 Ma wiele operacji, w zależności od tego jak i co chcemy wysłać i otrzymać i jakie restowe zapytanie chcemy wywołać. 
