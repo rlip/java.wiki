@@ -7,6 +7,7 @@ where:
 docker/getting-started - the image to use
 
 docker run -it centos bash //it przełącza na opdalany kontener
+exit //wychodzi z kontenera
 
 docker pull nazwa //tylko ściąga, nie uruchamia
 
