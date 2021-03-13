@@ -14,8 +14,8 @@ docker pull nazwa //tylko ściąga, nie uruchamia
 docker ps //dziłające kontenery
 docker ps -a //wszytkie kontenery
 
-docker stop nazwaKontenera_lubJegoId  //zatrzymuje
-docker rm nazwaLubId
+docker stop nazwaKontenera_lubJegoId  //zatrzymuje kontainer
+docker rm nazwaLubId //usuwa
 
 docker images //lista images
 docker rmi nazwaImaga //usuwa obraz, trzeba się upewnić, źe nic go nie używa
