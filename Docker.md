@@ -17,4 +17,6 @@ docker rm nazwaLubId
 docker images //lista images
 docker rmi nazwaImaga //usuwa obraz, trzeba się upewnić, źe nic go nie używa
 
+docker exec nazwaLubId cat /etc/hosts //uruchamia komendę na działającym kontenerze
+
 ```
