@@ -15,7 +15,7 @@ docker ps //dziłające kontenery
 docker ps -a //wszytkie kontenery
 
 docker stop nazwaKontenera_lubId  //zatrzymuje kontener
-docker rm nazwaLubId //usuwa
+docker rm nazwaLubId //usuwa kontener
 
 docker images //lista images
 docker rmi nazwaImaga //usuwa obraz, trzeba się upewnić, źe nic go nie używa
