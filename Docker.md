@@ -6,6 +6,8 @@ where:
 -p 80:80 - map port 80 of the host to port 80 in the container
 docker/getting-started - the image to use
 
+docker run -it centos bash //it przełącza na opdalany kontener
+
 docker pull nazwa //tylko ściąga, nie uruchamia
 
 docker ps //dziłające kontenery
@@ -18,5 +20,6 @@ docker images //lista images
 docker rmi nazwaImaga //usuwa obraz, trzeba się upewnić, źe nic go nie używa
 
 docker exec nazwaLubId cat /etc/hosts //uruchamia komendę na działającym kontenerze
+docker attach
 
 ```
