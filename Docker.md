@@ -6,9 +6,15 @@ where:
 -p 80:80 - map port 80 of the host to port 80 in the container
 docker/getting-started - the image to use
 
+docker pull nazwa //tylko ściąga, nie uruchamia
+
 docker ps //dziłające kontenery
 docker ps -a //wszytkie kontenery
 
 docker stop nazwaKontenera_lubJegoId  //zatrzymuje
+docker rm nazwaLubId
+
+docker images //lista images
+docker rmi nazwaImaga //usuwa obraz, trzeba się upewnić, źe nic go nie używa
 
 ```
