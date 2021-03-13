@@ -9,6 +9,6 @@ docker/getting-started - the image to use
 docker ps //dziłające kontenery
 docker ps -a //wszytkie kontenery
 
-docker stop nazwaKontenera_lubJegoId
+docker stop nazwaKontenera_lubJegoId  //zatrzymuje
 
 ```
