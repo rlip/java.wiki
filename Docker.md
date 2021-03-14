@@ -21,6 +21,18 @@ docker images //lista images
 docker rmi nazwaImaga //usuwa obraz, trzeba się upewnić, źe nic go nie używa
 
 docker exec nazwaLubId cat /etc/hosts //uruchamia komendę na działającym kontenerze
-docker attach
+docker attach nazwaLubId //przełącza na działający container
+
+docker inspect - dużo informacji, m.in ip adres
+
+```
+### RUN
+```
+docker run ubuntu:artful // pobranie konkretnej wesji - można zobaczyć na hub.docker.com, domyślnie latest
+docker run -d ubuntu sleep 150 // -d - uruchamia w tle, wykonuje sleep 150 bo inaczej ubuntu by się od razu zamknął
+
+docker run -ti jenkins // uruchamia na 1 planie, dzięki -it można wyjśc przez ctrl+q+p
+
+
 
 ```
