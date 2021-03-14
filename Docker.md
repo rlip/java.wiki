@@ -1,9 +1,9 @@
 ```
 
-docker run -d -p 80:80 docker/getting-started
+docker run -d -p 80:8080 docker/getting-started
 where:
 -d - run the container in detached mode (in the background)
--p 80:80 - map port 80 of the host to port 80 in the container
+-p 8080:80 - map port 80 of the host to port 8080 in the container
 docker/getting-started - the image to use
 
 docker run -it centos bash //it przełącza na opdalany kontener
@@ -33,7 +33,7 @@ docker run ubuntu:artful // pobranie konkretnej wesji - można zobaczyć na hub.
 docker run -d ubuntu sleep 150 // -d - uruchamia w tle, wykonuje sleep 150 bo inaczej ubuntu by się od razu zamknął
 
 docker run -ti jenkins // uruchamia na 1 planie, dzięki -it można wyjśc przez ctrl+q+p
-docker run -p 8080:8080 jenkins // mapujemy port, tak że będzie on dostepny też na swoim ip zewnętrznym
+docker run -p 8080:8080 jenkins // mapujemy port (zewnętrzny:wewnętzny), tak że będzie on dostepny też na swoim ip zewnętrznym
 docker run -p 8080:8080 -v /home/roman/Desktop/temp/myjenkinsdata:/var/jenkins_home -u roman jenkins //-v - mapujemy jeszcze folder, żeby contener miał gdzie trzymać dane, -u jaki użytkownik ma zapisywać dane (u mnie nie było potrzebne)
 
 
