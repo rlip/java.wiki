@@ -24,7 +24,7 @@ docker exec nazwaLubId cat /etc/hosts //uruchamia komendę na działającym kont
 docker attach nazwaLubId //przełącza na działający container
 docker attach --sig-proxy=false nazwaLubId // j.w + pozwala wyjść przez ctrl+z
 
-docker inspect nazwaLubId - dużo informacji, m.in ip adres
+docker inspect nazwaLubId - dużo informacji, m.in ip adres (wewnętrzy)
 
 ```
 ### RUN
@@ -33,7 +33,8 @@ docker run ubuntu:artful // pobranie konkretnej wesji - można zobaczyć na hub.
 docker run -d ubuntu sleep 150 // -d - uruchamia w tle, wykonuje sleep 150 bo inaczej ubuntu by się od razu zamknął
 
 docker run -ti jenkins // uruchamia na 1 planie, dzięki -it można wyjśc przez ctrl+q+p
-
+docker run -p 8080:8080 jenkins // mapujemy port, tak że będzie on dostepny też na swoim ip zewnętrznym
+docker run -p 8080:8080 -v /home/roman/Desktop/temp/myjenkinsdata:/var/jenkins_home -u roman jenkins //-v - mapujemy jeszcze folder, żeby contener miał gdzie trzymać dane, -u jaki użytkownik ma zapisywać dane (u mnie nie było potrzebne)
 
 
 ```
