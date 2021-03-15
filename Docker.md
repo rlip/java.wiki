@@ -48,6 +48,23 @@ COPY app.py /opt/app.py
 
 ENTRYPOINT FLASK_APP=/opt/app.py flask run --host=0.0.0.0
 ```
+### ENV VARIABLES
+```
+docker run -e APP_COLOR=blue simple-webapp-color
+// podejrzeć variable można przez docker inspect nazwaLubId
+```
+
+### CMD & ENTRYPOINT 
+```
+CMD sleep 5 // określa co ma bć brane pod uwagę, żeby kontener się nie wyłaczył
+//można ustawić to przy runie: docker run ubuntu-sleeper sleep 10
+
+ENTRYPOINT ["sleep"] //mając to wystarczy podać argument: docker run ubuntu-sleeper 10
+
+CMD["5"] // domyśny paramert do entrypoint
+// i tak można to wszystko nadpisać:
+// docker run --entrypoint sleep2.0 ubuntu-sleeper 10
+```
 Komendy:
 ```
 docker build . -t rlip/my-custom-app  //budowanie + dodanie taga
