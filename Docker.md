@@ -24,7 +24,7 @@ docker exec nazwaLubId cat /etc/hosts //uruchamia komendę na działającym kont
 docker attach nazwaLubId //przełącza na działający container
 docker attach --sig-proxy=false nazwaLubId // j.w + pozwala wyjść przez ctrl+z
 
-docker inspect nazwaLubId - dużo informacji, m.in ip adres (wewnętrzy)
+docker inspect nazwaLubId - dużo informacji, m.in ip adres (wewnętrzy), zmienne środowiskowe
 
 ```
 ### RUN
