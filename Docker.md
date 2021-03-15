@@ -44,9 +44,9 @@ FROM ubuntu
 RUN apt-get update && apt-get install -y python python-setuptools python-dev python3-pip
 RUN pip3 install flask flask-mysql
 
-COPY . /opt/source-code
+COPY app.py /opt/app.py
 
-ENTRYPOINT FLASK_APP=/opt/source-code/app.py flask run
+ENTRYPOINT FLASK_APP=/opt/app.py flask run --host=0.0.0.0
 ```
 Komendy:
 ```
