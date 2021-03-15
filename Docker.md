@@ -36,8 +36,7 @@ docker run -ti jenkins // uruchamia na 1 planie, dzięki -it można wyjśc przez
 docker run -p 8080:8080 jenkins // mapujemy port (zewnętrzny:wewnętzny), tak że będzie on dostepny też na swoim ip zewnętrznym
 docker run -p 8080:8080 -v /home/roman/Desktop/temp/myjenkinsdata:/var/jenkins_home -u roman jenkins //-v - mapujemy jeszcze folder, żeby contener miał gdzie trzymać dane, -u jaki użytkownik ma zapisywać dane (u mnie nie było potrzebne)
 ```
-### Creating Images
-Dockerfile:
+### Dockerfile:
 ```
 FROM ubuntu
 
@@ -47,6 +46,23 @@ RUN pip3 install flask flask-mysql
 COPY app.py /opt/app.py
 
 ENTRYPOINT FLASK_APP=/opt/app.py flask run --host=0.0.0.0
+```
+
+BUILD:
+```
+docker build . -t rlip/my-custom-app  //budowanie + dodanie taga
+
+docker login
+pocker push rlip/my-custom-app
+
+```
+
+### Czyszczenie
+
+```
+docker system prune //usuwa wszystko nieużywane
+docker container prune //usuwa wyłączone kontenery
+docker image prune -a //usuwa images niepołaczone z kontenerami
 ```
 ### ENV VARIABLES
 ```
@@ -64,20 +80,4 @@ ENTRYPOINT ["sleep"] //mając to wystarczy podać argument: docker run ubuntu-sl
 CMD["5"] // domyśny paramert do entrypoint
 // i tak można to wszystko nadpisać:
 // docker run --entrypoint sleep2.0 ubuntu-sleeper 10
-```
-Komendy:
-```
-docker build . -t rlip/my-custom-app  //budowanie + dodanie taga
-
-docker login
-pocker push rlip/my-custom-app
-
-```
-
-### Czyszczenie
-
-```
-docker system prune //usuwa wszystko nieużywane
-docker container prune //usuwa wyłączone kontenery
-docker image prune -a //usuwa images niepołaczone z kontenerami
 ```
