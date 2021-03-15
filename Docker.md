@@ -56,3 +56,10 @@ docker login
 pocker push rlip/my-custom-app
 
 ```
+
+### Czyszczenie
+
+```
+docker system prune //usuwa wszystko nieużywane
+docker container prune //usuwa wyłączone kontenery
+```
