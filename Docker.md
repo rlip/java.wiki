@@ -49,7 +49,7 @@ ENTRYPOINT FLASK_APP=/opt/app.py flask run --host=0.0.0.0
 ```
 ### BUILD:
 ```
-docker build . -t rlip/my-custom-app  //budowanie + dodanie taga
+docker build . -t rlip/my-custom-app  //budowanie + dodanie taga (nazwy)
 
 docker login
 pocker push rlip/my-custom-app
