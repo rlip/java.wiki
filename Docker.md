@@ -35,6 +35,8 @@ docker run -d ubuntu sleep 150 // -d - uruchamia w tle, wykonuje sleep 150 bo in
 docker run -ti jenkins // uruchamia na 1 planie, dzięki -it można wyjśc przez ctrl+q+p albo po wpisaniu "exit"
 docker run -p 8080:8080 jenkins // mapujemy port (zewnętrzny:wewnętzny), tak że będzie on dostepny też na swoim ip zewnętrznym
 docker run -p 8080:8080 -v /home/roman/Desktop/temp/myjenkinsdata:/var/jenkins_home -u roman jenkins //-v - mapujemy jeszcze folder, żeby contener miał gdzie trzymać dane, -u jaki użytkownik ma zapisywać dane (u mnie nie było potrzebne)
+
+docker run python:3.6 cat /etc/*release*  //sprawdzenie jaki system
 ```
 ### Dockerfile:
 ```
