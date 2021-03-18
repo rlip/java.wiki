@@ -38,7 +38,7 @@ docker run -p 8080:8080 -v /home/roman/Desktop/temp/myjenkinsdata:/var/jenkins_h
 
 docker run python:3.6 cat /etc/*release*  //sprawdzenie jaki system
 ```
-### Dockerfile:
+### Dockerfile
 ```
 FROM ubuntu
 
@@ -49,7 +49,7 @@ COPY app.py /opt/app.py
 
 ENTRYPOINT FLASK_APP=/opt/app.py flask run --host=0.0.0.0
 ```
-### BUILD:
+### BUILD
 ```
 docker build . -t rlip/my-custom-app:tag  //budowanie + dodanie nazwy, po : można też ustawić tag
 
