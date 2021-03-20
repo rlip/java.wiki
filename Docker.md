@@ -6,7 +6,7 @@
 - [CMD & ENTRYPOINT](#cmd---entrypoint)
 - [Docker Compose](#docker-compose)
 
-```Shell
+```java
 docker run -d -p 80:8080 docker/getting-started
 where:
 -d - run the container in detached mode (in the background)
@@ -61,7 +61,7 @@ COPY app.py /opt/app.py
 ENTRYPOINT FLASK_APP=/opt/app.py flask run --host=0.0.0.0
 ```
 ### BUILD
-```Shell
+```java
 docker build . -t rlip/my-custom-app:tag  //budowanie + dodanie nazwy, po : można też ustawić tag
 
 docker login
@@ -69,19 +69,19 @@ docker push rlip/my-custom-app
 
 ```
 ### Czyszczenie
-```Shell
+```java
 docker system prune //usuwa wszystko nieużywane
 docker container prune //usuwa wyłączone kontenery
 docker image prune -a //usuwa images niepołaczone z kontenerami
 ```
 ### ENV VARIABLES
-```Shell
+```java
 docker run -e APP_COLOR=blue simple-webapp-color
 // podejrzeć variable można przez docker inspect nazwaLubId
 ```
 
 ### CMD & ENTRYPOINT 
-```Shell
+```java
 CMD sleep 5 // określa co ma bć brane pod uwagę, żeby kontener się nie wyłaczył
 //można ustawić to przy runie: docker run ubuntu-sleeper sleep 10
 
@@ -97,7 +97,7 @@ CMD["5"] // domyśny paramert do entrypoint
 https://docs.docker.com/compose/install/
 Trzeba zainstalować, stworzyć plik docker-compose.yml i uruchomić docker-compose up
 
-```Shell
+```java
 docker build . -t votting-app
 docker run -p 5000:80 votting-app
 
