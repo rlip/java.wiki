@@ -66,6 +66,7 @@ ENTRYPOINT FLASK_APP=/opt/app.py flask run --host=0.0.0.0
 ### BUILD
 ```java
 docker build . -t rlip/my-custom-app:tag  //budowanie + dodanie nazwy, po : można też ustawić tag
+// -f Dockerfile2 --budowanie z innego dockerfila
 
 docker login
 docker push rlip/my-custom-app
