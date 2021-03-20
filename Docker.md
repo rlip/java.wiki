@@ -6,7 +6,7 @@
 - [CMD & ENTRYPOINT](#cmd---entrypoint)
 - [Docker Compose](#docker-compose)
 
-```Dockerfile
+```Shell
 docker run -d -p 80:8080 docker/getting-started
 where:
 -d - run the container in detached mode (in the background)
@@ -48,7 +48,7 @@ docker run -p 8080:8080 -v /home/roman/Desktop/temp/myjenkinsdata:/var/jenkins_h
 docker run python:3.6 cat /etc/*release*  //sprawdzenie jaki system
 ```
 ### Dockerfile
-```Shell
+```Dockerfile
 FROM ubuntu
 
 RUN apt-get update && apt-get install -y python python-setuptools python-dev python3-pip
