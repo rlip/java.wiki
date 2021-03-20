@@ -34,6 +34,7 @@ docker attach nazwaLubId //przełącza na działający container
 docker attach --sig-proxy=false nazwaLubId // j.w + pozwala wyjść przez ctrl+z
 
 docker inspect nazwaLubId - dużo informacji, m.in ip adres (wewnętrzy), zmienne środowiskowe
+docker info //info o samym dokerze
 
 ```
 ### RUN
