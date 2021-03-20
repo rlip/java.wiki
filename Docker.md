@@ -146,7 +146,7 @@ result:
 # Volume
 ```java
 docker volume create data_volumne // tworzy volum w /var/lib/docker/volumne, mozna go później użyć:
-docker run -v data_volume:/var/lib/mysql mysql
+docker run -v data_volume:/var/lib/mysql mysql  //jak się nie spworzy data_volume ręcznie to się zrobi zutomatycznie
 
 
 
