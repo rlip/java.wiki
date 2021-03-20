@@ -21,6 +21,8 @@ docker images //lista images
 docker rmi nazwaImaga //usuwa obraz, trzeba się upewnić, źe nic go nie używa
 
 docker exec nazwaLubId cat /etc/hosts //uruchamia komendę na działającym kontenerze
+docker exec -it some-postgres bash ///przełączna na kontain er uruchamiając basha
+
 docker attach nazwaLubId //przełącza na działający container
 docker attach --sig-proxy=false nazwaLubId // j.w + pozwala wyjść przez ctrl+z
 
