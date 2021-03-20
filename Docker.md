@@ -5,7 +5,7 @@
 - [ENV VARIABLES](#env-variables)
 - [CMD & ENTRYPOINT](#cmd---entrypoint)
 - [Docker Compose](#docker-compose)
-
+- [Volume](#volume)
 ```java
 docker run -d -p 80:8080 docker/getting-started
 where:
@@ -143,7 +143,7 @@ result:
 
 ```
 
-# Volume
+### Volume
 ```java
 docker volume create data_volumne // tworzy volum w /var/lib/docker/volumne, mozna go później użyć:
 docker run -v data_volume:/var/lib/mysql mysql //jak się nie stworzy data_volume ręcznie to się zrobi automatycznie
