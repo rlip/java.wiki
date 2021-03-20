@@ -173,6 +173,13 @@ docker run ubuntu //bridge - contenery mają lokalną sieć, trzeba bindować po
 docker run ubuntu --network=none //bez dostępu
 docker run ubuntu --network=host //automatycznie mapowanie, nie można uruchomić
 /// większej liczby kontenerów działających na tym samym porcie
+
+docker network create --driver bridge --subnet 182.18.0.0/16 custom isolated network
+
+docker network ls // lista networków
+docker inspect nazwaLubId // tu można podejżeć jakie sieci ma container
+
+//zamiast ip można podać nazwę kontenera, dokerowy DNS to przetłumaczy
 ```
 
 
