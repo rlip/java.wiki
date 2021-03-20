@@ -84,3 +84,17 @@ CMD["5"] // domyśny paramert do entrypoint
 ```
 
 ### Docker Compose
+```
+docker build . -t votting-app
+docker run -p 5000:80 votting-app
+
+docker run -d --name=redis redis
+docker run --name db -p 5432:5432 -e POSTGRES_PASSWORD=postgres -d postgres
+
+docker build . -t worker-app
+docker run --link redis:redis --link db:db worker-app
+
+docker build . -t result-app
+docker run -d --link db:db -p 5001:80 result-app
+
+```
