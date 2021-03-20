@@ -6,7 +6,7 @@
 - [CMD & ENTRYPOINT](#cmd---entrypoint)
 - [Docker Compose](#docker-compose)
 
-```Shell
+```Dockerfile
 docker run -d -p 80:8080 docker/getting-started
 where:
 -d - run the container in detached mode (in the background)
@@ -37,7 +37,7 @@ docker inspect nazwaLubId - dużo informacji, m.in ip adres (wewnętrzy), zmienn
 
 ```
 ### RUN
-```
+```Shell
 docker run ubuntu:artful // pobranie konkretnej wesji - można zobaczyć na hub.docker.com, domyślnie latest
 docker run -d ubuntu sleep 150 // -d - uruchamia w tle, wykonuje sleep 150 bo inaczej ubuntu by się od razu zamknął
 
@@ -48,7 +48,7 @@ docker run -p 8080:8080 -v /home/roman/Desktop/temp/myjenkinsdata:/var/jenkins_h
 docker run python:3.6 cat /etc/*release*  //sprawdzenie jaki system
 ```
 ### Dockerfile
-```
+```Shell
 FROM ubuntu
 
 RUN apt-get update && apt-get install -y python python-setuptools python-dev python3-pip
@@ -59,13 +59,13 @@ COPY app.py /opt/app.py
 ENTRYPOINT FLASK_APP=/opt/app.py flask run --host=0.0.0.0
 ```
 ### BUILD
-```
+```Shell
 docker build . -t rlip/my-custom-app:tag  //budowanie + dodanie nazwy, po : można też ustawić tag
 
 docker login
 docker push rlip/my-custom-app
 
-```
+```Shell
 ### Czyszczenie
 ```
 docker system prune //usuwa wszystko nieużywane
@@ -73,13 +73,13 @@ docker container prune //usuwa wyłączone kontenery
 docker image prune -a //usuwa images niepołaczone z kontenerami
 ```
 ### ENV VARIABLES
-```
+```Shell
 docker run -e APP_COLOR=blue simple-webapp-color
 // podejrzeć variable można przez docker inspect nazwaLubId
 ```
 
 ### CMD & ENTRYPOINT 
-```
+```Shell
 CMD sleep 5 // określa co ma bć brane pod uwagę, żeby kontener się nie wyłaczył
 //można ustawić to przy runie: docker run ubuntu-sleeper sleep 10
 
@@ -95,7 +95,7 @@ CMD["5"] // domyśny paramert do entrypoint
 https://docs.docker.com/compose/install/
 Trzeba zainstalować, stworzyć plik docker-compose.yml i uruchomić docker-compose up
 
-```
+```Shell
 docker build . -t votting-app
 docker run -p 5000:80 votting-app
 
