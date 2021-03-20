@@ -6,6 +6,7 @@
 - [CMD & ENTRYPOINT](#cmd---entrypoint)
 - [Docker Compose](#docker-compose)
 - [Volume](#volume)
+- [Network](#network)
 ```java
 docker run -d -p 80:8080 docker/getting-started
 where:
@@ -166,7 +167,13 @@ docker run -v /data/mysql:/var/lib/mysql mysql //można też przechowywać dane 
 docker run  --mount type=bind,source=/data/mysql,target=/var/lib/mysql mysql
 
 ```
-
+### Network
+```java
+docker run ubuntu //bridge - contenery mają lokalną sieć, trzeba bindować porty
+docker run ubuntu --network=none //bez dostępu
+docker run ubuntu --network=host //automatycznie mapowanie, nie można uruchomić
+/// większej liczby kontenerów działających na tym samym porcie
+```
 
 
 
