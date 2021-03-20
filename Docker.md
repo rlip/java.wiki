@@ -36,7 +36,7 @@ docker attach --sig-proxy=false nazwaLubId // j.w + pozwala wyjść przez ctrl+z
 docker inspect nazwaLubId - dużo informacji, m.in ip adres (wewnętrzy), zmienne środowiskowe
 docker info //info o samym dokerze
 
-docker histroy idImagu  // pokazuje historię jak obraz został zbudowany
+docker history idImagu  // pokazuje historię jak obraz został zbudowany
 
 ```
 ### RUN
@@ -74,7 +74,12 @@ docker push rlip/my-custom-app
 ```
 ### Czyszczenie
 ```java
+docker system df -v //statsy
+
 docker system prune //usuwa wszystko nieużywane
+docker system prune -a // usuwa wszystkie images
+docker system prune --volumes //usuwa volume
+
 docker container prune //usuwa wyłączone kontenery
 docker image prune -a //usuwa images niepołaczone z kontenerami
 
