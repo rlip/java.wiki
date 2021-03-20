@@ -182,6 +182,12 @@ docker inspect nazwaLubId // tu można podejżeć jakie sieci ma container
 //zamiast ip można podać nazwę kontenera, dokerowy DNS to przetłumaczy
 ```
 
-
+### Orchestration
+```java
+docker srevice create --replicas=100 nodejs
+```
+Zarządzanie, wiele instacji, load balance:
+Docker swarm
+Kubernetess
 
 
