@@ -65,9 +65,9 @@ docker build . -t rlip/my-custom-app:tag  //budowanie + dodanie nazwy, po : moż
 docker login
 docker push rlip/my-custom-app
 
-```Shell
-### Czyszczenie
 ```
+### Czyszczenie
+```Shell
 docker system prune //usuwa wszystko nieużywane
 docker container prune //usuwa wyłączone kontenery
 docker image prune -a //usuwa images niepołaczone z kontenerami
