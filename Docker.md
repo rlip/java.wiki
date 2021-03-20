@@ -1,3 +1,11 @@
+- [RUN](#run)
+- [Dockerfile](#dockerfile)
+- [BUILD](#build)
+- [Czyszczenie](#czyszczenie)
+- [ENV VARIABLES](#env-variables)
+- [CMD & ENTRYPOINT](#cmd---entrypoint)
+- [Docker Compose](#docker-compose)
+
 ```
 
 docker run -d -p 80:8080 docker/getting-started
