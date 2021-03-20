@@ -84,6 +84,10 @@ CMD["5"] // domyśny paramert do entrypoint
 ```
 
 ### Docker Compose
+
+https://docs.docker.com/compose/install/
+Trzeba zainstalować, stworzyć plik docker-compose.yml i uruchomić docker-compose up
+
 ```
 docker build . -t votting-app
 docker run -p 5000:80 votting-app
@@ -98,3 +102,35 @@ docker build . -t result-app
 docker run -d --link db:db -p 5001:80 result-app
 
 ```
+To co wyżej w docker-compose.yml:
+```yml
+redis:
+  image: redis
+
+db:
+  image: postgres:9.4
+  environment:
+    - POSTGRES_PASSWORD=postgres
+
+vote:
+  image: votting-app
+  ports:
+    - 5000:80
+  links:
+    - redis
+
+worker:
+  image: worker-app
+  links:
+    - db
+    - redis
+
+result:
+  image: result-app
+  ports:
+    - 5001:80
+  links:
+    - db
+
+```
+
