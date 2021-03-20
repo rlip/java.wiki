@@ -6,8 +6,7 @@
 - [CMD & ENTRYPOINT](#cmd---entrypoint)
 - [Docker Compose](#docker-compose)
 
-```
-
+```Shell
 docker run -d -p 80:8080 docker/getting-started
 where:
 -d - run the container in detached mode (in the background)
