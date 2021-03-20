@@ -74,6 +74,9 @@ docker push rlip/my-custom-app
 docker system prune //usuwa wszystko nieużywane
 docker container prune //usuwa wyłączone kontenery
 docker image prune -a //usuwa images niepołaczone z kontenerami
+
+docker stop $(docker ps -a -q) //zatrzymuje wszystkie kontenery
+docker rm $(docker ps -a -q)  //usuwa wszystkie kontenery
 ```
 ### ENV VARIABLES
 ```java
