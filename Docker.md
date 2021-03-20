@@ -54,7 +54,7 @@ ENTRYPOINT FLASK_APP=/opt/app.py flask run --host=0.0.0.0
 docker build . -t rlip/my-custom-app:tag  //budowanie + dodanie nazwy, po : można też ustawić tag
 
 docker login
-pocker push rlip/my-custom-app
+docker push rlip/my-custom-app
 
 ```
 ### Czyszczenie
@@ -80,3 +80,5 @@ CMD["5"] // domyśny paramert do entrypoint
 // i tak można to wszystko nadpisać:
 // docker run --entrypoint sleep2.0 ubuntu-sleeper 10
 ```
+
+### Docker Compose
