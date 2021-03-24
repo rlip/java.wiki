@@ -1,4 +1,4 @@
-PUT
+### PUT
 ```java
     static final Proxy proxyTest = new Proxy(Proxy.Type.HTTP, new InetSocketAddress("192.168.0.4", 3128));
 
@@ -24,7 +24,7 @@ PUT
         System.out.println(response.body().string());
     }
 ```
-GET
+### GET
 ```java
 public class GetApp {
 
@@ -109,4 +109,25 @@ POM
       <artifactId>simple-xml</artifactId>
       <version>2.7.1</version>
     </dependency>
+```
+
+### JSON
+```
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+@Autowire
+ObjectMapper objectMapper;
+
+            try {
+                JsonNode jsonObject = objectMapper.readTree(response.getBody());
+                final String description = jsonObject.get("error").get("description").asText();
+                if ("Invalid input: msisdn".equals(description)) {
+                    throw new InvalidMsisdnException(configurationService.getErrorMessage(InvalidMsisdnException.NAME));
+                }
+            } catch (JsonProcessingException e) {
+                log.error("Error parsing response", e);
+                throw new InvalidMsisdnException(configurationService.getErrorMessage(InvalidMsisdnException.NAME));
+            }
 ```
