@@ -52,6 +52,7 @@ docker run -p 8080:8080 -v /home/roman/Desktop/temp/myjenkinsdata:/var/jenkins_h
 //-u jaki użytkownik ma zapisywać dane (u mnie nie było potrzebne)
 
 docker run python:3.6 cat /etc/*release*  //sprawdzenie jaki system
+docker run --name alpine-2 --network=none alpine //uruchamia alpine pod nazwą zlpine-2 i sięcią typu none
 ```
 ### Dockerfile
 ```Dockerfile
@@ -178,6 +179,7 @@ docker network create --driver bridge --subnet 182.18.0.0/16 custom isolated net
 
 docker network ls // lista networków
 docker inspect nazwaLubId // tu można podejżeć jakie sieci ma container
+docker network inspect nazwaNetworka // szczegóły danej sieci np. adres podsieci 
 
 //zamiast ip można podać nazwę kontenera, dokerowy DNS to przetłumaczy
 ```
