@@ -57,6 +57,10 @@ docker run --name alpine-2 --network=none alpine //uruchamia alpine pod nazwą z
 // uruchamia mysql:5.6 ustawiając hasło bazy, nazwę kontenera i network
 docker run -d -e MYSQL_ROOT_PASSWORD=db_pass123 --name mysql-db --network wp-mysql-network mysql:5.6
 
+// uruchamia kodekloud/simple-webapp-mysql udostępniająć port 38080 na hoście,
+// ustawia env vriable DB_Host i dołącza do sieci wp-mysql-network
+docker run -d -p 38080:38080 -e DB_Host=mysql-db --network wp-mysql-network --name webapp kodekloud/simple-webapp-mysql
+
 ```
 ### Dockerfile
 ```Dockerfile
@@ -165,7 +169,8 @@ result:
 ```java
 docker volume create data_volumne // tworzy volum w /var/lib/docker/volumne, mozna go później użyć:
 docker run -v data_volume:/var/lib/mysql mysql //jak się nie stworzy data_volume ręcznie to się zrobi automatycznie
-docker run -v /data/mysql:/var/lib/mysql mysql //można też przechowywać dane w innej, niedokorewj lokalizacji
+
+docker run -v /data/mysql:/var/lib/mysql mysql //można też przechowywać dane w innej, niedokorewj lokalizacji (/data/mysql)
 
 //-v nie jest najnowym podejściem, teraz używa się mount
 
