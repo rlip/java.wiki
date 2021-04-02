@@ -171,8 +171,8 @@ docker run  --mount type=bind,source=/data/mysql,target=/var/lib/mysql mysql
 ### Network
 ```java
 docker run ubuntu //bridge - contenery mają lokalną sieć, trzeba bindować porty
-docker run ubuntu --network=none //bez dostępu
-docker run ubuntu --network=host //automatycznie mapowanie, nie można uruchomić
+docker run ubuntu --network none //bez dostępu
+docker run ubuntu --network host //automatycznie mapowanie, nie można uruchomić
 /// większej liczby kontenerów działających na tym samym porcie
 
 docker network create --driver bridge --subnet 182.18.0.0/16 custom isolated network
