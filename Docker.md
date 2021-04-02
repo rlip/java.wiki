@@ -181,7 +181,10 @@ docker network ls // lista networków
 docker inspect nazwaLubId // tu można podejżeć jakie sieci ma container
 docker network inspect nazwaNetworka // szczegóły danej sieci np. adres podsieci 
 
-//zamiast ip można podać nazwę kontenera, dokerowy DNS to przetłumaczy
+//tworzenie sieci o nazwie wp-mysql-network typu bridge, o danej subnet i gateway
+docker network create --driver bridge --subnet 182.18.0.1/24 --gateway 182.18.0.1 wp-mysql-network
+
+
 ```
 
 ### Orchestration
