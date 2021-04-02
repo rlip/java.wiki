@@ -53,6 +53,10 @@ docker run -p 8080:8080 -v /home/roman/Desktop/temp/myjenkinsdata:/var/jenkins_h
 
 docker run python:3.6 cat /etc/*release*  //sprawdzenie jaki system
 docker run --name alpine-2 --network=none alpine //uruchamia alpine pod nazwą zlpine-2 i sięcią typu none
+
+// uruchamia mysql:5.6 ustawiając hasło bazy, nazwę kontenera i network
+docker run -d -e MYSQL_ROOT_PASSWORD=db_pass123 --name mysql-db --network wp-mysql-network mysql:5.6
+
 ```
 ### Dockerfile
 ```Dockerfile
