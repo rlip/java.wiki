@@ -168,7 +168,11 @@ result:
     - db
 
 ```
-versja 3.0:
+W wersji 2+:
+* nie trzeba linków - bo są automatyczne,
+* trzeba podać jaka jest wersja pliku,
+* można podać `depends_on:(tu enter) - nazwaObrazu1` żeby ustalić kolejność
+##### Wersja 3.0:
 ```java
 services:
   db:
