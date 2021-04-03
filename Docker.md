@@ -168,6 +168,21 @@ result:
     - db
 
 ```
+versja 3.0:
+```java
+services:
+  db:
+    environment:
+      POSTGRES_PASSWORD: mysecretpassword
+    image: postgres
+  wordpress:
+    image: wordpress
+    links:
+    - db
+    ports:
+    - 8085:80
+version: '3.0'
+```
 
 ### Volume
 ```java
