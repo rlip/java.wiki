@@ -118,8 +118,10 @@ CMD["5"] // domyśny paramert do entrypoint
 ### Docker Compose
 
 https://docs.docker.com/compose/install/
-Trzeba zainstalować, stworzyć plik docker-compose.yml i uruchomić
- **docker-compose up -d**
+Zainstalować, stworzyć plik docker-compose.yml i:
+```java
+docker-compose up -d
+```
 
 ```java
 docker build . -t votting-app
