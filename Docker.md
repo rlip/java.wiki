@@ -148,7 +148,7 @@ db:
     - POSTGRES_PASSWORD=postgres
 
 vote:
-  image: votting-app
+  image: votting-app /// Można też build: ./vote - bo nie musi być zbudowane
   ports:
     - 5000:80
   links:
@@ -183,6 +183,7 @@ services:
     - 8085:80
 version: '3.0'
 ```
+
 
 ### Volume
 ```java
