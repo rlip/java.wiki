@@ -228,4 +228,26 @@ Zarządzanie, wiele instacji, load balance:
 Docker swarm
 Kubernetess
 
+### Docker swarm
+najlepiej nieparzystą liczbę masternods.
+musi być większość managerów aktywna bo inaczej nie będzie można robić 
+wielu akcji na klastrze, wtedy trzeba albo przywrócić większość, albo 
+można klaster przeksztaucić na taki z mniejszą liczbą nodów: 
+`docker swarm init --force new cluster --advertise-addr 192.168.56.101`
+```java
+docker swarm init --advertise-addr 192.168.56.101  // tu trzeba wybrań dla jakieś sieci uruchamiamy swarm
+docker node ls 
+
+docker swarm join --token tu_token  // dodanie się na innej maszynie do clastra jako worker
+docker swarm leave //opuszczenie clastra - zrobienie na down
+docker node rm nazwa   // tu usuwa
+
+docker swarm join-token manager  //tworzy joina żeby dodać managera
+docker node promote nazwa // promuje noda nazwa do managera - musi być wykonane na master nodzie
+
+
+
+```
+
+
 
