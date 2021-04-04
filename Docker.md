@@ -233,7 +233,7 @@ Kubernetess
 ### Docker swarm
 najlepiej nieparzystą liczbę masternods.
 musi być większość managerów aktywna bo inaczej nie będzie można robić 
-wielu akcji na klastrze, wtedy trzeba albo przywrócić większość, albo 
+wielu akcji na klastrze (ale podstawowe będą działać). Wtedy trzeba albo przywrócić większość, albo 
 można klaster przeksztaucić na taki z mniejszą liczbą nodów: 
 `docker swarm init --force new cluster --advertise-addr 192.168.56.101`
 ```java
