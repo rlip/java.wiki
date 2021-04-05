@@ -7,9 +7,9 @@
 - [Docker Compose](#docker-compose)
 - [Volume](#volume)
 - [Network](#network)
-- [Orchestration](#orchestration)
 - [Docker swarm](#docker-swarm)
-- [SERVICE](#service)
+- [Docker service](#docker-service)
+- [Docker Stack](#docker-stack)
 ```java
 docker run -d -p 80:8080 docker/getting-started
 where:
@@ -284,4 +284,4 @@ docker service create --replicas=2 -p 80:5000 my-web-server // to zadziała, bo 
 //load balancer, który przekieruje na działające workery w działających nodach
 ```
 ### Docker Stack
-`https://github.com/rlip/java/raw/master/images/docker_stack.png`
+![docker_stack](https://github.com/rlip/java/raw/master/images/docker_stack.png)
