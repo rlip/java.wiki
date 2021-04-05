@@ -296,6 +296,7 @@ services:
         image: redis
         deploy:
             replicas: 1    //ile replik
+            resources: (...) // można ustawić użycie cpu i pamięci
             placement:     //opcjonalnie moża podać położenie
                 constrains:   //i warunki
                     - node.hostname == node1
