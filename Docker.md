@@ -228,14 +228,6 @@ docker service create --replicas 2 --network my-overlay-network nginx
 
 ```
 
-### Orchestration
-```java
-docker srevice create --replicas=100 nodejs
-```
-Zarządzanie, wiele instacji, load balance:
-Docker swarm
-Kubernetess
-
 ### Docker swarm
 najlepiej nieparzystą liczbę masternods.
 musi być większość managerów aktywna bo inaczej nie będzie można robić 
@@ -255,7 +247,7 @@ docker node promote nazwa // promuje noda nazwa do managera - musi być wykonane
 
 ```
 
-### SERVICE
+### Docker service
 Pozwala zarządzadź klasterm - nie trzeba uruchamiać workerów na każdym nodzie osobno.
 
 ***
@@ -291,4 +283,5 @@ docker service create --replicas=2 -p 80:5000 my-web-server // to zadziała, bo 
 // który to ogarnie. Działa na całym klastrze. Jak się podłączamy do noda bez workera, to tam też działa
 //load balancer, który przekieruje na działające workery w działających nodach
 ```
-
+### Docker Stack
+`https://github.com/rlip/java/raw/master/images/docker_stack.png`
