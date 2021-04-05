@@ -248,7 +248,7 @@ docker node promote nazwa // promuje noda nazwa do managera - musi być wykonane
 ```
 
 ### Docker service
-Pozwala zarządzadź klasterm - nie trzeba uruchamiać workerów na każdym nodzie osobno.
+Jedna lub więcej instancji tego samego kontenera. Pozwala zarządzać klasterm - nie trzeba uruchamiać workerów na każdym nodzie osobno.
 
 ***
 
