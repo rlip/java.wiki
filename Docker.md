@@ -271,8 +271,6 @@ Tworzy po jednej instancji na każdego noda
 docker service create --mode global my-monitoring-agent
 ```
 
-***
-
 ```java
 docker service update-replicas=4 web-server // aktualizacja
 docker service ls //lista serwispw
@@ -285,7 +283,11 @@ docker service create --replicas 2 --name nginx nginx // tworzy servis z 2 repli
 docker node update --availability drain docker-master // z tym na masterze nie będzie serwisów
  tylko zarządzanie, a domyslnie ma inne serwisy
 
-
 ```
-
+```java
+docker service create --replicas=2 -p 80:5000 my-web-server // to zadziała, bo choć nie można mapowiać
+// dwóch tych samych portów 5000 z dwóch kontenerów, to serwise ma wbudowaną sięć z load balancerem,
+// który to ogarnie. Działa na całym klastrze. Jak się podłączamy do noda bez workera, to tam też działa
+//load balancer, który przekieruje na działające workery w działających nodach
+```
 
