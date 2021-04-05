@@ -285,8 +285,13 @@ docker service create --replicas=2 -p 80:5000 my-web-server // to zadziała, bo 
 ```
 ### Docker Stack
 Zbiór docekrowych serwisów tworzących aplikację
-Zamiast `docker run ...`, trzeba zrobić serwisy `docker service create ...` a docker-compose.yml ma dużo nowych możliwości (wym. wersja 3): 
+Można zwizualizować to co jest gdzie za pomocą vizualizera (hub.docker.com > vizualizer)
 
+```java
+docker stack deploy voting-app-stack --compose-file docker-stack.yml
+docker service ls
+```
+Zamiast `docker run ...`, trzeba zrobić serwisy `docker service create ...` a docker-compose.yml ma dużo nowych możliwości (wym. wersja 3): 
 
 ```yml
 
