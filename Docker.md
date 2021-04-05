@@ -284,4 +284,5 @@ docker service create --replicas=2 -p 80:5000 my-web-server // to zadziała, bo 
 //load balancer, który przekieruje na działające workery w działających nodach
 ```
 ### Docker Stack
+Zbiór docekrowych serwisów tworzących aplikację
 ![docker_stack](https://github.com/rlip/java/raw/master/images/docker_stack.png)
