@@ -266,5 +266,10 @@ Tworzy po jednej instancji na każdego noda
 docker service create --mode global my-monitoring-agent
 ```
 
+***
+
+```java
+docker service update-replicas=4 web-server // aktualizacja
+```
 
 
