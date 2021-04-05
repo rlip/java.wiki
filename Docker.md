@@ -220,6 +220,10 @@ docker network inspect nazwaNetworka // szczegóły danej sieci np. adres podsie
 //tworzenie sieci o nazwie wp-mysql-network typu bridge, o danej subnet i gateway
 docker network create --driver bridge --subnet 182.18.0.1/24 --gateway 182.18.0.1 wp-mysql-network
 
+//tworzenie sieci pomiędzy wieloma nodami w klastrze
+docker network create --driver overlay --subnet 10.0.9.0/24 my-overlay-network 
+//tworzenie klastra i przypisanie go do sieci overlay
+docker service create --replicas 2 --network my-overlay-network nginx
 
 ```
 
