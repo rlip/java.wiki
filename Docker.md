@@ -205,6 +205,7 @@ docker run  --mount type=bind,source=/data/mysql,target=/var/lib/mysql mysql
 
 ```
 ### Network
+Dockerm ma wbudowane dns, że zamiast ip można wpisywać nazwę kontererów
 ```java
 docker run ubuntu //bridge - contenery mają lokalną sieć, trzeba bindować porty
 docker run ubuntu --network none //bez dostępu
