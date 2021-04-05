@@ -9,6 +9,7 @@
 - [Network](#network)
 - [Orchestration](#orchestration)
 - [Docker swarm](#docker-swarm)
+- [SERVICE](#service)
 ```java
 docker run -d -p 80:8080 docker/getting-started
 where:
@@ -270,6 +271,17 @@ docker service create --mode global my-monitoring-agent
 
 ```java
 docker service update-replicas=4 web-server // aktualizacja
+docker service ls //lista serwispw
+docker service ps //lista tasków (1 do 1 do kontenerów)
+docker service update nazwaLubId --publish-add 5000:80 //publikuje port
+docker service rm nazwaLubId // usuwa serwis
+
+docker service create --replicas 2 --name nginx nginx // tworzy servis z 2 replikami
+
+docker node update --availability drain docker-master // z tym na masterze nie będzie serwisów
+ tylko zarządzanie, a domyslnie ma inne serwisy
+
+
 ```
 
 
