@@ -247,8 +247,23 @@ docker node rm nazwa   // tu usuwa
 docker swarm join-token manager  //tworzy joina żeby dodać managera
 docker node promote nazwa // promuje noda nazwa do managera - musi być wykonane na master nodzie
 
+```
 
+### SERVICE
+Pozwala zarządzadź klasterm - nie trzeba uruchamiać workerów na każdym nodzie osobno.
 
+***
+
+Tworzy 3 instancje wokrera na dostępnych nodach, 
+* jak liczba mniejsza niż dostępbnych nodów to jakieś nody zostaną puste, 
+* jak większa to bedzie więcej niż jeden na jednym nodzie, 
+* jak jakiś nod padnie, to tyle ile padło instancji tyle zostanie usuchomionych na innych nodach
+```java
+docker service create --replicas=3 my-web-server
+``` 
+Tworzy po jednej instancji na każdego noda
+```java
+docker service create --mode global my-monitoring-agent
 ```
 
 
