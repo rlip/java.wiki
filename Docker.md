@@ -286,3 +286,19 @@ docker service create --replicas=2 -p 80:5000 my-web-server // to zadziała, bo 
 ### Docker Stack
 Zbiór docekrowych serwisów tworzących aplikację
 ![docker_stack](https://github.com/rlip/java/raw/master/images/docker_stack.png)
+```yml
+
+version: 3
+services:
+    redis:
+        image: redis
+        deploy:
+            replicas: 1    //ile replik
+            placement:     //opcjonalnie moża podać położenie
+                constrains:   //i warunki
+                    - node.hostname == node1
+                    - node.role == manager       
+
+
+
+```
