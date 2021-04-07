@@ -327,3 +327,14 @@ docker exec -it registry /bin/sh
 $ docker pull localhost:5000/hello-world
 
 ```
+
+repozytorium można jeszcze zobaczyć w przeglądarce instalując jeden z frontendów, np.
+```java
+sudo docker run \
+  -d \
+  -e ENV_DOCKER_REGISTRY_HOST=registry \
+  -e ENV_DOCKER_REGISTRY_PORT=5000 \
+  -p 8080:80 \
+  -link registry:registry \
+  konradkleine/docker-registry-frontend:v2
+```
