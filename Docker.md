@@ -10,6 +10,8 @@
 - [Docker swarm](#docker-swarm)
 - [Docker service](#docker-service)
 - [Docker Stack](#docker-stack)
+- [Docker registry](#docker-registry)
+
 ```java
 docker run -d -p 80:8080 docker/getting-started
 where:
