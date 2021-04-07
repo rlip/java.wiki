@@ -310,3 +310,18 @@ services:
 
 
 ```
+
+### Docker registry
+jest dostępne na docker hub
+```java
+docker run -d -p 5000:5000 --restart always --name registry registry:2
+docker pull hello-world
+docker tag hello-world localhost:5000/hello-world //trzeba stagować
+docker push localhost:5000/hello-world 
+
+docker exec -it registry /bin/sh
+ ls /var/lib/registry/docker/registry/v2/repositories/hello-world/
+
+$ docker pull localhost:5000/hello-world
+
+```
