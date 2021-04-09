@@ -521,6 +521,16 @@ class RegonDataControllerTest {
                 .andExpect(status().isOk());
     }
 ```
+```
+@Autowired
+private WebApplicationContext webApplicationContext;
+@BeforeEach
+public void setup() throws Exception {
+    this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
+}
+```
+
+
 # testy mvc groovy
 
 ```java
@@ -558,13 +568,5 @@ class RegonDataControllerTest extends Specification {
                 .andExpect(status().isOk())
         1 * regonDataService.findRegonDataByNip(NIP, PROCESS_NUMBER, DATA_VALIDITY_DAYS)
     }
-```
-```
-@Autowired
-private WebApplicationContext webApplicationContext;
-@BeforeEach
-public void setup() throws Exception {
-    this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
-}
 ```
 
