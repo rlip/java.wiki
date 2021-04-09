@@ -521,7 +521,7 @@ class RegonDataControllerTest {
                 .andExpect(status().isOk());
     }
 ```
-```
+```java
 @Autowired
 private WebApplicationContext webApplicationContext;
 @BeforeEach
