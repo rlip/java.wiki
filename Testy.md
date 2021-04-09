@@ -559,4 +559,10 @@ class RegonDataControllerTest extends Specification {
         1 * regonDataService.findRegonDataByNip(NIP, PROCESS_NUMBER, DATA_VALIDITY_DAYS)
     }
 ```
+```
+@BeforeEach
+public void setup() throws Exception {
+    this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
+}
+```
 
