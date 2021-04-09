@@ -560,6 +560,8 @@ class RegonDataControllerTest extends Specification {
     }
 ```
 ```
+@Autowired
+private WebApplicationContext webApplicationContext;
 @BeforeEach
 public void setup() throws Exception {
     this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
