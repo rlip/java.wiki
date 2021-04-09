@@ -521,9 +521,16 @@ class RegonDataControllerTest {
                 .andExpect(status().isOk());
     }
 ```
+https://www.baeldung.com/integration-testing-in-spring
 ```java
+@ExtendWith(SpringExtension.class)
+@ContextConfiguration(classes = { ApplicationConfig.class })
+@WebAppConfiguration
+public class GreetControllerIntegrationTest {
+
 @Autowired
 private WebApplicationContext webApplicationContext;
+
 @BeforeEach
 public void setup() throws Exception {
     this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
