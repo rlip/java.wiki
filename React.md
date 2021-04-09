@@ -1,7 +1,61 @@
+### hooki
+
+```
+useState - używa state i robi zmienną i setera
+
+const [page, setPage] = useState(1)
+
+useEffect - co ma się zrobić po wyrenderowaniu
+
+useEffect( effext() => {
+          fetchRandomData(page).then(randomData => {
+setPost([...post, randomData.data.title
+}
+}, deps[page])  // za każdym razem jak się zmieni wartość, to się wykona fetchRandomData
+
+```
+
+### Pobranie api
+```
+axis.get
+
+```
+
+### Nawigacja
+```
+npm install react-router-dom
+
+const NavBar - () => {
+   return(
+<BrowserRouter>
+<div> ...
+<ul>
+<li> 
+<Navlink className="nav-link" to="/">Home</NavLink>
+</li>
+</div>
+<Switch> //renderuje 1 pasujący
+<Route path="/" exact component={App} />
+</Switch>
+<BrowserRouter>
+
+);
+
+}
+
+```
+
+
+```
+
+
+
 ### Tworzenie Projektu
 
 ```
 npm create-react-app <app-name>
+
+npm start - uruchamia
 ```
 
 ```javascript
@@ -60,5 +114,12 @@ return (
          <>
 
 )
+
+```
+
+# API
+
+```
+npm install axios // można użyć fetcha albo tego
 
 ```
