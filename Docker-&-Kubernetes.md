@@ -11,6 +11,8 @@
 - [Docker service](#docker-service)
 - [Docker Stack](#docker-stack)
 - [Docker registry](#docker-registry)
+- [Kubernetes](#kubernetes)
+
 
 ```java
 docker run -d -p 80:8080 docker/getting-started
@@ -343,3 +345,13 @@ sudo docker run \
 https://github.com/mmumshad/kubernetes-example-voting-app
 
 Każdy kontener jest w osobnym podzie. Może być więcej kontenerów w 1 podzie, wtedy kożystają z 1 pamięci są dostępne dla siebie pod adresem localhost. Każdy pod musi mieć swoją deficnicję w yml. Trzeba zrobić serwis dla każdego poda, żeby udostępnic go w workerze. Pod o spec LoadBalancer będzie dostępny z zewnątrz.
+
+```java
+kubectl create -f voting-app-pod.yml 
+kubectl get pods
+
+kubectl create -f voting-app-service.yml 
+kubectl get services
+
+
+```
