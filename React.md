@@ -18,6 +18,41 @@ shouldComponentUpdate(nextProps, nextState){
 }
 ```
 
+### Promise
+
+```javascript
+doSomethingAsync()
+     .then(r => doSomthingWithResult(r)
+// to samo co 
+
+const r = await doSomethingAsycn();
+doSomthingAsync(r);
+
+```
+
+```javascript
+doSomethingAsync()
+    .then(result1 => {
+        return doSomethingWithResult(result1);
+    })
+    .then(result2 => doSomethingMore(result2))
+    .catch(err => {
+        doSomethingWithError(err);
+    });
+
+// to samo co 
+
+try {
+    const result1 = await doSomethingAsync();
+    const result2 = await doSomethingWithResult(result1);
+    await doSomethingMore(result2);
+} catch (err) { 	
+    doSomethingWithError(err);
+}
+
+
+```
+
 ### Typescript, State, Onclick
 ```javascript
 -------------------------app.tsx
