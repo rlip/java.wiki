@@ -1,3 +1,54 @@
+### Typescript, State, Onclick
+```javascript
+-------------------------app.tsx
+interface State {
+    selectedOrderId?: number,
+    orders: OrderInfo[]
+}
+
+class App extends React.Component<{}, State> {
+
+    // constructor(props: {}) {  //tak też można
+    //     super(props);
+    //     this.state = {
+    //         selectedOrderId: 1,
+    //         orders: getOrdersShortInfo()
+    //     }
+    // }
+
+    state: State = {
+        selectedOrderId: undefined,
+        orders: getOrdersShortInfo()
+    }
+
+    changeSelectedOrder = (selectedOrder: number) => {
+        this.setState({
+            selectedOrderId: selectedOrder
+        })
+    }
+... 
+render() {
+ { !!this.state.selectedOrderId && (
+    <OrderDetails orderId={this.state.selectedOrderId}/>
+                            )}
+
+}
+-------------------------
+interface Props {
+    orders: OrderInfo[],
+    onOrderSelect: (id: number) => void
+}
+
+const OrderSelectionList: React.FC<Props> = ({orders, onOrderSelect}) => {
+    return (
+        <React.Fragment>
+            {orders.map((order) => (
+                <div className="box" key={order.name} onClick={() => onOrderSelect(order.id)}>
+
+
+```
+### Typescript
+
 setState - mienia się to co ustawimy, pozostałe dane pozostają bez zmian
 
 Reaxt.Componen<Props, State> 
