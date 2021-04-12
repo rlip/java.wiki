@@ -1,3 +1,7 @@
+setState - mienia się to co ustawimy, pozostałe dane pozostają bez zmian
+
+Reaxt.Componen<Props, State> 
+
 ### hooki
 
 ```
