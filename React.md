@@ -1,4 +1,4 @@
-gdy zmieni się key - zmiwni się cała instancja obiektu
+gdy zmieni się key - zmieni się cała instancja obiektu
 
 
 ### Pure components
