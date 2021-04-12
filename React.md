@@ -2,6 +2,7 @@ gdy zmieni się key - zmiwni się cała instancja obiektu
 
 
 ### Pure components
+najlepiej do komonentów wizualnych - tych które nie mają stanu
 React.PureComponent - automatycznie dodaje shouldComponentUpdate, która porównuje wszystkie propsy i nie zmieni się, jak się propsy nie zmienią.
 React.memo(component) - to pure component dla componentów funkcyjnych
  
