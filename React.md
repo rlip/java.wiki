@@ -331,3 +331,7 @@ return (
 npm install axios // można użyć fetcha albo tego
 
 ```
+
+### Interakcje z DOM
+Jakiś focus na elemencie, zewnętrze komponenty.
+
