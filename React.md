@@ -357,3 +357,72 @@ class OrderDetails extends React.PureComponent<Props> {
             <Fragment>
                 <h2 className="title is-3" ref={this.topRef}>{order.name}</h2>
 ```
+##### CSS
+```javascript
+Klasyczne klasy CSS i zewnętrzne arkusze:
+
+	import './App.css';
+
+<div className="global-class"/>
+
+Style inline-owe:
+
+	<div style={{marginTop: '1em'}}>
+
+	konwencja:
+	MyComponent.containerStyle = {
+	    marginTop: '1em'
+	};
+
+```
+##### Moduły CSS
+Zapewnienie unikatywności nazw per moduł
+```javascript
+	import styles
+    from './MyDiv.module.css';
+
+	.container {
+	    margin-top: 1rem;
+	}
+	.container :global(.box) { // global - klasa globalna
+        width: 100%;
+     }
+
+<div className={styles.container}>
+    <div className="box"/>
+</div>
+
+```
+żeby styl był częścią komponentu
+```javascript
+import styled from 'styled-components';
+
+const StyledDiv = styled.div`margin-top: 1em;`;
+
+<StyledDiv/>
+
+
+OrderSelectionList.module.css
+{
+.box {
+
+}
+import classNames from 'classNames'
+import styles form './OrderSelectionList.module.css'
+
+className={"box" + style.box}
+className= classNames("box", styles.box) // biblioteka, można dodać warunki
+```
+##### Portale
+Umożliwiają wyjście poza gałąź drzewa DOM, w której powinien być wyrenderowany komponent:
+
+```javascript
+
+const Message = ({message}) => {
+    return ReactDOM.createPortal(
+        <p>{message}</p>,
+        document.getElementById('msg')
+    );
+}
+```
+
