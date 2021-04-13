@@ -150,9 +150,7 @@ type PartialFoo = {
 pick + exclude
 ```javascript
 type OrderDTO = Omit<Order, 'details'> & {details: OrderDetailsDTO}
-
 ```
-
 
 ```javascript
 -------------------------app.tsx
