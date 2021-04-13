@@ -501,5 +501,55 @@ this.props.history.push("/about");
 Mamy switch - wybiera jedną route
 routy można renderować też niżej w komponentach
 
+### Formularze
 
+```javascript
+można użyć biblioteki formik
+
+<Field>
+
+```
+
+### Metody współdzielenia logiki
+
+```javascript
+// fabryka produkująca fabrykę (HOC-a)
+function withHOC(opts) {
+    // HOC = fabryka produkująca komponenty
+    return function (Target) {
+        // komponent-dekorator:
+        return (props) => {
+           // dodatkowa logika
+           return (
+             <Target {...props}/>
+           )
+        }
+    }
+}
+
+// fabryka produkująca fabrykę (HOC-a)
+
+const withWaiterCondition =  withRoleCondition(UserRole.waiter)
+const WaiterOnlyRoute = withWaiterCondition(Route)
+
+
+function withRoleCondition<T exdends object>(exceptedRole: UserRole) {
+    // HOC = fabryka produkująca komponenty
+    return function <T exdends object>(Target: React.ComponentType) {
+
+       return class extends ReactComponent {
+          static contentType = RoleContent
+          
+          render() {
+             if(currentRole !== expectedRole) {
+               return null;
+             }
+             return (
+                <Target {...this.props} />
+             );
+           }
+    }
+}
+
+```
 
