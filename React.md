@@ -673,6 +673,22 @@ zmienia się na:
 useEffect(() => doSth(), [props.sth]);
 ```
 
+```javascript
+    useEffect( () => {
+         loadData();
+        }, [props.orderId]
+    )
+//to co:
+    componentDidMount() {
+        this.loadData()
+    }
+    componentDidUpdate(prevProps: Props) {
+        if (prevProps.orderId !== this.props.orderId) {
+            this.loadData()
+        }
+    }
+```
+
 #### useMemo
 Mamy jakieś drogie obliczenia, które chcemy żeby nie były wykonywane częściej niż trzeba
 ```javascript
