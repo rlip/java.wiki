@@ -335,3 +335,25 @@ npm install axios // można użyć fetcha albo tego
 ### Interakcje z DOM
 Jakiś focus na elemencie, zewnętrze komponenty.
 
+##### REF
+```
+class OrderDetails extends React.PureComponent<Props> {
+
+    topRef = React.createRef<HTMLInputElement>();
+    variable = React.createRef<number>(); //zmienna, przydatna w komponentach funkcyjnych
+
+    componentDidMount() {
+        this.topRef?.current?.scrollIntoView()
+    }
+
+    componentDidUpdate(prevProps: Readonly<Props>, prevState: Readonly<{}>, snapshot?: any) {
+        this.topRef?.current?.scrollIntoView()
+    }
+
+    render() {
+        const order = this.props.order
+
+        return (
+            <Fragment>
+                <h2 className="title is-3" ref={this.topRef}>{order.name}</h2>
+```
