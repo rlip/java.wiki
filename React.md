@@ -623,8 +623,29 @@ export default KitchenPage;
 ```
 
 ### Hooks
+Powinny być na górze komponentu
+```javascript
+const [table, setTable] = useState<Table>()
+
+useEffect ( () => {
+      const fetchData = async () => {
+             const table = await getTableById(tableId)
+             setTable(table)
+      }, []) // z [] - wykonaj się tylko raz, bez - wykonaj się zawsze
+})
+--------
+useEffect ( () => {
+       return () => {
+        // to sie wykona na unmount
+         console.log(tableId)
+       }
+}, [tableId]
+
+```
 
 #### useState
+React zapisuje dane w kolejności, więc nie można dać warunków przy wywołaniu useState
+
 ```javascript
 this.state = {foo: 1};
 +
@@ -651,3 +672,53 @@ zmienia się na:
 //wykonaj jeśli coś z props.sth się zmieniło (płytkie porównanie)
 useEffect(() => doSth(), [props.sth]);
 ```
+
+#### useMemo
+Mamy jakieś drogie obliczenia, które chcemy żeby nie były wykonywane częściej niż trzeba
+```javascript
+// result jest wyliczany tylko
+// gdy zmieni się param
+const result = useMemo(
+    () => expensiveComputation(param),
+    [param]
+)
+```
+
+#### useCallback
+```javascript
+// callback to nowa instancja funkcji
+// tylko gdy zmieni się p2
+const callback = useCallback(
+    (p1) => doSomething(p1, p2),
+    [p2]
+)
+```
+
+#### useRef
+
+```javascript
+const freeValue = useRef(2)
+
+function useScrollOnUpdate<T extends HtmlElement>() {
+  const ref = useRef<T>(null)
+  useEffect(() => {
+      ref.current?.scrollIntoView({behavior: 'smoth'})
+  })
+  return topRef;
+}
+----------
+const topRef = useScrollOnUpdate<>HTMLElement>()
+
+
+return (
+   <h2 ref={topRef} />
+)
+
+```
+
+ 
+
+
+
+
+
