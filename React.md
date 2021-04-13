@@ -8,10 +8,12 @@ React.memo(component) - to pure component dla componentów funkcyjnych
  
 
 ### Cykl życia
-componentDidMount - tu można np. przychodzące dane z api przypisać do state
-componentDidUpdate
-componentWillUnmount - usinięcie z dom
-componentDidCatch - dobrze jest gdzieś to zrobić, żeby złapać błędy
+* componentDidMount - wywoływany raz po pierwszym wyrenderowaniu, tu można np. przychodzące dane z api przypisać do state
+* shouldComponentUpdate - jeśli zrwóci true, to przechodzi dalej
+* componentDidUpdate - 
+* componentWillUnmount - usinięcie z dom
+* componentDidCatch - dobrze jest gdzieś to zrobić, żeby złapać błędy
+
 ```javascript
 shouldComponentUpdate(nextProps, nextState){
 // zwracanie false zablokuje cały update 
