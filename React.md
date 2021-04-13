@@ -17,6 +17,8 @@
 - [API](#api)
 
 
+
+
 gdy zmieni się key - zmieni się cała instancja obiektu
 
 
@@ -425,4 +427,79 @@ const Message = ({message}) => {
     );
 }
 ```
+
+### Struktura Projektu
+```
+podejście 1:
+PageOne
+ components
+   Element1.js
+   Element1.test.js
+   Element1.module.scss
+   Element2.js
+   Element2.test.js
+   Element2.module.scss
+ containers
+   PageOneContainer.js
+   PageOneContainer.test.js
+
+podejście 2:
+PageOne
+  Element1
+    Element1.js
+    Element1.test.js
+    Element1.module.scss
+  Element2
+    Element2.js
+    Element2.test.js
+    Element2.module.scss
+  PageOneContainer
+    PageOneContainer.js
+    PageOneContainer.test.js
+
+```
+
+### Routing
+Całą aplikację zawijamy w komponent integrujący routing z historią w przeglądarce:
+
+```javascript
+<BrowserRouter>
+    <main>My app…</main>
+</BrowserRouter>
+
+W testach przyda się:
+
+<MemoryRouter 
+    initialEntries={["/tables/1"]}>
+```
+
+```javascript
+<Route path="/" exact
+       component={HomePage} />
+
+<Route path="/about" 
+       component={AboutPage} />
+
+<Route path="/post/:id"
+       component={PostPage} />
+
+// odczyt w PostPage
+this.props.match.params.id
+```
+linki w HTML
+```javascript
+<Link to="/about">About</Link>
+
+<NavLink to="/post/123"
+activeClassName="highlight">
+Post 123
+</NavLink>
+
+// programowo
+this.props.history.push("/about");
+```
+Mamy switch - wybiera jedną route
+routy można renderować też niżej w komponentach
+
+
 
