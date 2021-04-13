@@ -1,6 +1,7 @@
 gdy zmieni się key - zmieni się cała instancja obiektu
 
 
+
 ### Pure components
 najlepiej do komonentów wizualnych - tych które nie mają stanu
 React.PureComponent - automatycznie dodaje shouldComponentUpdate, która porównuje wszystkie propsy i nie zmieni się, jak się propsy nie zmienią.
@@ -51,11 +52,77 @@ try {
 } catch (err) { 	
     doSomethingWithError(err);
 }
-
-
 ```
 
 ### Typescript, State, Onclick
+any jest przypisywany do wszystkiego, wszystko jest przypisywane do any
+
+
+unknown - na górze wszytkich typów, wszystko extends unknown, ale unknown nic nie extenduje
+never - na dole typów, nie zawiera żadnej wartości
+
+
+```javascript
+type Foo = {a:string}
+type Bar = {b:string}
+type FooAndBar = Foo & Bar // {a:string, b:string}
+////////////////////////////////////////
+
+interface MyInterface {
+    a: string;
+    b: number;
+    c: OtherType;
+}
+
+type MyKeys = keyof MyInterface;
+// jest równoważne z:
+type MyKeys = 'a' | 'b' | 'c';
+
+////////////////////////////////////////
+type Pick<T, K extends keyof T> = {
+    [P in K]: T[P];
+};
+
+type Foo = Pick<MyInterface, 'a' | 'b'>;
+// jest równoważne z:
+type Foo = {a: string; b: number};
+
+///////////////////////////////////////
+type Foo = Exclude<'a' | 'b', 'b' | 'c'>;
+// jest równoważne z:
+type Foo = 'a';
+foo.a = "updated"; // error
+///////////////////////////////////////
+type Foo = {
+	readonly a: string
+};
+const foo: Foo = {a: "initial"};
+foo.a = "updated"; // error
+
+-------------------
+type Foo = {a: string};
+type ReadonlyFoo = Readonly<Foo>;
+
+// jest równoważne z:
+type ReadonlyFoo = {readonly a: string};
+
+Patrz także:
+ReadonlyArray<T>
+ReadonlySet<T>
+ReadonlyMap<K, V>
+///////////////////////////////////////
+type Foo = {a: string, b: number};
+type PartialFoo = Partial<Foo>;
+
+// jest równoważne z:
+type PartialFoo = {
+    a?: string;
+    b?: number;
+};
+
+```
+
+
 ```javascript
 -------------------------app.tsx
 interface State {
