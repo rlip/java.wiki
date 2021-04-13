@@ -1,3 +1,22 @@
+- [Pure components](#pure-components)
+- [Cykl życia](#cykl--ycia)
+- [Promise](#promise)
+- [Typescript, State, Onclick](#typescript--state--onclick)
+    + [Operator &](#operator--)
+    + [Keyof](#keyof)
+    + [Pick](#pick)
+    + [Exclude](#exclude)
+    + [Readonly](#readonly)
+    + [Partial](#partial)
+- [Typescript](#typescript)
+- [hooki](#hooki)
+- [Pobranie api](#pobranie-api)
+- [Nawigacja](#nawigacja)
+- [Komponen klasowy:](#komponen-klasowy-)
+- [Komponen funkcyjny](#komponen-funkcyjny)
+- [API](#api)
+
+
 gdy zmieni się key - zmieni się cała instancja obiektu
 
 
@@ -32,7 +51,6 @@ const r = await doSomethingAsycn();
 doSomthingAsync(r);
 
 ```
-
 ```javascript
 doSomethingAsync()
     .then(result1 => {
@@ -61,13 +79,15 @@ any jest przypisywany do wszystkiego, wszystko jest przypisywane do any
 unknown - na górze wszytkich typów, wszystko extends unknown, ale unknown nic nie extenduje
 never - na dole typów, nie zawiera żadnej wartości
 
+##### Operator &
 
 ```javascript
 type Foo = {a:string}
 type Bar = {b:string}
 type FooAndBar = Foo & Bar // {a:string, b:string}
-////////////////////////////////////////
-
+```
+##### Keyof
+```javascript
 interface MyInterface {
     a: string;
     b: number;
@@ -77,8 +97,9 @@ interface MyInterface {
 type MyKeys = keyof MyInterface;
 // jest równoważne z:
 type MyKeys = 'a' | 'b' | 'c';
-
-////////////////////////////////////////
+```
+##### Pick
+```javascript
 type Pick<T, K extends keyof T> = {
     [P in K]: T[P];
 };
@@ -86,13 +107,16 @@ type Pick<T, K extends keyof T> = {
 type Foo = Pick<MyInterface, 'a' | 'b'>;
 // jest równoważne z:
 type Foo = {a: string; b: number};
-
-///////////////////////////////////////
+```
+##### Exclude
+```javascript
 type Foo = Exclude<'a' | 'b', 'b' | 'c'>;
 // jest równoważne z:
 type Foo = 'a';
 foo.a = "updated"; // error
-///////////////////////////////////////
+```
+##### Readonly
+```javascript
 type Foo = {
 	readonly a: string
 };
@@ -110,7 +134,9 @@ Patrz także:
 ReadonlyArray<T>
 ReadonlySet<T>
 ReadonlyMap<K, V>
-///////////////////////////////////////
+```
+##### Partial
+```javascript
 type Foo = {a: string, b: number};
 type PartialFoo = Partial<Foo>;
 
@@ -296,7 +322,7 @@ return (
 
 ```
 
-# API
+### API
 
 ```
 npm install axios // można użyć fetcha albo tego
