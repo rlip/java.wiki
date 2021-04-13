@@ -145,6 +145,11 @@ type PartialFoo = {
     a?: string;
     b?: number;
 };
+```
+##### Omit 
+pick + exclude
+```javascript
+type OrderDTO = Omit<Order, 'details'> & {details: OrderDetailsDTO}
 
 ```
 
