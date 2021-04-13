@@ -81,14 +81,14 @@ any jest przypisywany do wszystkiego, wszystko jest przypisywane do any
 unknown - na górze wszytkich typów, wszystko extends unknown, ale unknown nic nie extenduje
 never - na dole typów, nie zawiera żadnej wartości
 
-##### Operator &
+#### Operator &
 
 ```javascript
 type Foo = {a:string}
 type Bar = {b:string}
 type FooAndBar = Foo & Bar // {a:string, b:string}
 ```
-##### Keyof
+#### Keyof
 ```javascript
 interface MyInterface {
     a: string;
@@ -100,7 +100,7 @@ type MyKeys = keyof MyInterface;
 // jest równoważne z:
 type MyKeys = 'a' | 'b' | 'c';
 ```
-##### Pick
+#### Pick
 ```javascript
 type Pick<T, K extends keyof T> = {
     [P in K]: T[P];
@@ -110,14 +110,14 @@ type Foo = Pick<MyInterface, 'a' | 'b'>;
 // jest równoważne z:
 type Foo = {a: string; b: number};
 ```
-##### Exclude
+#### Exclude
 ```javascript
 type Foo = Exclude<'a' | 'b', 'b' | 'c'>;
 // jest równoważne z:
 type Foo = 'a';
 foo.a = "updated"; // error
 ```
-##### Readonly
+#### Readonly
 ```javascript
 type Foo = {
 	readonly a: string
@@ -137,7 +137,7 @@ ReadonlyArray<T>
 ReadonlySet<T>
 ReadonlyMap<K, V>
 ```
-##### Partial
+#### Partial
 ```javascript
 type Foo = {a: string, b: number};
 type PartialFoo = Partial<Foo>;
@@ -148,7 +148,7 @@ type PartialFoo = {
     b?: number;
 };
 ```
-##### Omit 
+#### Omit 
 pick + exclude
 ```javascript
 type OrderDTO = Omit<Order, 'details'> & {details: OrderDetailsDTO}
@@ -337,7 +337,7 @@ npm install axios // można użyć fetcha albo tego
 ### Interakcje z DOM
 Jakiś focus na elemencie, zewnętrze komponenty.
 
-##### REF
+#### REF
 ```
 class OrderDetails extends React.PureComponent<Props> {
 
@@ -359,7 +359,7 @@ class OrderDetails extends React.PureComponent<Props> {
             <Fragment>
                 <h2 className="title is-3" ref={this.topRef}>{order.name}</h2>
 ```
-##### CSS
+#### CSS
 ```javascript
 Klasyczne klasy CSS i zewnętrzne arkusze:
 
@@ -377,7 +377,7 @@ Style inline-owe:
 	};
 
 ```
-##### Moduły CSS
+#### Moduły CSS
 Zapewnienie unikatywności nazw per moduł
 ```javascript
 	import styles
@@ -415,7 +415,7 @@ import styles form './OrderSelectionList.module.css'
 className={"box" + style.box}
 className= classNames("box", styles.box) // biblioteka, można dodać warunki
 ```
-##### Portale
+#### Portale
 Umożliwiają wyjście poza gałąź drzewa DOM, w której powinien być wyrenderowany komponent:
 
 ```javascript
@@ -552,4 +552,102 @@ function withRoleCondition<T exdends object>(exceptedRole: UserRole) {
 }
 
 ```
+### Generyczny komponent
 
+```javascript
+interface State<T> {
+    data: T[]
+}
+
+interface Props<T> {
+    loadData: () => Promise<T[]>,
+    viewName: string,
+    selectionList: (data: T[]) => React.ReactNode,
+    detailView: (id: number) => React.ReactNode,
+}
+
+class SelectableList<T> extends React.Component<RouteComponentProps & Props<T>, State<T>> {
+
+    state: State<T> = {
+        data: []
+    }
+
+    async componentDidMount() {
+        const data = await this.props.loadData()
+        this.setState({data})
+    }
+
+    render() {
+        return (
+            <div className="columns">
+                <div className="column is-one-quarter">
+                    <h2 className="title is-3">{this.props.viewName}</h2>
+                    {this.props.selectionList(this.state.data)}
+                </div>
+                <main className="column">
+                    <Route path={this.props.match.url + '/:id'}
+                           render={({match}) => {
+                               return this.props.detailView(parseInt(match.params.id))
+                           }}/>
+                </main>
+            </div>
+        )
+    }
+}
+///////////////////// użycie
+interface State {
+    orders: OrderInfo[]
+    selectedOrderId?: number
+}
+
+class KitchenPage extends React.Component<RouteComponentProps, State> {
+
+    render() {
+        return (
+            <SelectableList
+                {...this.props}
+                loadData={getOrdersShortInfo}
+                viewName={"KitchenView"}
+                selectionList={(data) => {
+                    return <OrderSelectionList orders={data}/>
+                }}
+                detailView={(id) => {
+                    return <OrderDetailsContainer orderId={id}/>
+                }}
+            />
+        );
+    }
+}
+
+export default KitchenPage;
+```
+
+### Hooks
+
+#### useState
+```javascript
+this.state = {foo: 1};
++
+this.setState({foo: 2});
+
+zmienia się na:
+
+const [foo, setFoo] = useState(1);
++
+setFoo(2);
+```
+
+#### useEffect
+```javascript
+componentDidMount() { doSth(); }
++
+componentDidUpdate(prev) {
+    if (prev.sth !== this.props.sth) {
+        doSth();
+    }
+}
+
+zmienia się na:
+//wykonaj jeśli coś z props.sth się zmieniło (płytkie porównanie)
+useEffect(() => doSth(), [props.sth]);
+```
