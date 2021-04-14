@@ -731,9 +731,65 @@ return (
 )
 
 ```
+## Redux
+* gdy dużo elementów zależy od siebie
+* nie, gdy jest mało interakji pomiędzy komponentami
+* nie kiedy, aplikacja jest mała
 
  
+1. Tworzymy routera (dtate/index.js)
+2. opakować w app
+3.
+4. Tworzymy akcje (mona na poziomie modułu)
 
+
+reducery - tworzą nowy stan,
+stan trafia do zasubsktypcjonowanych komponenów, 
+za pomocą mapStateToProps, lub hookowej useSelector
+z komponentów wychodzą eventy 
+przez Action creator, który robi dispatchAction
+i przekazują do stora
+
+
+
+5. Reducery
+
+```javascript
+export function ordersReducer(orders = [], action) {
+      switch(action.type) {
+            case DishMarkedAsReadyAction:
+                  return orders.map((order) => {
+                      if(order.id === action.orderId) {
+                            return orderRecer(order, action) //delegujemy do innego reducera
+                       }
+                       return order
+                  })
+            default:
+                 return orders
+      }
+}
+
+function orderReducer (order, action) {
+             switch (action.type){
+                  case DishMarkedAsReadyAction:
+                        return {..order, dishes: dishesReducer(order.dishes, 
+               } 
+
+}
+
+function disherReducer(dishes, action) {
+                                     
+}
+
+function dishReducer(dishes, action) {
+
+
+
+
+
+```
+
+## Context
 
 
 
