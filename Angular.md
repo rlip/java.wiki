@@ -6,8 +6,14 @@ uruchomienie
 ng serve
 
 ```
+## Typescript
+```javascript
+kompilacja:
+tsc ts1.ts
+```
 
-# Instalacja
+
+## Instalacja
 ```javascript
 
 node:
