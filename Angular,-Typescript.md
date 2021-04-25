@@ -1,6 +1,5 @@
 
 
-```
 ```javascript
 uruchomienie
 ng serve
