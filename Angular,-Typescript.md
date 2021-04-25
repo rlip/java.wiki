@@ -7,6 +7,20 @@ ng serve
 
 ```
 ## Typescript
+Mamy:
+* number
+* string
+* Bollean
+* null, undefinied
+* any
+* void  // do zwracania
+Można deklarować zmienne jako 
+```javascript
+let x: string | Boolean
+let names: string | string[]
+```
+
+
 ```javascript
 kompilacja:
 tsc ts1.ts
