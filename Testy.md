@@ -18,6 +18,11 @@ mock - to co stub, ale ważne są interakcje, ale możemy tu spawdzić czy dany 
 
 spy - wszystko działa jak w oryginale, możemy coś nadpisać
 
+### Tipsy
+testowanie czasu - timeTranformer.setTime(TransofmingTime.INSTANCE)
+zaczekanie na coś - github.com/awaitility/awaitility
+testy sanpshotowe - biblioteka approvals - approvaltests.com
+snapshotowe z wyk. orbazków - ligthweight java visualizer - atp-mitp/ljv
 
 
 ### junit5 + mockito
