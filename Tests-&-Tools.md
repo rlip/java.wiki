@@ -584,9 +584,17 @@ class RegonDataControllerTest extends Specification {
     }
 ```
 
-### Tools
+# Tools
 ```
 mvn versions:display-property-updates
 mvn versions:display-plugin-updates
 mvn versions:display-dependency-updates
+
+mvn com.redhat.victims.maven:security-versions:check 
+mvn org.owasp:dependency-check-maven:check
 ```
+* jfairy - biblioteka do ściągania fakowych danych personalnych
+* sdkman.io - różne wersje javy
+* asdf 
+* https://editorconfig.org/
+* https://github.com/cdimascio/dotenv-java
