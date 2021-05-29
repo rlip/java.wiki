@@ -584,3 +584,9 @@ class RegonDataControllerTest extends Specification {
     }
 ```
 
+### Tools
+```
+mvn versions:display-property-updates
+mvn versions:display-plugin-updates
+mvn versions:display-dependency-updates
+```
