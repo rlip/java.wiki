@@ -24,6 +24,7 @@ spy - wszystko działa jak w oryginale, możemy coś nadpisać
 * testy sanpshotowe - biblioteka approvals - approvaltests.com
 * snapshotowe z wyk. orbazków - ligthweight java visualizer - atp-mitp/ljv
 * https://github.com/diffplug/spotless - plugin do zmiany, np. marginesów, kolejności importu
+* errorprone.info - coś mi nie działa
 
 
 ### junit5 + mockito
