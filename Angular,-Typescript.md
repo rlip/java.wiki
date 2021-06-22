@@ -4,7 +4,7 @@
 <h1 [class.darkbg]="use_dark_background">lorem</h1> 
 <h1 [ngClass]="current_css_classes">lorem</h1> //dodaje wszystkie klucze (jako klasy) z obiektu current_css_classes,
 // jeśli wartośc dla teego kulcza to true
-// [ngStyle] działa analogicznie dla stylu
+// [ngStyle] działa analogicznie dla stylu, ale przyjmuje wszystkie wartości np color: "red"
 ----------------------------------------------------
 @Input()
 recipe: Recipe;
