@@ -1,4 +1,17 @@
+## Angular
+```javascript
+@Input()
+recipe: Recipe;
 
+@Output
+zoomIn: EventEmitter<Recipe> = new EventEmitter();
+
+fireZoomEvent() { // tą fukcję gdzieś wywyołać w htmlu np. (click)=fireZoomEvent()
+this.zoomIn.emit(this.recipe)
+}
+//potem gdzieś w htmlu w elemencie można dać (zoomIn)=nazwaFunkcjiDoWykonania(recipe)
+// i napisać tą funkcję już w ts/js
+```
 
 ```javascript
 uruchomienie
