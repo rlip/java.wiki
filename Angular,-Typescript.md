@@ -1,5 +1,8 @@
 ## Angular
 ```javascript
+<h1 class="{{ use_dark_background ? 'darkbg' : ''}}">lorem</h1> // to samo co:
+<h1 [class.darkbg]="use_dark_background">lorem</h1>
+----------------------------------------------------
 @Input()
 recipe: Recipe;
 
