@@ -6,6 +6,9 @@
 // jeśli wartośc dla teego kulcza to true
 // [ngStyle] działa analogicznie dla stylu, ale przyjmuje wszystkie wartości np color: "red"
 ----------------------------------------------------
+<div *ngIf="recipe.cover_photo">...</div>  // jeśli nie recipe.cover_photo to nie dodaje diva do doma
+
+----------------------------------------------------
 @Input()
 recipe: Recipe;
 
