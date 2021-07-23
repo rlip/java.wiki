@@ -1,20 +1,39 @@
-- [Pure components](#pure-components)
-- [Cykl życia](#cykl--ycia)
-- [Promise](#promise)
-- [Typescript, State, Onclick](#typescript--state--onclick)
+  * [Pure components](#pure-components)
+  * [Cykl życia](#cykl--ycia)
+  * [Promise](#promise)
+  * [Typescript, State, Onclick](#typescript--state--onclick)
     + [Operator &](#operator--)
     + [Keyof](#keyof)
     + [Pick](#pick)
     + [Exclude](#exclude)
     + [Readonly](#readonly)
     + [Partial](#partial)
-- [Typescript](#typescript)
-- [hooki](#hooki)
-- [Pobranie api](#pobranie-api)
-- [Nawigacja](#nawigacja)
-- [Komponen klasowy:](#komponen-klasowy-)
-- [Komponen funkcyjny](#komponen-funkcyjny)
-- [API](#api)
+    + [Omit](#omit)
+  * [Typescript](#typescript)
+  * [hooki](#hooki)
+  * [Pobranie api](#pobranie-api)
+  * [Nawigacja](#nawigacja)
+  * [Komponen klasowy:](#komponen-klasowy-)
+  * [Komponen funkcyjny](#komponen-funkcyjny)
+  * [API](#api)
+  * [Interakcje z DOM](#interakcje-z-dom)
+    + [REF](#ref)
+    + [CSS](#css)
+    + [Moduły CSS](#modu-y-css)
+    + [Portale](#portale)
+  * [Struktura Projektu](#struktura-projektu)
+  * [Routing](#routing)
+  * [Formularze](#formularze)
+  * [Metody współdzielenia logiki](#metody-wsp--dzielenia-logiki)
+  * [Generyczny komponent](#generyczny-komponent)
+  * [Hooks](#hooks)
+    + [useState](#usestate)
+    + [useEffect](#useeffect)
+    + [useMemo](#usememo)
+    + [useCallback](#usecallback)
+    + [useRef](#useref)
+- [Redux](#redux)
+- [Context](#context)
 
 
 
@@ -743,7 +762,8 @@ return (
 4. Tworzymy akcje (mona na poziomie modułu)
 
 
-reducery - tworzą nowy stan,
+reducery - Reducer to funkcja, które przyjmuje poprzedni stan oraz akcję i zwraca zupełnie nowy stan, 
+Tworzą nowy stan,
 stan trafia do zasubsktypcjonowanych komponenów, 
 za pomocą mapStateToProps, lub hookowej useSelector
 z komponentów wychodzą eventy 
