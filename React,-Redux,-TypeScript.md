@@ -38,8 +38,29 @@
 
 
 
-gdy zmieni się key - zmieni się cała instancja obiektu
+### Szablon komponentu
+Można używać zamiast diva
+```javascript
+import React from 'react';
 
+import './Card.css';
+
+const Card = (props) => {
+  const classes = 'card ' + props.className;
+
+  return <div className={classes}>{props.children}</div>;
+};
+
+export default Card;
+
+///////////////
+.card {
+  border-radius: 12px;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+}
+
+
+```
 
 
 ### Pure components
