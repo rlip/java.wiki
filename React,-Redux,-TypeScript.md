@@ -1,3 +1,16 @@
+- [Warunki w return](#warunki-w-return)
+- [Formularze](#formularze)
+- [CSS](#css)
+  * [Moduły](#modu-y)
+- [Fragment](#fragment)
+  * [Portals](#portals)
+- [Hooks](#hooks)
+    + [useState](#usestate)
+    + [useEffect](#useeffect)
+    + [useMemo](#usememo)
+    + [useCallback](#usecallback)
+    + [useRef](#useref)
+  * [Szablon komponentu](#szablon-komponentu)
   * [Pure components](#pure-components)
   * [Cykl życia](#cykl--ycia)
   * [Promise](#promise)
@@ -9,53 +22,129 @@
     + [Readonly](#readonly)
     + [Partial](#partial)
     + [Omit](#omit)
-  * [Typescript](#typescript)
-  * [hooki](#hooki)
-  * [Pobranie api](#pobranie-api)
   * [Nawigacja](#nawigacja)
-  * [Komponen klasowy:](#komponen-klasowy-)
-  * [Komponen funkcyjny](#komponen-funkcyjny)
+  * [Polecenie](#polecenie)
+  * [Komponent klasowy:](#komponent-klasowy-)
+  * [Komponent funkcyjny](#komponent-funkcyjny)
   * [API](#api)
-  * [Interakcje z DOM](#interakcje-z-dom)
-    + [REF](#ref)
-    + [CSS](#css)
-    + [Moduły CSS](#modu-y-css)
-    + [Portale](#portale)
+  * [Scroling](#scroling)
   * [Struktura Projektu](#struktura-projektu)
   * [Routing](#routing)
-  * [Formularze](#formularze)
+  * [Formularze](#formularze-1)
   * [Metody współdzielenia logiki](#metody-wsp--dzielenia-logiki)
   * [Generyczny komponent](#generyczny-komponent)
-  * [Hooks](#hooks)
-    + [useState](#usestate)
-    + [useEffect](#useeffect)
-    + [useMemo](#usememo)
-    + [useCallback](#usecallback)
-    + [useRef](#useref)
 - [Redux](#redux)
 - [Context](#context)
 
-### Hooks
-Powinny być na górze komponentu
-```javascript
-const [table, setTable] = useState<Table>()
 
-useEffect ( () => {
-      const fetchData = async () => {
-             const table = await getTableById(tableId)
-             setTable(table)
-      }, []) // z [] - wykonaj się tylko raz, bez - wykonaj się zawsze
-})
---------
-useEffect ( () => {
-       return () => {
-        // to sie wykona na unmount
-         console.log(tableId)
-       }
-}, [tableId]
+## Warunki w return
+
+```javascript
+<div className={`form-control ${isValid ? 'invalid' : ''}`}
+```
+
+## Formularze
+```javascript
+const AddUser = props => {
+   const addUserHandler = event => {
+      event.preventDefault(); //żeby nie przeładowywać strony
+   }
+}
+return (
+   <from onSubmit={addUserHandler}>
+   ...
+);
+```
+
+
+## CSS
+Klasyczne klasy CSS i zewnętrzne arkusze:
+```javascript
+import './App.css';
+<div className="global-class"/>
+```
+Style inline-owe:
+```javascript
+	<div style={{marginTop: '1em'}}>
+```
+styl jako część komponentu
+```javascript
+import styled from 'styled-components';
+const StyledDiv = styled.div`margin-top: 1em;`;
+<StyledDiv/>
+```
+### Moduły
+Zapewniają unikalność nazw per moduł
+```javascript
+import styles from './Button.module.css'
+
+<button type={props.type} className={stypes.button} onClick={props.onClick}>
+{props.children}
+</button>
+----
+// tak styles['form-control'] zamiast po kropce jak z myślnikiem
+<div className={`${styles['form-control']} ${isValid && styles.invalid}`}> 
+...
+</div>
+```
+
+## Fragment
+to co <>
+```javascript
+return (
+    <React.Fragment>
+        <h2>Hi there!</h2>
+		<h2>This does not work</h2>
+	</React.Fragment>
+);
+// to samo co, ale zawsze działa
+return (
+    <>
+        <h2>Hi there!</h2>
+		<h2>This does not work</h2>
+	</>
+);
+```
+
+
+### Portals
+Umożliwiają wyświetlanie w innej części drzewa html
+```javascript
+//do index.html dodać
+<div id="backdrop-root"></div>
+<div id="modal-root"></div>
+---
+import ReactDOM from React
+
+const Backdrop = props => 
+    <div clasName={classes.backdrop} onClick={props.onConfirm} />
+    
+const ModalOverlay = props => {
+    ...
+}    
+
+return (
+    <>
+       {ReactDOM.createPortal(
+               <Backdrop onConfirm={props.onConfirm} />,
+               dockumen.getElementById('backdrop-root')
+           )
+        },
+       {ReactDOM.createPortal(
+               <ModalOverlay title={props.title} 
+               message={props.message} 
+               onConfrm={props.onConfirm}/>,
+               dockumen.getElementById('modal-root')
+           )
+        }
+    </>
+)
 
 ```
 
+
+## Hooks
+Powinny być na górze komponentu
 #### useState
 React zapisuje dane w kolejności, więc nie można dać warunków przy wywołaniu useState
 
@@ -76,6 +165,7 @@ setUserInput((prevState) => {  //tak odnosimy sie do poprzedniego state
 ```
 
 #### useEffect
+w nim ma być wszystko co nie ma się wykonywać zawsze jak - pobieranie z api, można zrobić sprawdzanie walidacji
 ```javascript
 componentDidMount() { doSth(); }
 +
@@ -105,7 +195,24 @@ useEffect(() => doSth(), [props.sth]);
         }
     }
 ```
+```javascript
+const [table, setTable] = useState<Table>()
 
+useEffect ( () => {
+      const fetchData = async () => {
+             const table = await getTableById(tableId)
+             setTable(table)
+      }, []) // z [] - wykonaj się tylko raz, bez - wykonaj się zawsze
+})
+--------
+useEffect ( () => {
+       return () => {
+        // to sie wykona na unmount
+         console.log(tableId)
+       }
+}, [tableId]
+
+```
 #### useMemo
 Mamy jakieś drogie obliczenia, które chcemy żeby nie były wykonywane częściej niż trzeba
 ```javascript
@@ -128,8 +235,18 @@ const callback = useCallback(
 ```
 
 #### useRef
-
+Można używać jeśli tylko chcemy czytać elementy. Raczej nie jak mamy zmieniać - wtedy lepiej state.
 ```javascript
+   const nameInputRef = useRef()
+   ...
+   const nameValue = nameInputRef.currentValue
+   ...
+   return (
+       ...
+       <input ref={nameInputRef}
+       );
+   )
+-------------------------------------------
 const freeValue = useRef(2)
 
 function useScrollOnUpdate<T extends HtmlElement>() {
@@ -141,8 +258,6 @@ function useScrollOnUpdate<T extends HtmlElement>() {
 }
 ----------
 const topRef = useScrollOnUpdate<>HTMLElement>()
-
-
 return (
    <h2 ref={topRef} />
 )
@@ -354,34 +469,6 @@ const OrderSelectionList: React.FC<Props> = ({orders, onOrderSelect}) => {
 
 
 ```
-### Typescript
-
-setState - mienia się to co ustawimy, pozostałe dane pozostają bez zmian
-
-Reaxt.Componen<Props, State> 
-
-### hooki
-
-```
-useState - używa state i robi zmienną i setera
-
-const [page, setPage] = useState(1)
-
-useEffect - co ma się zrobić po wyrenderowaniu
-
-useEffect( effext() => {
-          fetchRandomData(page).then(randomData => {
-setPost([...post, randomData.data.title
-}
-}, deps[page])  // za każdym razem jak się zmieni wartość, to się wykona fetchRandomData
-
-```
-
-### Pobranie api
-```
-axis.get
-
-```
 
 ### Nawigacja
 ```
@@ -389,108 +476,58 @@ npm install react-router-dom
 
 const NavBar - () => {
    return(
-<BrowserRouter>
-<div> ...
-<ul>
-<li> 
-<Navlink className="nav-link" to="/">Home</NavLink>
-</li>
-</div>
-<Switch> //renderuje 1 pasujący
-<Route path="/" exact component={App} />
-</Switch>
-<BrowserRouter>
+   <BrowserRouter>
+   <div> ...
+   <ul>
+   <li> 
+   <Navlink className="nav-link" to="/">Home</NavLink>
+   </li>
+   </div>
+   <Switch> //renderuje 1 pasujący
+   <Route path="/" exact component={App} />
+   </Switch>
+   <BrowserRouter>
 
 );
-
 }
 
 ```
 
-
-```
-
-
-
-### Tworzenie Projektu
+### Polecenie
 
 ```
 npm create-react-app <app-name>
 
 npm start - uruchamia
+
+npm install - instaluje biblioteki 
 ```
 
-```javascript
-let countries = ['Poland', 'Germany'];
-````
-### Komponen klasowy:
+
+### Komponent klasowy:
 ```
 import React from 'react'
 class ClassComponent extends React.Component {
-
 }
-export 
 ```
-### Komponen funkcyjny
+### Komponent funkcyjny
 Nowoczesne podejście
 Nie trzeba od jakieś wersji dodawać import react
 ```
 const functionalComponent = () => {
-     return (
-
-
-)
+     return (...)
 }
-
 export default FunctionalComponent
-```
-
-State - istnieje w obrębie komponentu
-
-
-```javascript
-import {useState} from 'react'
-
-
-const [items, setItems] = useState([{itemName: 'item1', quantity: 1}])
-
-const handleAddClick = () => {
-    const newItem = {
-     itemsName: inputValue,
-     quantity: 1
-}
-
-const newItems = [...items, newItem]
-setItems(newTtems)
-
-}
-
-
-
-return (
-         <>
-              <div className="d-flex justify-content-center">
-<input value={inputValue} onChange={(e:ChangeEvent<HTMLInlutElement>) => setInputValue(e.target.value)}/>
-<button onClick={() -> console.log(inputValue)}>Add Item</button>
-              </div>
-         <>
-
-)
-
 ```
 
 ### API
 
 ```
 npm install axios // można użyć fetcha albo tego
-
 ```
 
-### Interakcje z DOM
-Jakiś focus na elemencie, zewnętrze komponenty.
-
-#### REF
-```
+### Scroling 
+```javascript
 class OrderDetails extends React.PureComponent<Props> {
 
     topRef = React.createRef<HTMLInputElement>();
@@ -510,74 +547,6 @@ class OrderDetails extends React.PureComponent<Props> {
         return (
             <Fragment>
                 <h2 className="title is-3" ref={this.topRef}>{order.name}</h2>
-```
-#### CSS
-```javascript
-Klasyczne klasy CSS i zewnętrzne arkusze:
-
-	import './App.css';
-
-<div className="global-class"/>
-
-Style inline-owe:
-
-	<div style={{marginTop: '1em'}}>
-
-	konwencja:
-	MyComponent.containerStyle = {
-	    marginTop: '1em'
-	};
-
-```
-#### Moduły CSS
-Zapewnienie unikatywności nazw per moduł
-```javascript
-	import styles
-    from './MyDiv.module.css';
-
-	.container {
-	    margin-top: 1rem;
-	}
-	.container :global(.box) { // global - klasa globalna
-        width: 100%;
-     }
-
-<div className={styles.container}>
-    <div className="box"/>
-</div>
-
-```
-żeby styl był częścią komponentu
-```javascript
-import styled from 'styled-components';
-
-const StyledDiv = styled.div`margin-top: 1em;`;
-
-<StyledDiv/>
-
-
-OrderSelectionList.module.css
-{
-.box {
-
-}
-import classNames from 'classNames'
-import styles form './OrderSelectionList.module.css'
-
-className={"box" + style.box}
-className= classNames("box", styles.box) // biblioteka, można dodać warunki
-```
-#### Portale
-Umożliwiają wyjście poza gałąź drzewa DOM, w której powinien być wyrenderowany komponent:
-
-```javascript
-
-const Message = ({message}) => {
-    return ReactDOM.createPortal(
-        <p>{message}</p>,
-        document.getElementById('msg')
-    );
-}
 ```
 
 ### Struktura Projektu
@@ -828,14 +797,6 @@ function disherReducer(dishes, action) {
 
 function dishReducer(dishes, action) {
 
-
-
-
-
 ```
-
-## Context
-
-
 
 
