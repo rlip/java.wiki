@@ -176,7 +176,19 @@ zmienia się na:
 //wykonaj jeśli coś z props.sth się zmieniło (płytkie porównanie)
 useEffect(() => doSth(), [props.sth]);
 ```
-
+```javascript
+useEffect(() => {
+   const id = setTimeout(() => 
+       jakas funkcja
+	   , 500);
+	   
+	   return () => {
+	      clearTimeout(id) // to wykonuje się zawsze przed kolejnym (nie pierwsym)
+		  //wywołaniem useEffect
+	   }
+   }, [dependencje])
+}
+````
 ```javascript
     useEffect( () => {
          loadData();
