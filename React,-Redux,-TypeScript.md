@@ -14,7 +14,7 @@
   * [Pure components](#pure-components)
   * [Cykl życia](#cykl--ycia)
   * [Promise](#promise)
-  * [Typescript, State, Onclick](#typescript--state--onclick)
+- [Typescript, State, Onclick](#typescript--state--onclick)
     + [Operator &](#operator--)
     + [Keyof](#keyof)
     + [Pick](#pick)
@@ -22,20 +22,17 @@
     + [Readonly](#readonly)
     + [Partial](#partial)
     + [Omit](#omit)
-  * [Nawigacja](#nawigacja)
-  * [Polecenie](#polecenie)
-  * [Komponent klasowy:](#komponent-klasowy-)
-  * [Komponent funkcyjny](#komponent-funkcyjny)
-  * [API](#api)
-  * [Scroling](#scroling)
-  * [Struktura Projektu](#struktura-projektu)
-  * [Routing](#routing)
-  * [Formularze](#formularze-1)
-  * [Metody współdzielenia logiki](#metody-wsp--dzielenia-logiki)
-  * [Generyczny komponent](#generyczny-komponent)
+- [Nawigacja](#nawigacja)
+- [Polecenie](#polecenie)
+- [Komponent klasowy:](#komponent-klasowy-)
+- [Komponent funkcyjny](#komponent-funkcyjny)
+- [API](#api)
+- [Scroling](#scroling)
+- [Struktura Projektu](#struktura-projektu)
+- [Routing](#routing)
+- [Metody współdzielenia logiki](#metody-wsp--dzielenia-logiki)
+- [Generyczny komponent](#generyczny-komponent)
 - [Redux](#redux)
-- [Context](#context)
-
 
 ## Warunki w return
 
@@ -341,7 +338,7 @@ try {
 }
 ```
 
-### Typescript, State, Onclick
+## Typescript, State, Onclick
 any jest przypisywany do wszystkiego, wszystko jest przypisywane do any
 
 
@@ -470,7 +467,7 @@ const OrderSelectionList: React.FC<Props> = ({orders, onOrderSelect}) => {
 
 ```
 
-### Nawigacja
+## Nawigacja
 ```
 npm install react-router-dom
 
@@ -493,7 +490,7 @@ const NavBar - () => {
 
 ```
 
-### Polecenie
+## Polecenie
 
 ```
 npm create-react-app <app-name>
@@ -504,13 +501,13 @@ npm install - instaluje biblioteki
 ```
 
 
-### Komponent klasowy:
+## Komponent klasowy:
 ```
 import React from 'react'
 class ClassComponent extends React.Component {
 }
 ```
-### Komponent funkcyjny
+## Komponent funkcyjny
 Nowoczesne podejście
 Nie trzeba od jakieś wersji dodawać import react
 ```
@@ -520,13 +517,13 @@ const functionalComponent = () => {
 export default FunctionalComponent
 ```
 
-### API
+## API
 
 ```
 npm install axios // można użyć fetcha albo tego
 ```
 
-### Scroling 
+## Scroling 
 ```javascript
 class OrderDetails extends React.PureComponent<Props> {
 
@@ -549,7 +546,7 @@ class OrderDetails extends React.PureComponent<Props> {
                 <h2 className="title is-3" ref={this.topRef}>{order.name}</h2>
 ```
 
-### Struktura Projektu
+## Struktura Projektu
 ```
 podejście 1:
 PageOne
@@ -580,7 +577,7 @@ PageOne
 
 ```
 
-### Routing
+## Routing
 Całą aplikację zawijamy w komponent integrujący routing z historią w przeglądarce:
 
 ```javascript
@@ -622,16 +619,8 @@ this.props.history.push("/about");
 Mamy switch - wybiera jedną route
 routy można renderować też niżej w komponentach
 
-### Formularze
 
-```javascript
-można użyć biblioteki formik
-
-<Field>
-
-```
-
-### Metody współdzielenia logiki
+## Metody współdzielenia logiki
 
 ```javascript
 // fabryka produkująca fabrykę (HOC-a)
@@ -673,7 +662,7 @@ function withRoleCondition<T exdends object>(exceptedRole: UserRole) {
 }
 
 ```
-### Generyczny komponent
+## Generyczny komponent
 
 ```javascript
 interface State<T> {
@@ -798,5 +787,4 @@ function disherReducer(dishes, action) {
 function dishReducer(dishes, action) {
 
 ```
-
 
