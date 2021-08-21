@@ -203,6 +203,18 @@ useEffect(() => {
             this.loadData()
         }
     }
+--------------------------- 
+const { isValid: emailIsValid } = emailState; //z emilState ezźmnie isValid i zrobi zmienną emailIsValid
+const { isValid: passwordIsValid } = passwordState;
+
+useEffect(() => {
+     const identifier = setTimeout(() => {
+        setFormIsValid(emailIsValid && passwordIsValid);
+    , 500);
+    return () => {
+        clearTimeout(identifier);
+    };
+  }, [emailIsValid, passwordIsValid]);
 ```
 ```javascript
 const [table, setTable] = useState<Table>()
@@ -222,11 +234,11 @@ useEffect ( () => {
 }, [tableId]
 
 ```
-#### useEffect
+#### useReducer
 Jak chcemy zmienić state bazując na wartości innego state
 
 ```javascript
-const [state, dispatchFn] = useReducer(reducerFn, initialState, initFn);
+const [state, dispatchFn] = useRexducer(reducerFn, initialState, initFn);
 ```
 ```javascript
 const emailRecuder = (state, action) => { // może być poza komponentm
@@ -245,11 +257,11 @@ const [emailState, dispatchEmail] = useReducer(emailReducer, {
 });
 
 ...
-const emailChangeHandler = event => {
+const emailChangeHandler = event => { //onChange
    dispatchEmail({type: 'USER_IMPUT', val: event.target.value});
 }
 
-const validateEmailHandler = () => {
+const validateEmailHandler = () => { //onBlur
    dispatchEmail({type: 'IMPUT_BLUR'});
 }
 ```
