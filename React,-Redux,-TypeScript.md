@@ -222,6 +222,39 @@ useEffect ( () => {
 }, [tableId]
 
 ```
+#### useEffect
+Jak chcemy zmienić state bazując na wartości innego state
+
+```javascript
+const [state, dispatchFn] = useReducer(reducerFn, initialState, initFn);
+```
+```javascript
+const emailRecuder = (state, action) => { // może być poza komponentm
+    if (action.type === 'USER_INPUT') {
+         return { value: action.val, isValid: action.val.includes('@')};
+    }
+    if (action.type === 'USER_INPUT') {
+         return { value: state.value, isValid: state.value.includes('@')};
+    }
+    return { value: '', isValid: false };
+}
+...
+const [emailState, dispatchEmail] = useReducer(emailReducer, {
+     value: '',
+     isValid: null
+});
+
+...
+const emailChangeHandler = event => {
+   dispatchEmail({type: 'USER_IMPUT', val: event.target.value});
+}
+
+const validateEmailHandler = () => {
+   dispatchEmail({type: 'IMPUT_BLUR'});
+}
+```
+
+
 #### useMemo
 Mamy jakieś drogie obliczenia, które chcemy żeby nie były wykonywane częściej niż trzeba
 ```javascript
