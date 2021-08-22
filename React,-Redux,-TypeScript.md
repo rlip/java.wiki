@@ -18,7 +18,7 @@
   * [Cykl życia](#cykl--ycia)
   * [Nawigacja](#nawigacja)
   * [Polecenie](#polecenie)
-  * [Komponent klasowy:](#komponent-klasowy-)
+  * [Komponent klasowy](#komponent-klasowy)
   * [Komponent funkcyjny](#komponent-funkcyjny)
   * [API](#api)
   * [Scroling](#scroling)
@@ -147,6 +147,54 @@ return (
 
 ```
 ## Context
+Stosujemy jak chcemy przekazać coś pomiędzy oddalonymi od siebie komponentami. Można też w osobnym folderze np. store i nazwy np z myślnikami, żeby nie było jak w komponentach. Można zarówno zapisywać zmienne jak i funkcje.
+
+```javascript
+//store/auth-conext.js
+const AuthContext = React.createContext({ //to nie musi być obiekt, ale chyba najlepiej
+    isLogin: false
+});
+export default AuthContext;
+------------------------- opakowanie
+//trzeba zapakować, tam gdzie chcemy go użyć
+const isLoggedIn = false;
+
+return (
+     <> //albo też bez tego
+          <AuthContext.Provider value={{
+               isLoggedIn: isLoggedIn,
+               onLogout: logoutHandler
+          }}>
+              ...
+          </AuthContext.Provider>
+     </>
+);
+------------------------- użycie
+//bez hooka
+return (
+     <>
+         <AuthContxt.Consumer>
+         {ctx => {
+             return (
+                 <>
+                    {ctx.isLoggedIn && ( <li><a>Users</a></li>)}
+                 </>
+             );
+         }
+         </AuthContxt.Consumer>
+     </>
+);
+// z hookiem - lepiej
+const ctx = useContext(AuthContext);
+return (
+     <>
+         {ctx.isLoggedIn && ( <li><a>Users</a></li>)}
+
+     </>
+);
+
+
+```
 
 ## Hooks
 Powinny być na górze komponentu
@@ -454,7 +502,7 @@ npm install - instaluje biblioteki
 ```
 
 
-## Komponent klasowy:
+## Komponent klasowy
 ```
 import React from 'react'
 class ClassComponent extends React.Component {
@@ -684,9 +732,6 @@ class KitchenPage extends React.Component<RouteComponentProps, State> {
 
 export default KitchenPage;
 ```
-
-
-
 
 # Java Script
 
