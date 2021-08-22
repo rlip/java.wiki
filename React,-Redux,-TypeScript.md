@@ -224,7 +224,7 @@ return (
 ```
 
 ## Hooks
-Powinny być na górze komponentu
+Powinny być na górze komponentu. Tylko w komponencie funkcyjnym, lub custom react hooks. Trzeba użyć na górze i bez żadnych ifów.
 #### useState
 React zapisuje dane w kolejności, więc nie można dać warunków przy wywołaniu useState
 
@@ -245,7 +245,7 @@ setUserInput((prevState) => {  //tak odnosimy sie do poprzedniego state
 ```
 
 #### useEffect
-w nim ma być wszystko co nie ma się wykonywać zawsze jak - pobieranie z api, można zrobić sprawdzanie walidacji
+W nim ma być wszystko co nie ma się wykonywać zawsze jak - pobieranie z api, można zrobić sprawdzanie walidacji. Jako dependencja ma być wszystko od czego zależy, rówwnież funkcje (z wyjątkiem reactowych) chyba że jest waży powód żeby tego nie robić
 ```javascript
 componentDidMount() { doSth(); }
 +
@@ -398,7 +398,29 @@ const topRef = useScrollOnUpdate<>HTMLElement>()
 return (
    <h2 ref={topRef} />
 )
+-------------------------------------------
+//wyniesienie funkcjonalności lub wartości parenta to rodzica
+const emailInputRef = useRef();
 
+const submitHandler = event => {
+    emailInputRef.current.focus();
+}
+
+...
+<Input
+    ref={emailInputRef}
+----
+const Input = React.forwardRef((props, ref) => {
+    const inputRef = useRef();
+    const activate = () => {
+        inputRef.current.focus();
+    };
+    useImpertativeHandle(ref, () =>
+        return { //zwracamy co ma być dostępne z zewnątrz
+            focus: activate
+       };
+    );
+);
 ```
 
 
