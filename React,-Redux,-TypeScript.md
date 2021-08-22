@@ -1,39 +1,47 @@
-- [Warunki w return](#warunki-w-return)
-- [Formularze](#formularze)
-- [CSS](#css)
-  * [Moduły](#modu-y)
-- [Fragment](#fragment)
+- [React](#react)
+  * [Warunki w return](#warunki-w-return)
+  * [Formularze](#formularze)
+  * [CSS](#css)
+    + [Moduły](#modu-y)
+  * [Fragment](#fragment)
   * [Portals](#portals)
-- [Hooks](#hooks)
-    + [useState](#usestate)
-    + [useEffect](#useeffect)
-    + [useMemo](#usememo)
-    + [useCallback](#usecallback)
-    + [useRef](#useref)
+  * [Context](#context)
+  * [Hooks](#hooks)
+      - [useState](#usestate)
+      - [useEffect](#useeffect)
+      - [useReducer](#usereducer)
+      - [useMemo](#usememo)
+      - [useCallback](#usecallback)
+      - [useRef](#useref)
   * [Szablon komponentu](#szablon-komponentu)
   * [Pure components](#pure-components)
   * [Cykl życia](#cykl--ycia)
+  * [Nawigacja](#nawigacja)
+  * [Polecenie](#polecenie)
+  * [Komponent klasowy:](#komponent-klasowy-)
+  * [Komponent funkcyjny](#komponent-funkcyjny)
+  * [API](#api)
+  * [Scroling](#scroling)
+  * [Struktura Projektu](#struktura-projektu)
+  * [Routing](#routing)
+  * [Metody współdzielenia logiki](#metody-wsp--dzielenia-logiki)
+  * [Generyczny komponent](#generyczny-komponent)
+- [Java Script](#java-script)
   * [Promise](#promise)
 - [Typescript, State, Onclick](#typescript--state--onclick)
-    + [Operator &](#operator--)
-    + [Keyof](#keyof)
-    + [Pick](#pick)
-    + [Exclude](#exclude)
-    + [Readonly](#readonly)
-    + [Partial](#partial)
-    + [Omit](#omit)
-- [Nawigacja](#nawigacja)
-- [Polecenie](#polecenie)
-- [Komponent klasowy:](#komponent-klasowy-)
-- [Komponent funkcyjny](#komponent-funkcyjny)
-- [API](#api)
-- [Scroling](#scroling)
-- [Struktura Projektu](#struktura-projektu)
-- [Routing](#routing)
-- [Metody współdzielenia logiki](#metody-wsp--dzielenia-logiki)
-- [Generyczny komponent](#generyczny-komponent)
+      - [Operator &](#operator--)
+      - [Keyof](#keyof)
+      - [Pick](#pick)
+      - [Exclude](#exclude)
+      - [Readonly](#readonly)
+      - [Partial](#partial)
+      - [Omit](#omit)
 - [Redux](#redux)
 
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
+# React
 ## Warunki w return
 
 ```javascript
@@ -104,7 +112,7 @@ return (
 ```
 
 
-### Portals
+## Portals
 Umożliwiają wyświetlanie w innej części drzewa html
 ```javascript
 //do index.html dodać
@@ -138,7 +146,7 @@ return (
 )
 
 ```
-
+## Context
 
 ## Hooks
 Powinny być na górze komponentu
@@ -319,7 +327,7 @@ return (
 ```
 
 
-### Szablon komponentu
+## Szablon komponentu
 Można używać zamiast diva
 ```javascript
 import React from 'react';
@@ -344,13 +352,13 @@ export default Card;
 ```
 
 
-### Pure components
+## Pure components
 najlepiej do komonentów wizualnych - tych które nie mają stanu
 React.PureComponent - automatycznie dodaje shouldComponentUpdate, która porównuje wszystkie propsy i nie zmieni się, jak się propsy nie zmienią.
 React.memo(component) - to pure component dla componentów funkcyjnych
  
 
-### Cykl życia
+## Cykl życia
 * componentDidMount - wywoływany raz po pierwszym wyrenderowaniu, tu można np. przychodzące dane z api przypisać do state
 * shouldComponentUpdate - jeśli zrwóci true, to przechodzi dalej
 * componentDidUpdate - 
@@ -361,118 +369,6 @@ React.memo(component) - to pure component dla componentów funkcyjnych
 shouldComponentUpdate(nextProps, nextState){
 // zwracanie false zablokuje cały update 
 }
-```
-
-### Promise
-
-```javascript
-doSomethingAsync()
-     .then(r => doSomthingWithResult(r)
-// to samo co 
-
-const r = await doSomethingAsycn();
-doSomthingAsync(r);
-
-```
-```javascript
-doSomethingAsync()
-    .then(result1 => {
-        return doSomethingWithResult(result1);
-    })
-    .then(result2 => doSomethingMore(result2))
-    .catch(err => {
-        doSomethingWithError(err);
-    });
-
-// to samo co 
-
-try {
-    const result1 = await doSomethingAsync();
-    const result2 = await doSomethingWithResult(result1);
-    await doSomethingMore(result2);
-} catch (err) { 	
-    doSomethingWithError(err);
-}
-```
-
-## Typescript, State, Onclick
-any jest przypisywany do wszystkiego, wszystko jest przypisywane do any
-
-
-unknown - na górze wszytkich typów, wszystko extends unknown, ale unknown nic nie extenduje
-never - na dole typów, nie zawiera żadnej wartości
-
-#### Operator &
-
-```javascript
-type Foo = {a:string}
-type Bar = {b:string}
-type FooAndBar = Foo & Bar // {a:string, b:string}
-```
-#### Keyof
-```javascript
-interface MyInterface {
-    a: string;
-    b: number;
-    c: OtherType;
-}
-
-type MyKeys = keyof MyInterface;
-// jest równoważne z:
-type MyKeys = 'a' | 'b' | 'c';
-```
-#### Pick
-```javascript
-type Pick<T, K extends keyof T> = {
-    [P in K]: T[P];
-};
-
-type Foo = Pick<MyInterface, 'a' | 'b'>;
-// jest równoważne z:
-type Foo = {a: string; b: number};
-```
-#### Exclude
-```javascript
-type Foo = Exclude<'a' | 'b', 'b' | 'c'>;
-// jest równoważne z:
-type Foo = 'a';
-foo.a = "updated"; // error
-```
-#### Readonly
-```javascript
-type Foo = {
-	readonly a: string
-};
-const foo: Foo = {a: "initial"};
-foo.a = "updated"; // error
-
--------------------
-type Foo = {a: string};
-type ReadonlyFoo = Readonly<Foo>;
-
-// jest równoważne z:
-type ReadonlyFoo = {readonly a: string};
-
-Patrz także:
-ReadonlyArray<T>
-ReadonlySet<T>
-ReadonlyMap<K, V>
-```
-#### Partial
-```javascript
-type Foo = {a: string, b: number};
-type PartialFoo = Partial<Foo>;
-
-// jest równoważne z:
-type PartialFoo = {
-    a?: string;
-    b?: number;
-};
-```
-#### Omit 
-pick + exclude
-```javascript
-type OrderDTO = Omit<Order, 'details'> & {details: OrderDetailsDTO}
 ```
 
 ```javascript
@@ -790,7 +686,122 @@ export default KitchenPage;
 ```
 
 
-## Redux
+
+
+# Java Script
+
+## Promise
+
+```javascript
+doSomethingAsync()
+     .then(r => doSomthingWithResult(r)
+// to samo co 
+
+const r = await doSomethingAsycn();
+doSomthingAsync(r);
+
+```
+```javascript
+doSomethingAsync()
+    .then(result1 => {
+        return doSomethingWithResult(result1);
+    })
+    .then(result2 => doSomethingMore(result2))
+    .catch(err => {
+        doSomethingWithError(err);
+    });
+
+// to samo co 
+
+try {
+    const result1 = await doSomethingAsync();
+    const result2 = await doSomethingWithResult(result1);
+    await doSomethingMore(result2);
+} catch (err) { 	
+    doSomethingWithError(err);
+}
+```
+
+# Typescript, State, Onclick
+any jest przypisywany do wszystkiego, wszystko jest przypisywane do any
+
+unknown - na górze wszystkich typów, wszystko extends unknown, ale unknown nic nie extenduje
+never - na dole typów, nie zawiera żadnej wartości
+
+#### Operator &
+
+```javascript
+type Foo = {a:string}
+type Bar = {b:string}
+type FooAndBar = Foo & Bar // {a:string, b:string}
+```
+#### Keyof
+```javascript
+interface MyInterface {
+    a: string;
+    b: number;
+    c: OtherType;
+}
+
+type MyKeys = keyof MyInterface;
+// jest równoważne z:
+type MyKeys = 'a' | 'b' | 'c';
+```
+#### Pick
+```javascript
+type Pick<T, K extends keyof T> = {
+    [P in K]: T[P];
+};
+
+type Foo = Pick<MyInterface, 'a' | 'b'>;
+// jest równoważne z:
+type Foo = {a: string; b: number};
+```
+#### Exclude
+```javascript
+type Foo = Exclude<'a' | 'b', 'b' | 'c'>;
+// jest równoważne z:
+type Foo = 'a';
+foo.a = "updated"; // error
+```
+#### Readonly
+```javascript
+type Foo = {
+	readonly a: string
+};
+const foo: Foo = {a: "initial"};
+foo.a = "updated"; // error
+
+-------------------
+type Foo = {a: string};
+type ReadonlyFoo = Readonly<Foo>;
+
+// jest równoważne z:
+type ReadonlyFoo = {readonly a: string};
+
+Patrz także:
+ReadonlyArray<T>
+ReadonlySet<T>
+ReadonlyMap<K, V>
+```
+#### Partial
+```javascript
+type Foo = {a: string, b: number};
+type PartialFoo = Partial<Foo>;
+
+// jest równoważne z:
+type PartialFoo = {
+    a?: string;
+    b?: number;
+};
+```
+#### Omit 
+pick + exclude
+```javascript
+type OrderDTO = Omit<Order, 'details'> & {details: OrderDetailsDTO}
+```
+
+# Redux
 * gdy dużo elementów zależy od siebie
 * nie, gdy jest mało interakji pomiędzy komponentami
 * nie kiedy, aplikacja jest mała
