@@ -152,9 +152,36 @@ Stosujemy jak chcemy przekazać coś pomiędzy oddalonymi od siebie komponentami
 ```javascript
 //store/auth-conext.js
 const AuthContext = React.createContext({ //to nie musi być obiekt, ale chyba najlepiej
-    isLogin: false
+    isLogin: false,  //wartości domyślne
+    onLogout: () => {},
+    onLogin: (email, password) => {},
+
 });
 export default AuthContext;
+////////////////
+// tu żeby dobrze wyglądało to tu można trzymać wszystko, oraz zrobić tak:
+export const AuthContextProvider = props => {
+    const [isLoggedIn, setIsLogedIn] = useState(false);
+    useEffect(() => {
+       const storedUserLoggedInformation = localStorage.getItem('isLoggedIn');
+       if (storedUserLoggedInformation == '1') {
+         setIsLogedIn(1);
+        }
+    }, [])
+
+    const logoutHandler = () => {
+        setIsLoggedIn(false)
+    } 
+    const loginHandler = () => {
+        setIsLoggedIn(true)
+    } 
+    return <AuthContext.Provider>{props.children}</AuthContext.Provider>;
+}
+// i teraz mona opakować apkę w AuthContextProvider 
+<AuthContextProvider>
+    <App />
+</AuthContextProvider>
+
 ------------------------- opakowanie
 //trzeba zapakować, tam gdzie chcemy go użyć
 const isLoggedIn = false;
