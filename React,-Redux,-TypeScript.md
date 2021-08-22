@@ -147,7 +147,7 @@ return (
 
 ```
 ## Context
-Stosujemy jak chcemy przekazać coś pomiędzy oddalonymi od siebie komponentami. Można też w osobnym folderze np. store i nazwy np z myślnikami, żeby nie było jak w komponentach. Można zarówno zapisywać zmienne jak i funkcje. Nie jest zoptymalizowany do częstych zmian.
+Stosujemy jak chcemy przekazać coś pomiędzy oddalonymi od siebie komponentami. Można też w osobnym folderze np. store i nazwy np z myślnikami, żeby nie było jak w komponentach. Można zarówno zapisywać zmienne jak i funkcje. Nie jest zoptymalizowany do częstych zmian, jak ma być dużo zmian to lepiej użyć reduxa.
 
 ```javascript
 //store/auth-conext.js
