@@ -27,6 +27,7 @@
   * [Metody współdzielenia logiki](#metody-wsp--dzielenia-logiki)
   * [Generyczny komponent](#generyczny-komponent)
 - [Java Script](#java-script)
+  * [Reduce](#reduce)
   * [Promise](#promise)
 - [Typescript, State, Onclick](#typescript--state--onclick)
       - [Operator &](#operator--)
@@ -39,6 +40,7 @@
 - [Redux](#redux)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 
 # React
@@ -783,6 +785,13 @@ export default KitchenPage;
 ```
 
 # Java Script
+## Reduce
+Pozwala przelecieć przez wszystkie elementy i np. zsumować coś 
+```javascript
+const numberOfCardItems = items.reduce((currentNumber, item) => {
+        return currentNumber + item.amount;
+}, wartoścPoczatkowa);
+```
 
 ## Promise
 
