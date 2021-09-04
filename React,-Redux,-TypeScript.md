@@ -409,9 +409,10 @@ const submitHandler = event => {
 }
 
 ...
-<Input
-    ref={emailInputRef}
+<Input ref={emailInputRef}
 ----
+// Z tym React.forwardRef robimy jak chcemy obsłużyć ref w customowym komponencie
+// jako 2 argument forwardRef dostaniemy ref 
 const Input = React.forwardRef((props, ref) => {
     const inputRef = useRef();
     const activate = () => {
