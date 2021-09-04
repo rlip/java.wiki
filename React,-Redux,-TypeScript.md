@@ -786,12 +786,18 @@ export default KitchenPage;
 ```
 
 # Java Script
-## Concat 
+## Typy
+```javascript
+const amountNumber = +amountString;
+```
+
+## Tablice
+### Concat 
 Łączy zwracając nową tablicę
 ```javascript
 array.concat(newItem) - zwraca nową tablicę w przeciwieństwie do push
 ```
-## Reduce
+### Reduce
 Pozwala przelecieć przez wszystkie elementy i np. zsumować coś 
 ```javascript
 const numberOfCardItems = items.reduce((currentNumber, item) => {
