@@ -353,20 +353,29 @@ const validateEmailHandler = () => { //onBlur
 
 
 #### useMemo
-Mamy jakieś drogie obliczenia, które chcemy żeby nie były wykonywane częściej niż trzeba
+Mamy jakieś drogie obliczenia, które chcemy żeby nie były wykonywane częściej niż trzeba. Również można 
+tam dać np. tworzenie tablicy, żeby przy rewalidacji nie była tworzona nowa.
 ```javascript
 // result jest wyliczany tylko
 // gdy zmieni się param
-const result = useMemo(
+const result = useMemo (
     () => expensiveComputation(param),
     [param]
 )
+-----
+const sortedList = museMemo( () => {
+    return items.sort((a,b) => a - b)
+}, [items]);
+-----
+const listItems = useMemo(() => [5, 2, 3, 1], [])
 ```
 
 #### useCallback
+Jeżeli używamy React.Memu to komponent jest odświeżany tylko jak się zmienią propertisy, ale funkcje i tablice
+zawsze się zmienią, jak są przekazywane a parent będzie zrewalidowany. Chyba, że użyjemy callback,
+który robi nową instancja funkcji, tylko gdy zmieni się parametr, w tym przypadku p2
+
 ```javascript
-// callback to nowa instancja funkcji
-// tylko gdy zmieni się p2
 const callback = useCallback(
     (p1) => doSomething(p1, p2),
     [p2]
@@ -456,6 +465,15 @@ export default Card;
 najlepiej do komonentów wizualnych - tych które nie mają stanu
 React.PureComponent - automatycznie dodaje shouldComponentUpdate, która porównuje wszystkie propsy i nie zmieni się, jak się propsy nie zmienią.
 React.memo(component) - to pure component dla componentów funkcyjnych
+
+### Memo
+React będzie sprawdzał czy się zmieniały propsy i tylko jeśli się zmieniły to będzie uruchomiał (revalidate) komponent i jego dzieci. 
+Ale w zamian za to będzie musiał przechowywać wartość propsów i ją porównywać. Opłaca się jak komponent ma dużo dzieci.
+
+```javascript
+export default React.memo(SomeComponent);
+``` 
+ 
  
 
 ## Cykl życia
@@ -543,7 +561,7 @@ const NavBar - () => {
 
 ```
 
-## Polecenie
+## Polecenia
 
 ```
 npm create-react-app <app-name>
@@ -553,6 +571,24 @@ npm start - uruchamia
 npm install - instaluje biblioteki 
 ```
 
+## Bindowanie
+```javascript
+const cartItemRemoveHandler = id => {}
+const cartItemAddHandler = item => {}
+
+const cartItems = (
+    <ul className={classes['cart-items']} >
+    {cartCtx.items.map(item => {
+        <CartItem
+            key={item.id}
+            onRemove={cartItemRemoveHandler.bind(null, item.id)}
+            onRemove={cartItemAddHandler.bind(null, item)}
+        />
+    })}
+)
+
+
+```
 
 ## Komponent klasowy
 ```
@@ -804,6 +840,12 @@ const numberOfCardItems = items.reduce((currentNumber, item) => {
         return currentNumber + item.amount;
 }, wartoścPoczatkowa);
 ```
+### FindIndex
+Zwraca index pierwszego elementu, który spełnia warunek
+```javascript
+const existingCartItemIndex = state.items.findIndex(item => item.id === action.item.id)
+```
+
 
 ## Promise
 
