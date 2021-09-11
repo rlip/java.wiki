@@ -15,33 +15,22 @@
       - [useRef](#useref)
   * [Szablon komponentu](#szablon-komponentu)
   * [Pure components](#pure-components)
-    + [Memo](#memo)
   * [Cykl życia](#cykl--ycia)
   * [Nawigacja](#nawigacja)
-  * [Polecenia](#polecenia)
-  * [Bindowanie](#bindowanie)
+  * [Polecenie](#polecenie)
   * [Komponent klasowy](#komponent-klasowy)
-    + [SideEffects](#sideeffects)
-    + [Context](#context-1)
-    + [ErrorBoundary](#errorboundary)
   * [Komponent funkcyjny](#komponent-funkcyjny)
+  * [API](#api)
   * [Scroling](#scroling)
   * [Struktura Projektu](#struktura-projektu)
   * [Routing](#routing)
   * [Metody współdzielenia logiki](#metody-wsp--dzielenia-logiki)
   * [Generyczny komponent](#generyczny-komponent)
-  * [Własny Hook](#w-asny-hook)
 - [Java Script](#java-script)
-  * [Typy](#typy)
-  * [Tablice](#tablice)
-    + [Concat](#concat)
-    + [Reduce](#reduce)
-    + [FindIndex](#findindex)
+  * [Reduce](#reduce)
   * [Promise](#promise)
-    + [Axios](#axios)
-    + [Fetch](#fetch)
-    + [Fetch & useEffect & useCallback](#fetch---useeffect---usecallback)
-    + [Fetch - Post](#fetch---post)
+- [Typescript, State, Onclick](#typescript--state--onclick)
+      - [Operator &](#operator--)
       - [Keyof](#keyof)
       - [Pick](#pick)
       - [Exclude](#exclude)
@@ -49,6 +38,9 @@
       - [Partial](#partial)
       - [Omit](#omit)
 - [Redux](#redux)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 
 # React
@@ -443,6 +435,95 @@ const Input = React.forwardRef((props, ref) => {
 );
 ```
 
+### Własny Hook
+Pozwala na reużycie logiki w komponentach. Można w nim używać innych hooków.
+```javascript
+np. /hooks.use-cunter,js
+
+const useCounter = (forwards = true) => {
+    const [counter, setCounter] = useState(0);
+    useEffect(() => {
+        const nteerval = setInterval(() => {
+            if (forwards) {
+                setCounter(prevCounter => prevCounter + 1);
+            } else {
+                setCounter(prevCounter => prevCounter - 1);
+            }
+        }, 1000);
+         return () => clearInterval(interval);
+    }, [forwards]);
+    return counter; //można zwrócić cokolwiek
+}
+export default useCounter;
+-----------
+//true nie trzeba bo jest domyślne
+const counter = useCounter(false);
+``` 
+Trzeba uważać na wszystkie zmienne przekazywane do hooka i 
+dawane do dependencji useCallback w hooku, możliwe że trzeba je dawać też dać
+w useCallback żeby nie było nieskończonych pętli
+```javascript
+/hooks/use-http.js
+
+const useHttp = () => {
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState(null)
+    //Ponieważ używamy niżej state, trzeba zrobić useCallback, żeby
+    //nie było nieskończonej pętli przy daniu funkcji sendRequest do useEffect
+    // z dependencją sendRequest
+    const sendRequest = useCallback(async(requestConfig, applyData) =>  {
+        setIsLoading(true);
+        setError(null);
+        try {
+            const response = await fetch(requestConfig.url, {
+                method: requestConfig.method ? requestConfig.method : 'GET',
+                headers: requestConfig.headers ? requestConfig.headers : {},
+                body: requestConfig.body ? JSON.stringify(requestConfig.body) : null
+            });
+            if(!response.ok) {
+                throw new Error('Request failed!');
+            }
+            const data = await response.json();
+            applyData(data);
+            } catch(err) {
+                setError(err.message || 'Somthing went wrong!');
+            }
+            setIsLoading(false);
+    ), []};
+    return { //skrótowa wersja zapisu isLoading: isLoading, itd
+        isLoading,
+        error,
+        sendRequest
+    };
+}
+
+-----------
+    //niżej przykład aliasowania sendRequest na fetchTask
+    const {isLoading, error, sendRequest: fetchTask} = useHttp();
+
+    useEffect(() = {
+        const transformTasks = taskObj => {
+                //...
+                setTask(convertedTaskOb);
+        };
+        fetchTask({url: 'https://some-url.pl'}, transformTasks);
+    }, [fetchTask])
+----------
+    const {isLoading, error, sendRequest: sendTaskRequest} = useHttp();
+    ...
+    const createTask = taskData => {
+        ...
+    }
+    
+    sendTaskRequest ({
+        url: 'http://someUrl',
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: { text: taskText}
+    }, createTask);
+```
 
 ## Szablon komponentu
 Można używać zamiast diva
@@ -580,6 +661,7 @@ npm install - instaluje biblioteki
 ```
 
 ## Bindowanie
+Funkcję np. cartItemRemoveHandler zamieniamy tak, że będzie wywołana z dodatkowym parametrem id
 ```javascript
 const cartItemRemoveHandler = id => {}
 const cartItemAddHandler = item => {}
@@ -891,29 +973,6 @@ class KitchenPage extends React.Component<RouteComponentProps, State> {
 export default KitchenPage;
 ```
 
-## Własny Hook
-```javascript
-np. /hooks.use-cunter,js
-
-const useCounter = (forwards = true) => {
-    const [counter, setCounter] = useState(0);
-    useEffect(() => {
-        const nteerval = setInterval(() => {
-            if (forwards) {
-                setCounter(prevCounter => prevCounter + 1);
-            } else {
-                setCounter(prevCounter => prevCounter - 1);
-            }
-        }, 1000);
-         return () => clearInterval(interval);
-    }, [forwards]);
-    return counter; //można zwrócić cokolwiek
-}
-export default useCounter;
------------
-//true nie trzeba bo jest domyślne
-const counter = useCounter(false);
-``` 
 
 # Java Script
 ## Typy
