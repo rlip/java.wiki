@@ -594,8 +594,75 @@ const cartItems = (
 ```
 import React from 'react'
 class ClassComponent extends React.Component {
+    constructor() {
+        super();
+        this.state = {
+            showUsers: true,
+            more: 'Test'
+        }  
+    }
+    toogleUserHandler() {
+    //w oróżnieniu od hooka setState, tutal podmnieniamy tylko wymienione parametry
+    //reszta pozostaje bez zmian
+        this.setState(curState => {
+            return {showUsers: !curState.showUsers };
+        })
+    }
+    
+    render() {
+        return (
+            <ul>
+                <li>{this.props.something}</li>x
+                <li>{this.state.something}</li>
+            </ul>
+        );
+   }
 }
 ```
+### SideEffects
+- ComponentDidMount() = useEffect(..., [])
+- ComponentDidUpdate(prevProps, prevState) = useEffect(..., [someValue])
+Trzeba dodać jakiegoś ifa jeśli zmieniamy state, żeby nie zrobić nieskończonej pętli
+- ComponentWillUnmount = useEffect(() => return () => {...}, [])
+
+### Context
+Inicjalizowanie - tak jak w funkcyjnym. Użycie inaczej. Tak można tylko użyć jednego kontextu. Można jeszcze przez Cosumera
+```javascript
+static contextType = UseContext;
+...
+this.context.users
+```
+
+### ErrorBoundary
+Tylko w komponncie klasowym
+```javascript
+class ErrorBoundry extends Component {
+    constructor() {
+        super();
+        this.state = { hasError: false }
+    }
+    componentDidCatch(error) { //kiedy dziecko wygeneruje błąd
+        this.setState({hasError: true})
+    }
+    render() {
+        if(this.state.hasError){
+            //działa tylko na produkcji
+            return 'Something goes wrong';
+        }
+        return this.props.children()
+     }
+}
+...
+<ErrorBoundry>
+   <jakieśkompoenty>
+</ErrorBoundry>
+//i teraz można wrapować componenty, których błądy chcę wrapować
+        
+}
+```
+
+
+
 ## Komponent funkcyjny
 Nowoczesne podejście
 Nie trzeba od jakieś wersji dodawać import react
@@ -606,11 +673,6 @@ const functionalComponent = () => {
 export default FunctionalComponent
 ```
 
-## API
-
-```
-npm install axios // można użyć fetcha albo tego
-```
 
 ## Scroling 
 ```javascript
@@ -821,6 +883,30 @@ class KitchenPage extends React.Component<RouteComponentProps, State> {
 export default KitchenPage;
 ```
 
+## Własny Hook
+```javascript
+np. /hooks.use-cunter,js
+
+const useCounter = (forwards = true) => {
+    const [counter, setCounter] = useState(0);
+    useEffect(() => {
+        const nteerval = setInterval(() => {
+            if (forwards) {
+                setCounter(prevCounter => prevCounter + 1);
+            } else {
+                setCounter(prevCounter => prevCounter - 1);
+            }
+        }, 1000);
+         return () => clearInterval(interval);
+    }, [forwards]);
+    return counter; //można zwrócić cokolwiek
+}
+export default useCounter;
+-----------
+//true nie trzeba bo jest domyślne
+const counter = useCounter(false);
+``` 
+
 # Java Script
 ## Typy
 ```javascript
@@ -879,6 +965,78 @@ try {
 }
 ```
 
+#API
+### Axios
+W axios nie trzeba sprawdzać czy jest ok, albo kodu http tak jak przy fetch
+
+```
+npm install axios // można użyć fetcha albo tego
+```
+
+### Fetch
+```javascript
+const[movies, setMovies] = useState([])
+ 
+function fetchMoviesHandler() {
+    fetch('https://swapi.dev/api/films/').then(response => {
+        return respnse.json(); //automatycznie konwertuje na obiect z jsona
+    }).then(data => {
+         const transformedMovied = data.resuls.map(movieData => {
+             return {
+                 id: movieData.episode_id
+             }
+         })
+         setMovies(transformedMovied);
+    })
+    ///.catch() //tak błędy
+}
+// to samo, plus is loading
+async function fetchMoviesHandler() {
+        setIsLoading(true)
+        setError(null)
+    try {
+        const response = await fetch('https://swapi.dev/api/films/');
+        if (!response.ok) { //lub sprawdzanie kodu http
+            throw new Error('Somthing went wrong!')
+        }
+        const data = await response.json(); 
+        const transformedMovied = data.resuls.map(movieData => {
+             return {
+                 id: movieData.episode_id
+             }
+         });
+         setMovies(transformedMovied);
+     } catch (error) {
+        setError(error.message)      
+     }
+     setLoading(false);
+}
+```
+### Fetch & useEffect & useCallback
+Żeby wywołać powyższe fetchMoviesHandler przy inicjalizowaniu komponentu trzeba zrobić to w useEffect.
+I jako dependecję trzeba ustawić samą fetchMoviesHandler. Jako że to jest obiekt, a obiekty się zmieniają przy rewalidacji
+to trzeba ciało fetchMoviesHandler wywołać w useCallback 
+```javascript
+useEffect(() => { //poniżej defiicję funkcji 
+    fetchMoviesHandler();
+}, [fetchMoviesHandler])
+
+const fetchMoviesHandler = useCallback(async () => {
+    ...
+    }, [] // tu też zewnętrzne dependencje, powyższy fetchMoviesHandler nie ma takich
+}
+```
+### Fetch - Post 
+```javascript
+fetch('https://somurl', {
+    method: 'POST'
+    body: JSON.stringify(movie) //wymaga stringowego jsona
+    headers: { 
+        'Content-Type': 'application/json' //może być wymagany
+    }
+})
+```
+```
 # Typescript, State, Onclick
 any jest przypisywany do wszystkiego, wszystko jest przypisywane do any
 
