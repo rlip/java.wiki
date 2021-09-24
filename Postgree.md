@@ -1,0 +1,4 @@
+```
+sudo su - postgres
+psql
+```
