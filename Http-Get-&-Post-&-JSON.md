@@ -1,3 +1,19 @@
+### Rest template
+
+```java
+       RestTemplate restTemplate = new RestTemplate();
+        Book obj = restTemplate.getForObject("https://mocki.io/v1/4ab3e12e-7ab6-4b3b-b476-d9629d67f6c7", Book.class);
+
+
+        //tak zmapuje do mapy (jak nie znamy nazwy, albo dużo ich)
+        ParameterizedTypeReference<HashMap<String, Stock>> responseType = new ParameterizedTypeReference<HashMap<String, Stock>>() {};
+
+        RequestEntity<Void> request = RequestEntity.get(URI.create("https://mocki.io/v1/4ab3e12e-7ab6-4b3b-b476-d9629d67f6c7"))
+                .accept(MediaType.APPLICATION_JSON).build();
+        Map<String, Stock> jsonDictionary = restTemplate.exchange(request, responseType).getBody();
+        
+```
+
 ### PUT
 ```java
     static final Proxy proxyTest = new Proxy(Proxy.Type.HTTP, new InetSocketAddress("192.168.0.4", 3128));
