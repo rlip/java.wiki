@@ -62,6 +62,62 @@ return (
    ...
 );
 ```
+Niżej prosta wersja, można też zrobić osobny komponent input i tam ogarniać wszystkie staty,
+ale można tez zrobić hooka - wtedy łatwiej ogarniać czy cały form jest valid
+```javascript
+///Bez ref, trochę lepsze, szczególnie jak chcemy zrobic reser, albo walidację co klawisz
+const SimpleInput = props => {
+    const [enteredName, setEnteredName] = useState('');
+// Można jescze dodać walidację: Dodać state czy input jest poprawny i zainicjalizować błędnie - żeby się bład
+// nie syświetlał zanim user dotknie formularz, albo dodac 3 state czy input jest dotknięty i sprawdzać wartości obu state
+
+    const [enteredNameTouched, setEnterednameTouched] = useState(false);
+    //ponieważ jak się zmieni state to się ten komponent zrewaliduje, to niżej się
+    //też ustawi i nie trzeba tego zawsze sprawdzać
+    const enteredNameIsValid = enteredName.trim() != '';
+    const nameInputIsIsInvalid = !enteredNameIsValid && enteredNameTouched;
+
+    const formIsValid = enteredNameIsValid && ewentualneInneInputy;
+
+
+    const nameInputChangeHandler = event => {
+        setEnteredName(event.target.value);
+    }    
+    const nameInputBlurHandler = event => {
+       enteredNameTouched(true);
+    }
+    const formSubmissionHandler = event => {
+        event.preventDefault();
+        setEnterednameTouched(true)
+        if(!enteredNameIsValid) {
+            return;
+        }
+        setEnterednameTouched(false)
+        setEnteredName('');
+    }
+    
+    return (
+        <form onSubmit={formSubmissionHandler}>
+            <div className='form-control'>
+                <label htmlFor='name'>Your name</label>
+                <input type='text' id='name' onBlur={nameInputBlurHandler} onChange={nameInputChangeHandler} value={enteredValue}/>
+                {nameInputIsInvalid && (<p className='error-text'>Name must not be empty</p>)}
+            </div>
+            <div className="formActions">
+                <button>Submit</button>
+            </div>
+        </form>
+    )
+}
+/// z ref - dobre, jeśli chcemy value tylko przy submit
+const nameInputRef = useRef();
+const formSubmissionHandler = event => {
+        event.preventDefault();
+        console.log(nameInputRef.current.value);
+}
+...
+<input ref={nameInputRef}
+```
 
 
 ## CSS
@@ -545,8 +601,6 @@ export default Card;
   border-radius: 12px;
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
 }
-
-
 ```
 
 
@@ -676,8 +730,6 @@ const cartItems = (
         />
     })}
 )
-
-
 ```
 
 ## Komponent klasowy
