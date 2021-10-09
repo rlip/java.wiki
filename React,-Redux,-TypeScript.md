@@ -51,6 +51,7 @@
 ```
 
 ## Formularze
+Można tez użyć formik
 ```javascript
 const AddUser = props => {
    const addUserHandler = event => {
@@ -92,6 +93,7 @@ const SimpleInput = props => {
         if(!enteredNameIsValid) {
             return;
         }
+        //...
         setEnterednameTouched(false)
         setEnteredName('');
     }
@@ -118,7 +120,65 @@ const formSubmissionHandler = event => {
 ...
 <input ref={nameInputRef}
 ```
+### form-hook
+```javascript
+//np ueeInput
+const useinput = (validateValue) => {
+    const [enteredValue, setEnteredValue] = useState('');
+    const [isTouched, setTouched] = useState(false);
+    
+    const valueIsValid = validateValue(enteredValue);
+    const hasError = !valueIsValid && isTouched;
+    
+    const valueChangeHandler = event => {
+        setEnteredValue(event.target.value);
+    }  
+    const inputBlurHandler = event => {
+       setTouched(true);
+    }
+    const reset = () => {
+        setEnteredValue('');
+        setTouched(false);
+    }
+    
+    return {
+        value: enteredValue,
+        hasError, //to co hasEroor: hasError
+        isValid: valueIsValid,
+        valueChangeHandler,
+        inputBlurHandler,
+        reset
+    }
+};
+export default useInput;
+///i w tym wyżej można użyć tego hooka, można też użyć alasów jak niżej
+const {
+        value: enteredName,
+        isValid: enteredNameIsValid,
+        hasError: nameInputHasError,
+        valueChangeHandler: nameChangeHandler,
+        inputBlurHandler: nameBlurHandler,
+        reset: resetNameInput
+} = useInput(value => value.trim() !== '');
 
+const formSubmissionHandler = event => {
+    event.preventDefault();
+    if(!enteredNameIsValid) {
+        return;
+    }
+    //...
+    resetNameInput();
+}
+//...
+return (
+    <form onSubmit={formSubmissionHandler}>
+        <div className='form-control'>
+            <label htmlFor='name'>Your name</label>
+            <input type='text' id='name' onBlur={nameBlurHandler} onChange={nameChangeHandler} value={enteredValue}/>
+            {nameInputHasError && (<p className='error-text'>Name must not be empty</p>)}
+        </div>
+```
+W useReducer jest połączenie isTouched ze value inputa
 
 ## CSS
 Klasyczne klasy CSS i zewnętrzne arkusze:
@@ -379,10 +439,11 @@ useEffect ( () => {
 Jak chcemy zmienić state bazując na wartości innego state
 
 ```javascript
-const [state, dispatchFn] = useRexducer(reducerFn, initialState, initFn);
+const [state, dispatchFn] = useReducer(reducerFn, initialState, initFn);
 ```
 ```javascript
 const emailRecuder = (state, action) => { // może być poza komponentm
+    //state - poprzednia state
     if (action.type === 'USER_INPUT') {
          return { value: action.val, isValid: action.val.includes('@')};
     }
@@ -406,7 +467,34 @@ const validateEmailHandler = () => { //onBlur
    dispatchEmail({type: 'IMPUT_BLUR'});
 }
 ```
-
+Dla inputu, nie trzeba, ale można połączyć toched z wartością
+```javascript
+const initialInputState = {
+    value: '',
+    isTouched: false
+}
+const inputStateReducer = (state, action) => {
+    if (action.type === 'INPUT') {
+        return { value: action.value, isTouched: state.isTouched}
+    }
+    if (action.type === 'BLUR') {
+        return { value: state.value, isTouched: true}
+    }
+    if (action.type === 'RESET') {
+        return { value: '', isTouched: false}
+    }
+    return initialInputState;
+}
+//...
+const [inputState, dispatch] = useReducer(inputStateReducer, initialInputState);
+// i potem możemy użyć inputState.value i inputState.isTouched
+// a także zmieniać isTouched albo value
+const valueChangeHandler = event => {
+        dispatch({type: 'INPUT', value: event.target.value})
+}  
+dispatch({type: 'BLUR'});
+dispatch({type: 'RESET'});
+```
 
 #### useMemo
 Mamy jakieś drogie obliczenia, które chcemy żeby nie były wykonywane częściej niż trzeba. Również można 
