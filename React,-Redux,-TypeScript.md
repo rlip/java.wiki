@@ -515,7 +515,7 @@ const listItems = useMemo(() => [5, 2, 3, 1], [])
 ```
 
 #### useCallback
-Jeżeli używamy React.Memu to komponent jest odświeżany tylko jak się zmienią propertisy, ale funkcje i tablice
+Jeżeli używamy React.Memo to komponent jest odświeżany tylko jak się zmienią propertisy, ale funkcje i tablice
 zawsze się zmienią, jak są przekazywane a parent będzie zrewalidowany. Chyba, że użyjemy callback,
 który robi nową instancja funkcji, tylko gdy zmieni się parametr, w tym przypadku p2
 
@@ -1172,7 +1172,7 @@ try {
 }
 ```
 
-#API
+# API
 ### Axios
 W axios nie trzeba sprawdzać czy jest ok, albo kodu http tak jak przy fetch
 
