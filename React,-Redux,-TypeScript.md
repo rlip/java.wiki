@@ -1324,11 +1324,292 @@ type OrderDTO = Omit<Order, 'details'> & {details: OrderDetailsDTO}
 ```
 
 # Redux
-* gdy dużo elementów zależy od siebie
-* nie, gdy jest mało interakji pomiędzy komponentami
-* nie kiedy, aplikacja jest mała
+![reducer-concept](https://github.com/rlip/java/raw/master/images/reducer.png)
 
+Jest centralny dataStore. Komponenty się subskrybują na niego i są powiadamiane o zmianach, ale bezpośrednio nie mogą zmienić tych danych.
+Robią to przez dispachowanie akcji. Następnie akcje te przekazywane są do reducerów. One robię co powinny dla tej akcji i zmieniają state
+w centralnej dataStore i zasubkrybowane komponenty są powiadamiane o zmianie.
+
+* stosujemy w dużych aplikacjach (nie trzeba jak w kontekscie robić jeden duży contextProvider, albo dużo małych).
+* lepiej nadaje się do często zmieniających się danych
+* gdy dużo elementów zależy od siebie
+* nie, gdy jest mało interakcji pomiędzy komponentami
+
+## Komandy
+```javascript
+npm init 
+npm install redux
+node redux-demo.js
+// z reactem
+npm install react-redux
+```
  
+## Reducer
+Funkcja przyjmująca oldState i dispatchedAction, a zwracająca newStateObject. Powinna być pure function -
+ten sam input powinien zawsze zwracać ten sam output, bez żadnych sideEffects.
+ 
+## Działanie - bez Reacta
+```javascript
+const redux = require('redux');
+//dajemy default value do state
+const counterReducer = (state = {counter: 0}, action) => {
+    if (action.type === 'increment') {
+        return {
+            counter: state.counter + 1
+        };
+    }
+    if (action.type === 'decrement') {
+        return {
+            counter: state.counter - 1
+        };
+    }
+    return state;
+};
+
+const store = redux.createStore(counterReducer);
+console.log(store.getState());
+
+const counterSubscriber = () => {
+  const latestState = store.getState();
+  console.log(latestState);
+};
+
+store.subscribe(counterSubscriber);
+store.dispatch({type: 'increment'});
+store.dispatch({type: 'decrement'});
+``` 
+
+## React + Redux
+### Komponent funkcyjny 
+```javascript
+// np. store/index.js
+import {createStore} from "redux";
+//state ma domyślną - inicjalizująca wartość
+const initialState = {counter: 0, showCounter: true}
+const counterReducer = (state = initialState, action) => {
+    if (action.type === 'increment') {
+// nie możemy tu zmieniać state. Trzeba zwracać nowy obiekt!       
+        return { // to nadpisuje state
+            counter: state.counter + 1,
+            showCounter: state.showCounter
+        };
+    }
+    if (action.type === 'increase') { // ten actiontype może wrzucić do stałej i wyeksportować
+        return {
+            counter: state.counter + action.amount,
+            showCounter: state.showCounter
+        };
+    }
+    if (action.type === 'decrement') {
+        return {
+            counter: state.counter - 1,
+            showCounter: state.showCounter
+        };
+    }
+    if (action.type === 'toggle') {
+        return {
+            counter: state.counter,
+            showCounter: !state.showCounter
+        };
+    }
+    return state;
+};
+
+const store = createStore(counterReducer);
+export default store;
+//------------ App.js
+//trzeba obwinąć przez Provider komponent, w których chcemy użuwać reduxa
+//jak obwiniemy app, to można do używać wszędzie
+import {Provider} from 'react-redux'
+
+import './index.css';
+import App from './App';
+//trzeba mu podać z jakiego store kożystamy
+import store from './store/index';
+ReactDOM.render(
+    <Provider store={store}>
+        <App />
+    </Provider>,
+    document.getElementById('root')
+);
+//------------ Counter.js
+// tu jak chcemy kożystać z reduxa możemy użyć hooda useState albo useSeletor
+// można też użyc funkcji connet - dla komponentów klasowych
+// useDispatch - do dispatchowania akcji
+import {useDispatch, useSelector} from 'react-redux'
+
+const Counter = () => {
+    const dispatch = useDispatch();
+    //to pobiera wartość, ale też automatycznie dodaje
+    //subskrybcje zmian stora do tego komponentu
+    //bierzemy state, z niej counter i apisujemy w zmiennej counter
+    const counter = useSelector(state => state.counter);
+    const showCounter = useSelector(state => state.showCounter);
+
+    const incrementHandler = () => {
+        dispatch({type: 'increment'})
+    };
+    const increaseHandler = (amount) => {
+        dispatch({type: 'increase', amount: amount})
+    };
+    const decrementHandler = () => {
+        dispatch({type: 'decrement'})
+    };
+    const toggleCounterHandler = () => {
+        dispatch({type: 'toggle'})
+    };
+
+    return (
+        <main className={classes.counter}>
+          <h1>Redux Counter</h1>
+          {showCounter && (<div className={classes.value}>{counter}</div>) }
+          <div>
+            <button onClick={incrementHandler}>Inclement</button>
+            <button onClick={() => increaseHandler(5)}>Increasy by 5</button>
+            <button onClick={decrementHandler}>Declement</button>
+          </div>
+           <button onClick={toggleCounterHandler}>Toggle Counter</button>
+        </main>
+    );
+};
+
+export default Counter;
+//App.js jak wyżej
+//-------------------Counter.js
+import {useDispatch, useSelector} from 'react-redux'
+import {counterActions} from "../store";
+
+const Counter = () => {
+    const dispatch = useDispatch();
+    //to pobiera wartość, ale też automatycznie dodaje
+    // subskrybcje zmian stora do tego komponentu
+    const counter = useSelector(state => state.counter);
+    const showCounter = useSelector(state => state.showCounter);
+
+    const incrementHandler = () => {
+        dispatch(counterActions.increment())
+    };
+    const increaseHandler = (amount) => {
+        // amount będzie dostępny w zmiennej payload akcji
+        // może to też być obiekt
+        dispatch(counterActions.increase(amount));
+    };
+
+    const decrementHandler = () => {
+        dispatch(counterActions.decrement())
+    };
+
+    const toggleCounterHandler = () => {
+        dispatch(counterActions.toggleCounter())
+    };
+
+    return (
+    <main className={classes.counter}>
+      <h1>Redux Counter</h1>
+    {showCounter && (<div className={classes.value}>{counter}</div>) }
+      <div>
+        <button onClick={incrementHandler}>Inclement</button>
+        <button onClick={() => increaseHandler(5)}>Increasy by 5</button>
+        <button onClick={decrementHandler}>Declement</button>
+      </div>
+       <button onClick={toggleCounterHandler}>Toggle Counter</button>
+    </main>
+    );
+};
+
+export default Counter;
+
+```
+
+### Redux toolkit
+Ułatwia korzystanie z reduxa. Zawiera w sobie reacta - więc można usunąć go z package.json
+```javascript
+npm install @reduxjs/toolkit
+```
+```javascript
+//np. store.index.js
+import {configureStore, createSlice} from '@reduxjs/toolkit'
+
+const initialState = {counter: 0, showCounter: true};
+//tworzymy slice - może być osobno dla różnych części reducera - 
+//np. w innym pliku autentyfikacja, w innym coś innego
+const counterSlice = createSlice({
+    name: 'counter', //nazwa jest wymagana
+    initialState, //to co initialState: initialState
+    reducers: {
+        increment(state) {
+            state.counter++; //tutaj - dzięki toolkit, możemy manipulować istniejącą state
+            //bo już toolikit zajmuje się tym żeby stworzyć nową state
+        },
+        decrement(state) {
+            state.counter--
+        },
+        increase(state, action) {
+            state.counter = state.counter + action.payload;
+        },
+        toggleCounter(state) {
+            state.showCounter = !state.showCounter;
+        }
+    }
+});
+
+const store = configureStore({
+    //to może być pojedyńczy reducer:
+    reducer: counterSlice.reducer
+    //albo mapa reducerów, które będą dla nas zmergowane w jednej,
+    //trzeba pamiętać o tym że w useSelector po state. trzeba dodać nazwę reducera, tu np. counter2
+    // reducer: {
+    //     counter: counterSlice.reducer,
+    //     counter2: counterSlice.reducer,
+    //   },
+});
+// w counter actions są akcje z auto-wygenerowanym typem
+export const counterActions = counterSlice.actions;
+export default store;
+```
+### Komponent klasowy 
+```javascript
+import {connect} from 'react-redux'
+class Counter extends Component {
+    incrementHandler(){
+        this.props.increment(); //funkcja z mapDispatchToProps
+    };
+    decrementHandler(){
+        this.props.decrement();
+    };
+    toggleCounterHandler() {}
+
+    render() {
+        return (
+            <main className={classes.counter}>
+              <h1>Redux Counter</h1>
+              <div className={classes.value}>{counter}</div>
+              <div>
+  <!-- robimy bind(this), żeby this w metodzie odnosiło się do klasy -->
+                <button onClick={this.incrementHandler.bind(this)}>Inclement</button>
+                <button onClick={this.decrementHandler.bind(this)}>Declement</button>
+              </div>
+               <button onClick={this.toggleCounterHandler.bind(this)}>Toggle Counter</button>
+            </main>
+            );
+    };
+    
+    const mapStateToProps = state => {
+        return {
+            counter: state.counter      
+        }
+    };
+    const mapDispatchToProps = dispatch => {
+        return {
+            increment: () => dispatch({typw: 'increment'}),   
+            dectement: () => dispatch({typw: 'decrement'}),   
+        }; 
+    };
+}
+export default connect(mapStateToProps, mapDispatchToProps)(Counter)
+```
+
+
 1. Tworzymy routera (dtate/index.js)
 2. opakować w app
 3.
