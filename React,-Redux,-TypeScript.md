@@ -8,12 +8,12 @@
   * [Portals](#portals)
   * [Context](#context)
   * [Hooks](#hooks)
-      - [useState](#usestate)
-      - [useEffect](#useeffect)
-      - [useReducer](#usereducer)
-      - [useMemo](#usememo)
-      - [useCallback](#usecallback)
-      - [useRef](#useref)
+    - [useState](#usestate)
+    - [useEffect](#useeffect)
+    - [useReducer](#usereducer)
+    - [useMemo](#usememo)
+    - [useCallback](#usecallback)
+    - [useRef](#useref)
     + [Własny Hook](#w-asny-hook)
   * [Szablon komponentu](#szablon-komponentu)
   * [Pure components](#pure-components)
@@ -40,16 +40,16 @@
     + [FindIndex](#findindex)
   * [Promise](#promise)
 - [API](#api)
-    + [Axios](#axios)
-    + [Fetch](#fetch)
-    + [Fetch & useEffect & useCallback](#fetch---useeffect---usecallback)
-    + [Fetch - Post](#fetch---post)
-      - [Keyof](#keyof)
-      - [Pick](#pick)
-      - [Exclude](#exclude)
-      - [Readonly](#readonly)
-      - [Partial](#partial)
-      - [Omit](#omit)
+  + [Axios](#axios)
+  + [Fetch](#fetch)
+  + [Fetch & useEffect & useCallback](#fetch---useeffect---usecallback)
+  + [Fetch - Post](#fetch---post)
+    - [Keyof](#keyof)
+    - [Pick](#pick)
+    - [Exclude](#exclude)
+    - [Readonly](#readonly)
+    - [Partial](#partial)
+    - [Omit](#omit)
 - [Redux](#redux)
   * [Komandy](#komandy)
   * [Reducer](#reducer)
@@ -57,10 +57,8 @@
   * [React + Redux](#react---redux)
     + [Komponent funkcyjny](#komponent-funkcyjny-1)
     + [Redux toolkit](#redux-toolkit)
+    + [Action creators](#action-creators)
     + [Komponent klasowy](#komponent-klasowy-1)
-
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 
 # React
@@ -1542,7 +1540,7 @@ export default Counter;
 ```
 
 ### Redux toolkit
-Ułatwia korzystanie z reduxa. Zawiera w sobie reacta - więc można usunąć go z package.json
+Ułatwia korzystanie z reduxa. 
 ```javascript
 npm install @reduxjs/toolkit
 ```
@@ -1586,6 +1584,109 @@ const store = configureStore({
 // w counter actions są akcje z auto-wygenerowanym typem
 export const counterActions = counterSlice.actions;
 export default store;
+```
+### Action creators
+Można użyć np. do side efectów 
+```javascript
+//store/cart-actions.js
+
+export const fetchCartData = () => {
+    return dispatch => {
+        const fetchData = async () => {
+            const response = await fetch(
+                'http://some.url'
+            )   
+          if(!response.ok) {
+              throw new Error('Could not fetch cart data!'); 
+          }
+          const data = await response.json();
+          return data;
+        };
+        try {
+            const cartData = fetchData();
+            dispatch(cartActions.replaceCard({
+              items: cardData.items || [],
+              totalQuantity: cartData.totalQuantity
+            }));
+        } catch(error) {
+            dispatch(
+                  ui.Actions.showNotification({
+                    status: 'error',
+                    title: 'Error!',
+                    message: 'Sending cart data failed',
+                  })
+          );  
+        }
+    }
+}
+
+export const sendCardData = cart => {
+    return async dispatch => {
+        dispatch(
+          ui.Actions.showNotification({
+            status: 'pending',
+            title: 'Sending...',
+            message: 'Seding cart deta!',
+            })  
+        ); 
+        const sendRequest = async () => {
+          const response = await fetch(
+                  'http://some.url',
+                  {
+                    method: 'PUT',
+                    body: JSON.stringify(cart)
+                  }
+          );
+          if(!response.ok) {
+              throw new Error('Sending cart data failed.');
+          }
+        }
+        try {
+          await sendRequest();
+          dispatch(
+                  ui.Actions.showNotification({
+                    status: 'success',
+                    title: 'Success!',
+                    message: 'Sending cart data successfully!',
+                  })
+          );
+        } catch (error) {
+          dispatch(
+                  ui.Actions.showNotification({
+                    status: 'error',
+                    title: 'Error!',
+                    message: 'Sending cart data failed',
+                  })
+          );
+        }
+        dispatch();
+    }
+}
+------------App.js
+
+let isInitial = true;
+
+function App() {
+    const dispatch = useDispatch();
+    const cart = useSelector = (state => state.cart);
+    
+    useEffect(() => {
+        dispatch(fetchCartData()); // wywołujemy naszą akcję
+    }, [cart, dispatch]);
+    
+    useEffect(() => {
+        if(isInitial){
+            isInitial = false;
+            return;
+        }
+        if (cart.changed) { //zmieniane tylko jak coś zmienimy,
+            // żeby nie było zapisywane za 1 razem
+          dispatch(sendCartData(cart));
+        }
+    }, [cart, dispatch]);
+}
+
+
 ```
 ### Komponent klasowy 
 ```javascript
