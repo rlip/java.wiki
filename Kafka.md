@@ -7,6 +7,7 @@
   * [Consumer Offsets](#consumer-offsets)
   * [Broker discovery](#broker-discovery)
   * [Zookeeper](#zookeeper)
+  * [Kafka z dockera](#kafka-z-dockera)
   * [Przykłady java](#przyk-ady-java)
   
 -----------------------------
@@ -111,6 +112,21 @@ wystarczy że klient połączy się z dowolnym borkerem, a otrzyma w metadanych 
 - producery i consumery nie zapisują ani nie czytają z zookeperów 
 - od wersji 0.10 nie przechowuję offsetów consumerów
 -----------------------------
+
+### Kafka z dockera
+https://medium.com/@TimvanBaarsen/apache-kafka-cli-commands-cheat-sheet-a6f06eac01b#5745
+```bash
+docker-compose up -d
+docker ps
+docker exec -it idKontenera bash
+ls $KAFKA_HOME/bin/
+$KAFKA_HOME/bin/kafka-topics.sh --zookeeper zookeeper:2181 --list
+$KAFKA_HOME/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --list
+$KAFKA_HOME/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group listener-subscription
+
+```
+
+
 ### Przykłady java
 ```java
         <dependency>
