@@ -31,3 +31,20 @@ public enum Action {
 @Value
 class ChallengeDto {
 ```
+
+# Property
+```
+@ConfigurationProperties(prefix = "trader")
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class TraderProperties {
+----
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class Stock {
