@@ -33,7 +33,7 @@ class ChallengeDto {
 ```
 
 # Property
-```
+```java
 @ConfigurationProperties(prefix = "trader")
 @Builder
 @AllArgsConstructor
