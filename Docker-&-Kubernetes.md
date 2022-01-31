@@ -330,7 +330,7 @@ $ docker pull localhost:5000/hello-world
 
 ```
 
-repozytorium można jeszcze zobaczyć w przeglądarce instalując jeden z frontendów, np.
+repozytorium można jeszcze zobaczyć w przeglądarce instalując jeden z frontendów, będzie pod http://localhost:8080/ np.
 ```java
 sudo docker run \
   -d \
