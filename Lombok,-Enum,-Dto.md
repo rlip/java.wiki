@@ -32,6 +32,13 @@ public enum Action {
 class ChallengeDto {
 ```
 
+# Document
+```java
+@Document("BlockingConfig")
+@Value
+@Builder(toBuilder = true)
+```
+
 # Property
 ```java
 @ConfigurationProperties(prefix = "trader")
