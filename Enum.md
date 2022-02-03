@@ -1,5 +1,37 @@
 Typ wyliczeniowy, nie można tworzyć jego instancji. Można dopisywać mu własne funkcje. Ma też metodę toString i values() w standardzie. Można też po prostu wypisać stałe
 ```java
+@Getter
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
+enum Periodicity {
+    MONTHLY,
+    DAILY,
+    WEEKLY;
+
+    private static final Map<Integer, Periodicity> periodicityMap = new HashMap<>();
+
+    static {
+        periodicityMap.put(0, MONTHLY);
+        periodicityMap.put(86_400, DAILY);
+        periodicityMap.put(86_400 * 7, WEEKLY);
+    }
+
+    @JsonCreator
+    static Periodicity forValue(Integer value) {
+        return Optional.ofNullable(periodicityMap.get(value))
+                .orElseThrow(() -> new InternalErrorException("Invalid periodicity = " + value));
+    }
+
+    @JsonValue
+    public Integer toValue() {
+        for (Map.Entry<Integer, Periodicity> entry : periodicityMap.entrySet()) {
+            if (entry.getValue() == this)
+                return entry.getKey();
+        }
+        throw new InternalErrorException("Cannot convert periodicity = " + this.name() + " to value");
+    }
+```
+```java
 public enum EmailReportStatus {
 
     WAITING(1),
