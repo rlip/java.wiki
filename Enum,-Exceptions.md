@@ -1,3 +1,4 @@
+# Enum
 Typ wyliczeniowy, nie można tworzyć jego instancji. Można dopisywać mu własne funkcje. Ma też metodę toString i values() w standardzie. Można też po prostu wypisać stałe
 ```java
 @Getter
@@ -59,4 +60,19 @@ public static Optional<Operation> fromString(String symbol) {
    return Optional.ofNullable(stringToEnum.get(symbol));
 }
 
+```
+
+# Exceptions
+Handler:
+```java
+@ControllerAdvice
+@Slf4j
+class RestControllerExceptionHandler {
+
+    @ExceptionHandler(value = AbstractSubitowException.class)
+    public ResponseEntity<RequestErrorBodyDto> handleSubwException(AbstractSubitowException exception) {
+        log.debug("Error occurred {}", exception.getMessage());
+        return new ResponseEntity<>(RequestErrorBodyDto.from(exception), HttpStatus.valueOf(exception.getHttpStatusCode()));
+
+        
 ```
