@@ -69,8 +69,8 @@ Handler:
 @Slf4j
 class RestControllerExceptionHandler {
 
-    @ExceptionHandler(value = AbstractSubitowException.class)
-    public ResponseEntity<RequestErrorBodyDto> handleSubwException(AbstractSubitowException exception) {
+    @ExceptionHandler(value = AbstractException.class)
+    public ResponseEntity<RequestErrorBodyDto> handleException(AbstractException exception) {
         log.debug("Error occurred {}", exception.getMessage());
         return new ResponseEntity<>(RequestErrorBodyDto.from(exception), HttpStatus.valueOf(exception.getHttpStatusCode()));
 
