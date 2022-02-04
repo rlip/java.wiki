@@ -3,34 +3,32 @@ Typ wyliczeniowy, nie można tworzyć jego instancji. Można dopisywać mu włas
 ```java
 @Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-@FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
 enum Periodicity {
-    MONTHLY,
-    DAILY,
-    WEEKLY;
+    MONTHLY(0),
+    DAILY(86_400),
+    WEEKLY(86_400 * 7);
 
-    private static final Map<Integer, Periodicity> periodicityMap = new HashMap<>();
-
-    static {
-        periodicityMap.put(0, MONTHLY);
-        periodicityMap.put(86_400, DAILY);
-        periodicityMap.put(86_400 * 7, WEEKLY);
-    }
+    private static final Map<Integer, Periodicity> periodicityMap = Arrays.stream(Periodicity.values())
+            .collect(Collectors.toMap(Periodicity::getNumberOfMinutes, periodicity -> periodicity));
+    private final Integer numberOfMinutes;
 
     @JsonCreator
     static Periodicity forValue(Integer value) {
         return Optional.ofNullable(periodicityMap.get(value))
-                .orElseThrow(() -> new InternalErrorException("Invalid periodicity = " + value));
+                .orElseThrow(() -> new ParametrizedException("5735c23e-d668", "Invalid periodicity = " + value, HttpStatus.BAD_REQUEST.value()));
     }
 
     @JsonValue
     public Integer toValue() {
         for (Map.Entry<Integer, Periodicity> entry : periodicityMap.entrySet()) {
-            if (entry.getValue() == this)
+            if (entry.getValue() == this) {
                 return entry.getKey();
+            }
         }
-        throw new InternalErrorException("Cannot convert periodicity = " + this.name() + " to value");
+        String errorMessage = "Cannot convert periodicity = " + this.name() + " to value";
+        throw new ParametrizedException("c1159291-f68e", errorMessage, HttpStatus.BAD_REQUEST.value());
     }
+}
 ```
 ```java
 public enum EmailReportStatus {
