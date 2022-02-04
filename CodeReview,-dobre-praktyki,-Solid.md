@@ -9,6 +9,7 @@
 
 
 # CodeReview
+- używać `String.format("Service %s in provider %s not found", service, provider)` zamiast plusa
 - używać StringUtils.equals do porównywania stringów, nie będzie null pointa
 - StringUtils.getBooleanFromString() zamiast porównywania np. do string
 - Czy nie puste - StringUtils.isNotEmpty(overdraftAccountIban)
