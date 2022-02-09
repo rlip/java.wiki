@@ -28,7 +28,7 @@ class TimeMachineReal implements TimeMachine {
         return ZonedDateTime.now();
     }
 }
-```````````
+----------
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TestTimeMachine implements TimeMachine {
     public static final Clock TEST_CLOCK = Clock.fixed(Instant.parse("2016-05-03T13:00:00.00Z"), ZoneId.systemDefault());
