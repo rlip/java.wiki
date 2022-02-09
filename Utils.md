@@ -1,0 +1,73 @@
+# Time
+
+```java
+public interface TimeMachine {
+    SimpleDateFormat FORMATTER = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
+
+    Instant instant();
+    String utcDateAsString();
+
+    ZonedDateTime utcZonedDateTime();
+}
+----------
+@Service
+class TimeMachineReal implements TimeMachine {
+
+    @Override
+    public Instant instant() {
+        return Instant.now();
+    }
+
+    @Override
+    public String utcDateAsString() {
+        return FORMATTER.format(new Date());
+    }
+
+    @Override
+    public ZonedDateTime utcZonedDateTime() {
+        return ZonedDateTime.now();
+    }
+}
+```````````
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class TestTimeMachine implements TimeMachine {
+    public static final Clock TEST_CLOCK = Clock.fixed(Instant.parse("2016-05-03T13:00:00.00Z"), ZoneId.systemDefault());
+
+    Clock clock;
+
+    @Override
+    public Instant instant() {
+        return Instant.now(clock);
+    }
+
+    @Override
+    public String utcDateAsString() {
+        return FORMATTER.format(new Date(clock.millis()));
+    }
+
+    @Override
+    public ZonedDateTime utcZonedDateTime() {
+        return ZonedDateTime.now(clock);
+    }
+
+    private TestTimeMachine(Clock clock) {
+        this.clock = clock;
+    }
+
+    public static TimeMachine init(String dateTime) {
+        return TestTimeMachine.init(Instant.parse(dateTime));
+    }
+
+    public static TimeMachine init(Clock clock) {
+        return new TestTimeMachine(clock);
+    }
+
+    public static TimeMachine init() {
+        return new TestTimeMachine(TEST_CLOCK);
+    }
+
+    public static TimeMachine init(Instant instant) {
+        return new TestTimeMachine(Clock.fixed(instant, ZoneId.systemDefault()));
+    }
+}
+```
