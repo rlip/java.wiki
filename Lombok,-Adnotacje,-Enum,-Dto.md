@@ -59,7 +59,7 @@ public class Stock {
 
 # Annotacje
 ```java
-@Repeatable(Profiles.class)// mozna użyć w wielu k
+@Repeatable(Profiles.class)// mozna użyć w wiele razy jedną annotację (przykład na dole)
 
 //dzięki temu adnotacja bedzie dziedziczona, bo domyślnie nie jest
 @Inherited
