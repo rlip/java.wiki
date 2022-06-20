@@ -57,4 +57,47 @@ public class TraderProperties {
 public class Stock {
 
 
-# Lombock
+# Annotacje
+```java
+@Repeatable(Profiles.class)// mozna użyć w wielu k
+
+//dzięki temu adnotacja bedzie dziedziczona, bo domyślnie nie jest
+@Inherited
+
+//można ustalić kiedy jest usuwana
+@Retention(RetentionPolicy.RUNTIME) //SOURCE - usuwane w czasie kompliacji,
+// CLASS - domyślna, będzie na poziomie klasy skompilowanej, ale nie w runtime
+// RUNTIME - będzie w RUNTIME, można się dostać za pomocą refleksji
+
+//ogranicznenie gdzie można użuwać
+@Target(ElementType.TYPE) // TYPE - możemy tylko tą adnotację dać na typ,
+// FIELD - na polach, elementach wyliczenia
+// PARAMETER - na parametrach funkcji, konstruktora
+// METHOD - na metodzie
+// ANNOTATION_TYPE - tylko typie annotacji
+// TYPE_USE - dowolny typ javowy
+public @interface Profile {
+    // dozwolene: primitive types, String, Class, enums, annotations, arrays
+    String CONFIG_FILE_NAME = "config.yml";
+
+    // wymagane, jeśli nie ma innego wymaganego atrybutu to przy deklaracji można pominąć value
+    ProfileName value();  // przy oznaczaniu Profile(value=TEST)
+
+//    ProfileName name(); // wymagane
+    String description() default ""; // optional, with default value
+
+    String[] tags() default {}; //defaultowa puta tablica
+
+    enum ProfileName {
+        TEST, DEVELOPMENT, PRODUCTION
+    }
+}
+
+@Inherited
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+@interface Profiles {
+     Profile[] value();
+}
+```
+
