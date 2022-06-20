@@ -1,5 +1,6 @@
 # Enum
 Typ wyliczeniowy, nie można tworzyć jego instancji. Można dopisywać mu własne funkcje. Ma też metodę toString i values() w standardzie. Można też po prostu wypisać stałe
+
 ```java
 @Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
@@ -57,6 +58,88 @@ private static final Map<String, Operation> stringToEnum =
 public static Optional<Operation> fromString(String symbol) {
    return Optional.ofNullable(stringToEnum.get(symbol));
 }
+
+```
+
+```java
+    public static void main(String[] args) {
+        var summer = Season.WINTER;
+        System.out.println(Season.SUMMER == Season.SUMMER);
+        System.out.printf("ENUM name: %s%n", summer.name());
+        System.out.println("ORDINAL name: %s".formatted(summer.ordinal()));
+        System.out.println("INSTANCE: " + Season.valueOf("FALL"));
+
+        for (Season season: Season.values()) {
+            System.out.println(season.ordinal() + ":" + season.name());
+        }
+
+        switch (summer) {
+            case WINTER -> System.out.println("It's cold");
+            case SUMMER -> System.out.println("It's hot");
+            default -> System.out.println("It's ok");
+        }
+
+        String result = switch (summer) {
+            case WINTER -> "It's cold";
+            case SUMMER -> "It's hot";
+            default -> "It's ok";
+        };
+        System.out.println(result);
+
+
+        //---------------------------------
+
+        var earth = Planet.EARTH;
+        System.out.printf("Earth mass: %s%n", earth.getMass());
+        System.out.printf("G constant: %s%n", Planet.G);
+        System.out.printf("Earth gravity: %s%n", earth.gravity());
+
+        //---------------------------------
+
+        var planets = EnumSet.of(Planet.SATURN, Planet.EARTH, Planet.MARS);
+        var bigPlanetsCount = planets.stream()
+                .filter(plant -> plant.getRadius() > 3)
+                .count();
+        var planetsDescriptions = new EnumMap<Planet, String>(Planet.class);
+        planetsDescriptions.put(Planet.MARS, "Very hot planet");
+        planetsDescriptions.put(Planet.EARTH, "Home");
+        planetsDescriptions.put(Planet.SATURN, "Cool planet");
+    }
+//--
+public enum Planet {
+
+    EARTH(5.9, 6.3),
+    MARS(3.2, 11.1) { //tak można coś nadpisać
+        @Override
+        public double gravity() {
+            return super.gravity() * 0.99;
+        }
+    },
+    SATURN(1.0, 2.5);
+
+    private final double mass;
+    private final double radius;
+
+    public static final double G = 6.6e-11;
+
+    Planet(double mass, double radius) {
+        this.mass = mass;
+        this.radius = radius;
+    }
+
+    public double gravity() {
+        return G * mass / (radius * radius);
+    }
+
+    public double getMass() {
+        return mass;
+    }
+
+    public double getRadius() {
+        return radius;
+    }
+}
+
 
 ```
 
