@@ -55,7 +55,7 @@ public class TraderProperties {
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Stock {
-
+```
 
 # Annotacje
 ```java
@@ -99,5 +99,17 @@ public @interface Profile {
 @interface Profiles {
      Profile[] value();
 }
+//---
+//@Profile(DEVELOPMENT) //domyślnie ustawiamy value
+
+@Profile(value = TEST, tags = {"test", "prod"})
+//@Profile(value = DEVELOPMENT, description = "some description", tags = {"test", "prod"})
+
+//stary wariant zapisu, niezalecany
+//@Profiles({
+//        @Profile(value = TEST, tags = {"test", "prod"})
+//        @Profile(value = DEVELOPMENT, description = "some description", tags = {"test", "prod"})
+//})
+public class Annotations {
 ```
 
