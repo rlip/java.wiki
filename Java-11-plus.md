@@ -1,5 +1,5 @@
 # Record
-  opis na innej stronie
+  [opis tutaj](https://github.com/rlip/java/wiki/Enum,-Record,-Exceptions)
 # Sealed, instanceof
 * Sealed - umożliwia dziedziczenie, ale trzeba wypisać klasy które mogą dziedziczyć.
 * instanceof może zawierać w sobie rzutowanie 
