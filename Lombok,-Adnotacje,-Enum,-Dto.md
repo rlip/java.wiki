@@ -55,3 +55,6 @@ public class TraderProperties {
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Stock {
+
+
+# Lombock
