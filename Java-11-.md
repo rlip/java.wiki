@@ -1,4 +1,50 @@
-https://www.javappa.com/blog/backend/java9-java10-java11
+# Sealed, instanceof
+* Sealed - umożliwia dziedziczenie, ale trzeba wypisać klasy które mogą dziedziczyć.
+* instanceof może zawierać w sobie rzutowanie 
+```java
+
+        //Zamiast tego
+        if(account instanceof PremiumAccount) {
+            var premiumAccount = (PremiumAccount) account;
+            System.out.println(premiumAccount.getInfo());
+        }
+        // można tak
+        if(account instanceof PremiumAccount premiumAccount) {
+            System.out.println(premiumAccount.getInfo());
+        }
+
+        switch (account) {
+            case PremiumAccount premiumAccount: //switch z rzutowaniem
+                System.out.println(premiumAccount.getInfo());
+                break;
+            default:
+                System.out.println(account.toString());
+        }
+
+public sealed class Account permits PremiumAccount {
+    protected BigDecimal balance = BigDecimal.ZERO;
+    @Override
+    public String toString() {
+        return "Account{" +
+                "balance=" + balance +
+                '}';
+    }
+}
+--
+public final class PremiumAccount extends Account {
+    public String getInfo() {
+        return "PremiumAccount{" +
+                "balance=" + balance +
+                '}';
+    }
+}
+--
+
+
+```
+
+
+# var, lambda
 
 - można używać var, ale trzeba uważać
 - można uruchamiać pojedynczy plik javy, pod warunkiem że klasa nazywa się jak nazwa pliku
@@ -16,7 +62,7 @@ https://www.javappa.com/blog/backend/java9-java10-java11
         );
     }
 ```
-- nowy Switch:
+# Switch
 ```java
         return switch (part.charAt(0)) {
             case 'N'->"Knight";
@@ -40,7 +86,7 @@ int x = switch (c) {
         };
 ```
 
-- HttpClinet
+# HttpClinet
 ```java
     public static void main(String[] args) throws IOException, URISyntaxException, InterruptedException {
         Path destinationPath;
@@ -60,7 +106,7 @@ int x = switch (c) {
         });
     }
 ```
-- summaryStatistics
+# summaryStatistics
 ```java
  List<Kid> list = Arrays.asList(
                 new Kid("Little Richard", 8),
