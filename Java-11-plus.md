@@ -1,3 +1,5 @@
+# Record
+  opis na innej stronie
 # Sealed, instanceof
 * Sealed - umożliwia dziedziczenie, ale trzeba wypisać klasy które mogą dziedziczyć.
 * instanceof może zawierać w sobie rzutowanie 
