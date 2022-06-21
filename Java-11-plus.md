@@ -1,3 +1,11 @@
+- [Record](#record)
+- [Sealed, instanceof](#sealed--instanceof)
+- [var, lambda](#var--lambda)
+- [Switch](#switch)
+- [HttpClinet](#httpclinet)
+- [summaryStatistics](#summarystatistics)
+- [Dynamic Proxy](#dynamic-proxy)
+
 # Record
   [opis tutaj](https://github.com/rlip/java/wiki/Enum,-Record,-Exceptions#record)
 # Sealed, instanceof
@@ -128,4 +136,57 @@ int x = switch (c) {
         double avgSummary = statistics.getAverage();
         long countSummary = statistics.getCount();
         long sumSummary = statistics.getSum();
+```
+
+# Dynamic Proxy
+```java
+package pl.training.processor.adv.examples;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.java.Log;
+
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+import java.util.UUID;
+
+public class DynamicProxy {
+    public static void main(String[] args) {
+        var uuidGenerator = new UuidGenerator();
+        var generator = (IdGenerator) Proxy.newProxyInstance(IdGenerator.class.getClassLoader(),
+                new Class[] {IdGenerator.class},
+                new Stopper(uuidGenerator));
+        System.out.println(generator.getNext());
+    }
+}
+
+
+interface IdGenerator {
+    String getNext();
+}
+
+class UuidGenerator implements IdGenerator {
+    @Override
+    public String getNext() {
+        return UUID.randomUUID().toString();
+    }
+}
+
+@RequiredArgsConstructor
+@Log
+class Stopper implements InvocationHandler {
+    private final Object target;
+
+    @Override
+    public Object invoke(Object o, Method method, Object[] args) throws Throwable {
+        var startTime = System.nanoTime();
+        Object result = method.invoke(target, args);
+        var totalTime = System.nanoTime() - startTime;
+        log.info("Execution time for method %s equals %d ns".formatted(method.getName(), totalTime));
+        return result;
+
+    }
+}
+
+
 ```
