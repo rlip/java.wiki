@@ -145,7 +145,7 @@ public enum Planet {
 
 # Record
 ma getery, toString, a konstruktor i podstawianie danych jest od razu po wypisaniu danych
-```
+```java
 public record Payment(BigDecimal value, Currency currency, Instant timestamp) {
 
     public static final Currency DEFAULT_CURRENCY = Currency.PLN;
