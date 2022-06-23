@@ -73,8 +73,27 @@ interface ProductMapper {
     Product toModel(ProductDto productDto);
     ProductListItemDto toListItemDto(Product product);
 }
-
 ``` 
+```java
+@Mapper(componentModel = "spring", imports = Money.class)
+public interface RestPaymentMapper {
+
+    @Mapping(target = "id", source = "requestId")
+    @Mapping(target = "value", expression = "java(Money.of(paymentRequestDto.getValue()))")
+    PaymentRequest toPorts(PaymentRequestDto paymentRequestDto);
+
+    @Mapping(target = "value", expression = "java(payment.value().toString())")
+    PaymentDto toDto(Payment payment);
+
+    @IterableMapping(elementTargetType = PaymentDto.class)
+    List<PaymentDto> toDto(List<Payment> payments);
+
+    ResultPageDto<PaymentDto> toDto(ResultPage<Payment> resultPage);
+
+
+}
+
+```
 # MVC
 Aplikacje Springa mogą używać rest na kilka sposobów:-
 - RestTemplate - prosty synchroniczny klient dostarczny przez Spring
