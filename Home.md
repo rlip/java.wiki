@@ -227,8 +227,7 @@ public static long generateSerialNumber() {
 
 
 # Moduły
-To co nie wyexportujemy jest prywatne. Eksport głównego pakietu  nie eksportuje 
-Podrzędnych pakietów, ale Eksport podrzednych eksportuje też główny pakiet.
+Tworzymy pliki module-info.java w katalogu java. To co nie wyexportujemy jest prywatne. Eksport głównego pakietu nie eksportuje podrzędnych pakietów, ale Eksport podrzednych eksportuje też główny pakiet. (Może też trzeba dać nadrzędny) Można też dać require lombok, czy sprigframework
 
 Może będzie potrzebny Maven 2 integration plugin.
 Przy migracji można użyć programu z bin - jdebs, który wypisze zależne moduły
