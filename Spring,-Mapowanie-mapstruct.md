@@ -1,11 +1,16 @@
 - [Spring](#spring)
 - [Formularze](#formularze)
+- [Mapowanie automatyczne](#mapowanie-automatyczne)
 - [MVC](#mvc)
+    + [Rest template](#rest-template)
+    + [Pozostałe](#pozosta-e)
 - [Profile](#profile)
-- [Zasięg](#zasięg)
-- [Wiązanie właściwości](#wiązanie-właściwości)
+    + [Usuwanie niejednoznaczności](#usuwanie-niejednoznaczno-ci)
+- [Zasięg](#zasi-g)
+- [Wiązanie właściwości](#wi-zanie-w-a-ciwo-ci)
 - [Spring security](#spring-security)
 - [Aspekty](#aspekty)
+    + [Dodanie implementacji nowego interfejsu klasie](#dodanie-implementacji-nowego-interfejsu-klasie)
 
 # Spring
 
@@ -63,7 +68,7 @@ import javax.validation.constraints.NotBlank;
 @Digits(integer=3, fraction=0, message="Nieprawidłowy kod CVV.")
 ```   
 
-# Mapowanie automatyczne
+# Mapowanie mapstruct
 ```java
 import org.mapstruct.Mapper;
 
