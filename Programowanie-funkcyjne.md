@@ -1,21 +1,22 @@
-- [Interfejsy funkcyjne](#JDBC)
-- [Predicate](#Predicate)
-- [Consumer](#Consumer)
-- [Supplier](#Supplier)
-- [Function](#Function)
-- [BiFunction](#BiFunction)
-- [BinaryOperator](#BinaryOperator)
-- [Interfejsy prymitywów](#Interfejsy-prymitywów)
-- [Optional](#Optional)
->Operacje
-- [Stream](#Stream)
-- [Filter](#Filter)
-- [Map](#Map)
-- [FlatMap](#FlatMap)
-- [forEach,findFirst,anyMatch,allMatch,noneMatch](#forEachfindFirstanyMatchallMatchnoneMatch)
-- [Reduce](#Reduce)
-- [Collect](#Collect)
-- [limit,skip,distinct,sorted,count](#limitskipdistinctsortedcount)
+    + [Interfejsy funkcyjne](#interfejsy-funkcyjne)
+    + [Predicate](#predicate)
+    + [Consumer](#consumer)
+    + [Supplier](#supplier)
+    + [Function](#function)
+    + [BiFunction](#bifunction)
+    + [BinaryOperator](#binaryoperator)
+    + [Interfejsy prymitywów](#interfejsy-prymityw-w)
+    + [Optional](#optional)
+- [Operacje:](#operacje-)
+    + [Stream](#stream)
+    + [Filter](#filter)
+    + [Map](#map)
+    + [FlatMap](#flatmap)
+    + [forEach,findFirst,anyMatch,allMatch,noneMatch](#foreach-findfirst-anymatch-allmatch-nonematch)
+    + [Reduce](#reduce)
+    + [Collect](#collect)
+      - [Przeksztaucanie mapy:](#przeksztaucanie-mapy-)
+    + [limit,skip,distinct,sorted,count](#limit-skip-distinct-sorted-count)
 
 ### Interfejsy funkcyjne
 to takie, które posiadają tylko 1 metodę, można go oznaczyć **@FunctionalInterface** i można do nich użyć lambdy:
@@ -284,6 +285,13 @@ zbiera dane i zwraca listę, mapę albo coś innego
             }
         });
     }
+```
+#### Przeksztaucanie mapy:
+```java
+Map<String, Boolean> updatableAndAllowedCountries = cappingConfig.updatableCountries()
+                .entrySet()
+                .stream()
+                .collect(Collectors.toMap(Entry::getKey, entry -> entry.getValue() && allowedCountries.contains(entry.getKey())));
 ```
 
 ### limit,skip,distinct,sorted,count
