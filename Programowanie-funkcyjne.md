@@ -1,4 +1,4 @@
-    + [Interfejsy funkcyjne](#interfejsy-funkcyjne)
+- [Interfejsy funkcyjne](#interfejsy-funkcyjne)
     + [Predicate](#predicate)
     + [Consumer](#consumer)
     + [Supplier](#supplier)
@@ -18,7 +18,7 @@
       - [Przeksztaucanie mapy:](#przeksztaucanie-mapy-)
     + [limit,skip,distinct,sorted,count](#limit-skip-distinct-sorted-count)
 
-### Interfejsy funkcyjne
+# Interfejsy funkcyjne
 to takie, które posiadają tylko 1 metodę, można go oznaczyć **@FunctionalInterface** i można do nich użyć lambdy:
 ``` java           
         Movable m1 = new Movable() {
