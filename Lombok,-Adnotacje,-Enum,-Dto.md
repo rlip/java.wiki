@@ -48,8 +48,6 @@ Można z `@Builder @AllArgsConstructor` ale chyba nie trzeba
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class TraderProperties {
 ----
-@Builder
-@AllArgsConstructor
 @NoArgsConstructor
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
