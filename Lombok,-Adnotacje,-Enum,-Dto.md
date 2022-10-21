@@ -40,10 +40,9 @@ class ChallengeDto {
 ```
 
 # Property
+Można z `@Builder @AllArgsConstructor` ale chyba nie trzeba
 ```java
 @ConfigurationProperties(prefix = "trader")
-@Builder
-@AllArgsConstructor
 @NoArgsConstructor
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
