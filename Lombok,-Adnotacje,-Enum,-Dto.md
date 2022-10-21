@@ -46,12 +46,13 @@ Można z `@Builder @AllArgsConstructor` ale chyba nie trzeba
 @NoArgsConstructor
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class TraderProperties {
-----
-@NoArgsConstructor
-@Data
-@FieldDefaults(level = AccessLevel.PRIVATE)
-public class Stock {
+class TraderProperties {
+    Stock stock;
+
+    @NoArgsConstructor
+    @Data
+    @FieldDefaults(level = AccessLevel.PRIVATE)
+    static class Stock {
 ```
 
 # Annotacje
