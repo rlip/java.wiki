@@ -566,6 +566,7 @@ Ma w swojej hierarchii dziedziczenia ma Exception i nie ma RuntimeException. Mus
 
 Dziedziczy po Error albo RuntimeException. Nie musi zostać obsłużony, ale wywyali program
 
-
+### continous deployment - continuous delivery
+deployment - z wrganiem na serwer, deliwery - tylko dostarczenie, wgranie na przycisk
 
 
