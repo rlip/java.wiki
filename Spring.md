@@ -305,6 +305,11 @@ env.getProperty("disc.artist"));
 ```
 
 # Spring security
+
+## jwt
+![](https://github.com/rlip/java/raw/master/images/jwt.png)
+ biblioteka o tokena - java JWT
+
 ``` java
 @Configuration
 @EnableGlobalMethodSecurity(
