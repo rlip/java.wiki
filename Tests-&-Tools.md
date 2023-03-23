@@ -4,7 +4,7 @@
 - [testy mvc java](#testy-mvc-java)
 - [testy mvc groovy](#testy-mvc-groovy)
 
-
+ArgThat i lamda lub argumentCaptor
 
 Mock to stub na sterydach ;).
 
