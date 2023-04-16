@@ -3,4 +3,6 @@ Compile the project to executable - windows
 
 
 Compile the project to executable - linux:
-`python -m PyInstaller myscript.py`
+`python3 -m PyInstaller foodsi.py`
+
+
