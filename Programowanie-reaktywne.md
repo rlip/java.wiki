@@ -88,3 +88,78 @@ Mono.just("Janek")
      </dependencies>
 </dependencyManagement>
 ```
+
+## flux
+
+1. Creating a Flux:
+
+```java
+import reactor.core.publisher.Flux;
+
+public class FluxExample {
+    public static void main(String[] args) {
+        Flux<String> stringFlux = Flux.just("Hello", "World", "Reactor");
+        stringFlux.subscribe(System.out::println);
+    }
+}
+```
+
+2. Transforming elements in a Flux:
+
+```java
+import reactor.core.publisher.Flux;
+
+public class FluxExample {
+    public static void main(String[] args) {
+        Flux<String> stringFlux = Flux.just("Hello", "World", "Reactor");
+        Flux<String> transformedFlux = stringFlux.map(String::toUpperCase);
+        transformedFlux.subscribe(System.out::println);
+    }
+}
+```
+
+3. Filtering elements in a Flux:
+
+```java
+import reactor.core.publisher.Flux;
+
+public class FluxExample {
+    public static void main(String[] args) {
+        Flux<String> stringFlux = Flux.just("Hello", "World", "Reactor");
+        Flux<String> filteredFlux = stringFlux.filter(s -> s.length() > 5);
+        filteredFlux.subscribe(System.out::println);
+    }
+}
+```
+
+4. Combining multiple Flux:
+
+```java
+import reactor.core.publisher.Flux;
+
+public class FluxExample {
+    public static void main(String[] args) {
+        Flux<String> flux1 = Flux.just("Hello", "World");
+        Flux<String> flux2 = Flux.just("Reactor", "Rocks");
+        Flux<String> combinedFlux = Flux.concat(flux1, flux2);
+        combinedFlux.subscribe(System.out::println);
+    }
+}
+```
+
+5. Handling errors in a Flux:
+
+```java
+import reactor.core.publisher.Flux;
+
+public class FluxExample {
+    public static void main(String[] args) {
+        Flux<String> stringFlux = Flux.just("Hello", "World", "Reactor")
+                                       .concatWith(Flux.error(new RuntimeException("Error occurred")));
+        stringFlux.onErrorResume(e -> {
+            System.err.println("Error: " + e.getMessage());
+            return Flux.just("Fallback");
+        }).subscribe(System.out::println);
+    }
+}
+```
