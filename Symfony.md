@@ -7,7 +7,7 @@ composer require symfony/debuger
 composer require symfony/asset
 ```
 
-# Debugger
+# Komendy i debugowanie
 
 ```php
 dd($tracks);
@@ -18,6 +18,7 @@ dump($tracks);
 
 symfony console debug:router
 symfony console router:match /api/songs/11 --method=POST
+symfony console debug:autowiring
 ```
 
 # Controller
