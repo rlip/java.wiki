@@ -9,7 +9,7 @@ composer require symfony/asset
 
 # Debugger
 
-```
+```php
 dd($tracks);
 dump($tracks);
 // in twing:
