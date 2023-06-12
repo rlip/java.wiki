@@ -18,6 +18,7 @@ dump($tracks);
 
 symfony console debug:router
 symfony console router:match /api/songs/11 --method=POST
+```
 
 # Controller
 ```
