@@ -24,6 +24,8 @@ Zawsze można wejść na `domena\_profiler` żeby zobaczyć profiler
 
 # Controller
 ```php
+class VinylController extends AbstractController
+{
     #[Route('/api/songs/{id<\d+>}', name: 'api_songs_get_one', methods: ['GET'])]
     public function getSong(int $id, LoggerInterface $logger): Response
     {
