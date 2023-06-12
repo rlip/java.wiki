@@ -46,7 +46,7 @@ Zawsze można wejść na `domena\_profiler` żeby zobaczyć profiler
         $genre = $genre ? u($genre)->title() : null;
         return $this->render('vinyl/browse.html.twig', [
             'genre' => $genre,
-        ]);
+        ]); // zamiast render można użyć serwisu Environment twig i zwrócić new Response($twig->render(...))
     }
 ```
 
