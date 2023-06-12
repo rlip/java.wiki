@@ -21,7 +21,7 @@ symfony console router:match /api/songs/11 --method=POST
 ```
 
 # Controller
-```
+```php
     #[Route('/api/songs/{id<\d+>}', name: 'api_songs_get_one', methods: ['GET'])]
     public function getSong(int $id, LoggerInterface $logger): Response
     {
