@@ -7,7 +7,7 @@ composer require symfony/debuger
 composer require symfony/asset
 ```
 
-# debugger
+# Debugger
 
 ```
 dd($tracks);
@@ -18,3 +18,32 @@ dump($tracks);
 
 symfony console debug:router
 symfony console router:match /api/songs/11 --method=POST
+
+# Controller
+```
+    #[Route('/api/songs/{id<\d+>}', name: 'api_songs_get_one', methods: ['GET'])]
+    public function getSong(int $id, LoggerInterface $logger): Response
+    {
+        $song = [
+            'id' => $id,
+            'name' => 'Waterfalls',
+            'url' => 'https://symfonycasts.s3.amazonaws.com/sample.mp3',
+        ];
+
+        $logger->info('Returning API response for song {song}', [
+            'song' => $id,
+        ]);
+
+        return $this->json($song);
+    }
+----------------
+    #[Route('/browse/{genre}', name: 'app_browse')]
+    public function browse($genre = null): Response
+    {
+        $genre = $genre ? u($genre)->title() : null;
+        return $this->render('vinyl/browse.html.twig', [
+            'genre' => $genre,
+        ]);
+    }
+```
+
