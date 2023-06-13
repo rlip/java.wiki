@@ -72,7 +72,23 @@ yarn add @fortawesome/fontawesome-free --dev
   @import '~bootstrap';
   @import '~@fortawesome/fontawesome-free/css/all.css';
   @import '~@fontsource/roboto-condensed';
+```
 
+# Cache
+```php
+
+
+#[Route('/browse/{slug}', name: 'app_browse')]
+--
+public function browse(HttpClientInterface $httpClient, CacheInterface $cache, string $slug = null): Response
+{
+
+  $mixes = $cache->get('mixes_data', function(CacheItemInterface $cacheItem) use ($httpClient) {
+    $cacheItem->expiresAfter(5);
+    $response = $httpClient->request('GET', 'https://raw.githubusercontent.com/SymfonyCasts/vinyl-mixes/main/mixes.json');
+   
+    return $response->toArray();
+  });
 
 
 ```
