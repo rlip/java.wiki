@@ -3,8 +3,9 @@
 ```
 symfony new licenseserv //create project
 composer require symfony/twig-pack //teplates
-composer require symfony/debuger
+composer require symfony/debugger
 composer require symfony/asset
+composer require symfony/http-client
 ```
 
 # Komendy i debugowanie
