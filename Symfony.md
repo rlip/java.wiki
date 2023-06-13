@@ -52,3 +52,8 @@ class VinylController extends AbstractController
     }
 ```
 
+# Webpack
+```
+composer require encore
+npm install
+```
