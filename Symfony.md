@@ -52,8 +52,20 @@ class VinylController extends AbstractController
     }
 ```
 
-# Webpack
+# Webpack & Bootstrap
 ```
 composer require encore
-npm install
+yarn install
+
+yarn add bootstrap --dev  
+yarn add @fontsource/roboto-condensed --dev
+yarn add @fortawesome/fontawesome-free --dev
+
+// do assets/styles/app.css
+  @import '~bootstrap';
+  @import '~@fortawesome/fontawesome-free/css/all.css';
+  @import '~@fontsource/roboto-condensed';
+
+
+
 ```
