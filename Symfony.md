@@ -18,6 +18,8 @@ dump($tracks);
 
 symfony console debug:router
 symfony console router:match /api/songs/11 --method=POST
+
+//lista serwisów
 symfony console debug:autowiring
 ```
 Zawsze można wejść na `domena\_profiler` żeby zobaczyć profiler
