@@ -27,6 +27,8 @@ symfony console debug:autowiring
 symfony console debug:twig
 // nazwy parametrów konfiguracyjnych w yml
 php bin/console debug:config twig
+// przykładowa konfiguracja
+php bin/console config:dump twig
 
 ```
 Zawsze można wejść na `domena\_profiler` żeby zobaczyć profiler
