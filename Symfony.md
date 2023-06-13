@@ -101,3 +101,13 @@ public function browse(HttpClientInterface $httpClient, CacheInterface $cache, s
 php bin/console cache:pool:clear cache.app
 php bin/console cache:pool:list
 ```
+
+# MakerBundle
+
+```
+composer require --dev symfony/maker-bundle
+
+php bin/console list make
+php bin/console make:controller --help
+
+```
