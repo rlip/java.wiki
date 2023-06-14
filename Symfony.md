@@ -114,5 +114,6 @@ php bin/console make:controller --help
 
 # Doctrine
 ```
- symfony console make:entity
+symfony console make:entity
+symfony console doctrine:migration:migrate
 ```
