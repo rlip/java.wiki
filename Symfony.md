@@ -120,7 +120,7 @@ symfony console doctrine:migration:migrate prev
 symfony console doctrine:migration:migrate status
 ```
 ### fixtures
-```
+```php
 composer require --dev orm-fixtures
 symfony console doctrine:fixtures:load
 
@@ -137,7 +137,7 @@ composer require sensio/framework-extra-bundle
 ```
 Dodaje rózne mapowiania:
 https://symfony.com/bundles/SensioFrameworkExtraBundle/current/annotations/converters.html
-```
+```php
     #[Route('/micro-post/{id}', name: 'app_micro_post_show')]
     public function show(MicroPost $microPost): Response
     {
