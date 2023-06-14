@@ -111,3 +111,8 @@ php bin/console list make
 php bin/console make:controller --help
 
 ```
+
+# Doctrine
+```
+ symfony console make:entity
+```
