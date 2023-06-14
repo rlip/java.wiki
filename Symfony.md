@@ -119,3 +119,14 @@ symfony console doctrine:migration:migrate
 symfony console doctrine:migration:migrate prev
 symfony console doctrine:migration:migrate status
 ```
+### fixtures
+```
+composer require --dev orm-fixtures
+symfony console doctrine:fixtures:load
+
+ $micropost1 = new MicroPost();
+ $micropost1->setTitle("Welcome to Poland");
+ $micropost1->setTest("Welcome to Poland");
+ $micropost1->setCreated(new \DateTime());
+ $manager->persist($micropost1);
+ $manager->flush();
