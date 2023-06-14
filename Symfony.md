@@ -130,3 +130,15 @@ symfony console doctrine:fixtures:load
  $micropost1->setCreated(new \DateTime());
  $manager->persist($micropost1);
  $manager->flush();
+```
+### SensioFrameworkExtraBundle
+```
+composer require sensio/framework-extra-bundle
+```
+Dodaje rózne mapowiania:
+https://symfony.com/bundles/SensioFrameworkExtraBundle/current/annotations/converters.html
+```
+    #[Route('/micro-post/{id}', name: 'app_micro_post_show')]
+    public function show(MicroPost $microPost): Response
+    {
+```
