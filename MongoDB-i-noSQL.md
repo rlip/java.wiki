@@ -176,6 +176,15 @@ db.users.drop() // usuwa kolekcję i wszystkie dane
 db.dropDatabase()
 ```
 
+### findAndModify
+//znajduje i modyfikuje - dzieki temu nie zieni się wartość pamiędzy odczytem a zapisem
+```javascript
+db.counters.findAndModify({query: {counterName: "userIdCounter"}, update: {$inc: {"value": 1}}, new: true})
+//większa pole value o 1, których counterName = userIdCounter. Flaga new oznacza czy ma zostać zwrócona poprzenia wartość, czy nowa
+
+
+```
+
 ### Typy
 string(utf-8)
 timestamp,
