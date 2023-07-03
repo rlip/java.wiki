@@ -115,11 +115,8 @@ db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}], {ordere
 // wtimeout: 200 - po ilu m.sek. ma odrzucić zapis jeśli się od tego czasu nie zapisze 
 db.FavouriteSnack.insertOne({snack: "popcorn"}, {writeConcern: {w: 1, j: false, wtimeout:200}})
 
-//import
-//drop - kasuje, bez tego dodaje
-mongoimport tv-shows.json -d movieData -c movies --jsonArray --drop
 ```
-### Update, Replace
+### Update, Replace, Unset, Rename
 ```javascript
 
 db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) // podnieni wymienione, resztę zostawi
@@ -138,7 +135,7 @@ db.users.updateOne({_id: ObjectId("604225a2f1fe58168f5ff260")}, {$mul: {age: 2}}
 
 //usuwa pole isSporty - wartość w polu dowolna
 db.users.updateMany({}, {$unset:{ isSporty: ""} })
-//zmiana nazwę pola
+//zmiana nazwę (nie wartość) pola
 db.users.updateMany({}, {$rename:{ age: "totalAge"} })
 
 //insert (jeśli nie istniueje) or update - trzeba ustawić upsert:true
@@ -177,13 +174,15 @@ db.dropDatabase()
 ```
 
 ### findAndModify
-//znajduje i modyfikuje - dzieki temu nie zieni się wartość pamiędzy odczytem a zapisem
+znajduje i modyfikuje - dzieki temu nie zieni się wartość pamiędzy odczytem a zapisem
 ```javascript
 db.counters.findAndModify({query: {counterName: "userIdCounter"}, update: {$inc: {"value": 1}}, new: true})
 //większa pole value o 1, których counterName = userIdCounter. Flaga new oznacza czy ma zostać zwrócona poprzenia wartość, czy nowa
-
-
 ```
+
+//import
+//drop - kasuje, bez tego dodaje
+mongoimport tv-shows.json -d movieData -c movies --jsonArray --drop
 
 ### Typy
 string(utf-8)
