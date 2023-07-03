@@ -71,14 +71,17 @@ db.movies.find({$or:[{"rating.average": {$lt: 5 }}, {"rating.average": {$gt: 9.3
 db.movies.find({"rating.average": {$gt: 9}, genres: "Drama"}).count() 
 db.movies.find({"runtime": {$not: {$eq: 60 }}}).count()  //można też $neq
 
-//exists & type & regex & expr
+//exists & type & regex 
 db.users.find({age: {$exists: true}}) //mające pole age (false nie ma)
 db.users.find({age: {$exists: true, $ne: null}}) //bez nuli
 db.users.find({age: {$type: "number"}})
-db.movies.find({summary: {$regex: /musical/}}).count() // index wydajniejszy
-db.sales.find({$expr: {$gt:["$voulume", "$target"]}}) // related query, pole voulume > target
+db.movies.find({summary: {$regex: /musical/}}).count() // index wydajniejszy, wydajniej jest użyć znaku początku frazy ^
 db.foo.find({$expr: {$gt: [{$sum: ["$field1", "$field2"]}, 50)}})
 db.products2.find({$expr: {$gt: [{$multiply: ["$price", "$qty"]}, 500] }}) // produkty których price*qty > 500
+db.sales.find({$expr: {$gt:["$voulume", "$target"]}}) // related query, pole voulume > target
+
+// where (mało wydajna)
+db.foo.find({$where: function(){return this.field1 + this.field2 > 50}})
 
 //pokaż takie, które mają (if volume jest większe od 190 to odejmniej
 // od volume 20, else volume) większe od target
@@ -95,6 +98,7 @@ db.movies.find({genres: {$all: ["Drama", "Horror"]}}) //co ma w sobie, bez wzgl�
 db.users.find({$and:[{"hobbies.title": "Sports"}, {"hobbies.frequency": {$gt: 3 }}]}).pretty()
 //tak znajdzie osoby, które mają hobby z tytle Sports i frequency > 3
 db.users.find({hobbies: {$elemMatch: {title: "Sports", frequency: {$gte: 3}}}}).pretty()
+db.products.find({}, {warehouses : {$elemMatch: {qty : {$lt : 10}}}})
 ```
 
 ### Create
