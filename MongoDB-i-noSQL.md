@@ -344,3 +344,11 @@ db.createCollection("posts", {
 ![schemaVallidation](https://raw.githubusercontent.com/rlip/java/master/images/schemaVallidation.png)
 
 
+# NoSQL
+
+### bazy kolumnowe np. cassandra
+
+Tabla jest odwrócona o 90 stopni - dzięki temu zrobienie jakieś avg na tabeli co ma dużo rekordów wymaga tylko 1 przeszukiwania dysku i 1 odczytu. Minus jest przy zapisie i odczycie - wtedy jest więcej przeszukań i odczytów/zapisów
+
+
+
