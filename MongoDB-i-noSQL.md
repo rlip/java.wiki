@@ -78,6 +78,7 @@ db.users.find({age: {$type: "number"}})
 db.movies.find({summary: {$regex: /musical/}}).count() // index wydajniejszy
 db.sales.find({$expr: {$gt:["$voulume", "$target"]}}) // related query, pole voulume > target
 db.foo.find({$expr: {$gt: [{$sum: ["$field1", "$field2"]}, 50)}})
+db.products2.find({$expr: {$gt: [{$multiply: ["$price", "$qty"]}, 500] }}) // produkty których price*qty > 500
 
 //pokaż takie, które mają (if volume jest większe od 190 to odejmniej
 // od volume 20, else volume) większe od target
