@@ -116,7 +116,7 @@ db.FavouriteSnack.insertMany([{snack: "popcorn"}, {snack: "chocolate"}], {ordere
 db.FavouriteSnack.insertOne({snack: "popcorn"}, {writeConcern: {w: 1, j: false, wtimeout:200}})
 
 ```
-### Update, Replace, Unset, Rename
+### Update, Replace, Unset, Rename, dodanie do tablicy
 ```javascript
 
 db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) // podnieni wymienione, resztę zostawi
@@ -153,10 +153,10 @@ db.users.updateMany({totalAge: {$gte: 30}}, {$inc: {"hobbies.$[].frequency": -1}
 db.users.updateMany({"hobbies.frequency": {$gt: 2}}, {$set: {"hobbies.$[el].goodFrequency": true}}, {arrayFilters: [{"el.frequency": {$gt:2}}]})
 
 //dodanie do tablicy nowych elementów, dodatkowo je stortuje po frequency malejąco - push
-//można zamist $push dać $addToSet, to nie pozwoli na duplikaty
+//można zamist $push dać $addToSet, to nie pozwoli na duplikaty, wielkość liter ma znaczenie, $each - dodaje więcej wartości na raz
 db.users.updateMany({name: "Anna"}, {$push: {hobbies: {$each: [{title: "Good Wine2", frequency: 5}, {title: "Hiking3", frequency:4}], $sort: {frequency: -1}}}})
 
-//usuwa określony element z array - pull
+//usuwa określony element z array - pull - podaje warunek, może użyć pullAll - wtedy podaje się w tablicy Wartości do usunięcia
 db.users.updateMany({name: "Anna"}, {$pull: {hobbies: {title: "Hiking3"}}})
 
 //usuwa pierwszy element z array (z 1 - uwuwa pierwszy) - pop
