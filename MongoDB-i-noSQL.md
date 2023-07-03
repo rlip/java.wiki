@@ -76,7 +76,8 @@ db.users.find({age: {$exists: true}}) //mające pole age (false nie ma)
 db.users.find({age: {$exists: true, $ne: null}}) //bez nuli
 db.users.find({age: {$type: "number"}})
 db.movies.find({summary: {$regex: /musical/}}).count() // index wydajniejszy
-db.sales.find({$expr: {$gt:["$voulume", "$target"]}}) // related query
+db.sales.find({$expr: {$gt:["$voulume", "$target"]}}) // related query, pole voulume > target
+db.foo.find({$expr: {$gt: [{$sum: ["$field1", "$field2"]}, 50)}})
 
 //pokaż takie, które mają (if volume jest większe od 190 to odejmniej
 // od volume 20, else volume) większe od target
