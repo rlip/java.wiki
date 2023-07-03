@@ -29,7 +29,8 @@ show collections // lista kolekcji
 db.companies.drop() // usuwa baze companies
 db.stats() // statystki
 
-mongod --help //można m.in. zmienić path do danych i loga
+mongod --help //można m.in. zmienić path do danych i loga, za pomocą eval można wykonać jakis js lub coś zwrócić
+
 ```
 ### Find
 ```javascript
