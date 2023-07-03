@@ -170,7 +170,14 @@ db.dropDatabase()
 ```
 
 ### Typy
-liczba - domyślnie float
+string(utf-8)
+timestamp,
+object
+array
+null
+(inne)
+
+
 ```javascript
 
 db.numbers.insertOne({a: NumberInt(1)})
