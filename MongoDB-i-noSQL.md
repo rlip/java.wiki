@@ -10,6 +10,15 @@
 - [Tranzakcje](#tranzakcje)
 - [Schema Validation](#schema-validation)
 
+# Mongo
+wady:
+problemy z tranzakcjami + shardning
+ograniczenie joiny
+duże powtarzanie danych
+duże zapotrzebowanie na ram (podbiera ram, dopóki jest dostępne), na poziome infrastruktury trzeba ograniczyć
+maksymalny rozmiar 16 MB
+
+
 https://docs.mongodb.com/manual/reference/operator/query-comparison/
 ```javascript
 
