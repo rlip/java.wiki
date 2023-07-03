@@ -120,6 +120,7 @@ db.FavouriteSnack.updateOne({snack: "chocolate"},{$set: {snack: "cupcake"}}) // 
 db.FavouriteSnack.updateMany({preptime: "45m"},{$set: {preptime: "50m"}}) // jw
 db.flightData.update({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}); //to zamienia całość!
 db.flightData.replace({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}) // też zamienia
+db.flightData.replaceFirst({_id: ObjectId("6040dac6cb6f9b25d3d1c66e")}, {delayed: false}) // zamienia pierwszy
 
 //inclementuje age o 2 (minus deklementuje), do tego ustawia isSporty
 db.users.updateOne({_id: ObjectId("604225a2f1fe58168f5ff260")}, {$inc: {age: 2}, $set: {isSporty: true}}})
@@ -162,10 +163,10 @@ db.users.updateMany({name: "Anna"}, {$pop: {hobbies: -1}})
 
 ### Delete
 ```javascript
-db.FavouriteSnack.deleteOne({snack: "popcorn"})
+db.FavouriteSnack.deleteOne({snack: "popcorn"}) //usuwa 1 losowo spełniający warunek
 db.FavouriteSnack.deleteMany({})
 
-db.users.drop() // usuwa kolekcję
+db.users.drop() // usuwa kolekcję i wszystkie dane
 db.dropDatabase()
 ```
 
@@ -365,9 +366,11 @@ Obie techniki można łączyć
 
 #### Replica set
 Proces posiadania tych samych danych na kilku serwerach i synchronizacji. Mamy serwer primary i serwery secondary.
+rs.
 
 #### Sharding
 Rozdzielenie danych na kilka serwerów (shard). Jest Query router - wie gdzie są dane
+sh.
 
 # NoSQL
 
