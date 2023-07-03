@@ -343,6 +343,14 @@ db.createCollection("posts", {
 ```
 ![schemaVallidation](https://raw.githubusercontent.com/rlip/java/master/images/schemaVallidation.png)
 
+### Skalowanie
+Obie techniki można łączyć
+
+#### Replica set
+Proces posiadania tych samych danych na kilku serwerach i synchronizacji. Mamy serwer primary i serwery secondary.
+
+#### Sharding
+Rozdzielenie danych na kilka serwerów (shard). Jest Query router - wie gdzie są dane
 
 # NoSQL
 
