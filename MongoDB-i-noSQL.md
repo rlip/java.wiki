@@ -40,7 +40,7 @@ db.passengers.find().pretty()  // j.w. z formatowaniem
 db.passengers.find().count()  // liczba
 db.passengers.find().toArray() // wszystko jako array
 db.passengers.find().forEach(data => {printjson(data.age)})
-db.passengers.findOne({"name" : "Scott Tolib"}).hobbies
+db.passengers.findOne({"name" : "Scott Tolib"}).hobbies //pierwszy losowy znaleziony, spełniający warunek
 db.flightData.find({"status.description": "on-time"})
 
 //sortowanie 1 - asc, -1 - desc
