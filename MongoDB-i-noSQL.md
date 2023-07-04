@@ -95,6 +95,7 @@ db.movies.find({genres: {$all: ["Drama", "Horror"]}}) //co ma w sobie, bez wzgl�
 //elemMatch
 //to znajdzie userów którzy mają min. 1 hobby.title sports, i w min. jednym
 //hobby  frequency > 3, ale nie koniecznie tym samym hobby
+// and trzeba użyć, gdy mamy te same parametry, dla różnych nie trzeba używać and
 db.users.find({$and:[{"hobbies.title": "Sports"}, {"hobbies.frequency": {$gt: 3 }}]}).pretty()
 //tak znajdzie osoby, które mają hobby z tytle Sports i frequency > 3
 db.users.find({hobbies: {$elemMatch: {title: "Sports", frequency: {$gte: 3}}}}).pretty()
@@ -284,6 +285,7 @@ db.contacts.createIndex({"dob.age": 1, gender: 1}) // index na parę
 db.contacts.createIndex({"email": 1}, {unique: true}) // unikalny
 db.indexTest.createIndex({"job.$**" : 1}) // indeksuje z wildcardem - tworzy osobne indeksy dla każdego z pól wewnątrz job
 db.indexTest.createIndex({"$**" : 1}) // pojedyńcze indexy na wszystko
+
 
 db.contacts.explain().find({"dob.age": 35}).sort({gender: 1}
 db.contacts.explain("allPlanExecution").. // szczegóły dla wszystkich planów
