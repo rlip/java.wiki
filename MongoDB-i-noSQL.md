@@ -284,7 +284,7 @@ db.contacts.createIndex({"dob.age": 1}) // tworzy index, 1 - rosnąco, -1 - male
 db.contacts.createIndex({"dob.age": 1, gender: 1}) // index na parę
 db.contacts.createIndex({"email": 1}, {unique: true}) // unikalny
 db.indexTest.createIndex({"job.$**" : 1}) // indeksuje z wildcardem - tworzy osobne indeksy dla każdego z pól wewnątrz job
-db.indexTest.createIndex({"$**" : 1}) // pojedyńcze indexy na wszystko
+db.indexTest.createIndex({"$**" : 1}) // pojedyńcze indexy na wszystko, można dodać wyjątki - czyli oprócz jakich pól
 
 
 db.contacts.explain().find({"dob.age": 35}).sort({gender: 1}
@@ -317,7 +317,28 @@ db.products.find({$text: {$search: "awesome book"}, {score: {$meta: "textScore"}
 db.products.createIndex({title: "test", description: "text"},
  {default_language: "german", weights: {title: 1, description: 10}})
 
+//statysyki indexów - od ostatniego restartu
+db.indexTest.aggregate( [ { $indexStats: { } } ] )
+// zwraca indexy które nie były użyte - od ostatniego restartu
+db.indexTest.aggregate([{$indexStats: {}}, {$match : {"accesses.ops" : 0}}])
+
 ```
+### Cache
+mongo dodaje do cache jaki index ma być użyty, 
+możemy dadać tam swoje ustawienie, ale skasuje się to po restarcie bazy
+```
+db.indexTest.aggregate([{$planCacheStats : {}}])
+db.indexTest.getPlanCache().clear()
+db.runCommand(
+    {
+        planCacheSetFilter: "indexTest",
+        query: {a:10},
+        indexes: [{a:1}]
+    }
+)
+```
+
+
 ### Wykonywanie js
 ```javascript
 mongo creditrating.js
@@ -398,6 +419,9 @@ rs.
 #### Sharding
 Rozdzielenie danych na kilka serwerów (shard). Jest Query router - wie gdzie są dane
 sh.
+
+### GridFS
+Służy do przechowywania plików w mongoDB, raczej dla małych rozwiązań. Są one dzielone na 256kB
 
 # NoSQL
 
