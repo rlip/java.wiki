@@ -148,9 +148,12 @@ db.users.updateMany({hobbies: {$elemMatch: {title: "Sports", frequency: {$gte: 3
 //zminiejsza frequency dla każdego elementu w array dla totalAge >= 30
 db.users.updateMany({totalAge: {$gte: 30}}, {$inc: {"hobbies.$[].frequency": -1}})
 
-//dodanie arrayFileer, żeby dodać warunek, który będzie dodawać goodFrequency do
+//dodanie arrayFilter, żeby dodać warunek, który będzie dodawać goodFrequency do
 //pozycji w tablicy, które go spełniają
 db.users.updateMany({"hobbies.frequency": {$gt: 2}}, {$set: {"hobbies.$[el].goodFrequency": true}}, {arrayFilters: [{"el.frequency": {$gt:2}}]})
+
+//do tabicy obiektów addresses dodaje pole country=PL, obiekt ten musi spełniać spełnia warunek że jego city = Warszawa, 
+db.users.update({}, {$set: {"addresses.$[elm].country": "PL"}}, {arrayFilters: [{"elm.city": "Warszawa"}]})
 
 //dodanie do tablicy nowych elementów, dodatkowo je stortuje po frequency malejąco - push
 //można zamist $push dać $addToSet, to nie pozwoli na duplikaty, wielkość liter ma znaczenie, $each - dodaje więcej wartości na raz
