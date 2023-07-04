@@ -271,12 +271,20 @@ index na parę przyspiesza też wyszukiwanie na 1 element, na 2 już nie
 index przyspiesza i zmiejsza zużycie pamięciu przy sotrowaniu
 jak mamy index na name, i zwracamy bez id, to pobranie samego name jest bardzo szybkie
 możemy też dodawać indexy na array, można tworzyć je w tle
+Można dać hinta, ale nie zawsze pomaga .hint(nazwa_indexu_lub_cały_index)
 ```javascript
+db.indexTest.stats()
 db.contacts.getIndexes()
 db.contacts.explain("executionStats").find({"dob.age": {$gt:60}}) //spraw. wydajności
+// .totalDocsExaminated - liczba przeszukiwanych elementów
+//executionsStages.saveState - licczba wstrzymań
+//executionsStages.restoreState - liczba wznowień
 db.contacts.createIndex({"dob.age": 1}) // tworzy index, 1 - rosnąco, -1 - malejąco
 db.contacts.createIndex({"dob.age": 1, gender: 1}) // index na parę
 db.contacts.createIndex({"email": 1}, {unique: true}) // unikalny
+db.indexTest.createIndex({"job.$**" : 1}) // indeksuje z wildcardem - tworzy osobne indeksy dla każdego z pól wewnątrz job
+db.indexTest.createIndex({"$**" : 1}) // pojedyńcze indexy na wszystko
+
 db.contacts.explain().find({"dob.age": 35}).sort({gender: 1}
 db.contacts.explain("allPlanExecution").. // szczegóły dla wszystkich planów
 db.rating.createIndex({age: 1), backgroud: true}) // bez blokowania cokelkcji
