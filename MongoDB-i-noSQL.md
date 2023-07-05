@@ -365,18 +365,34 @@ session.commitTransaction();
 ```
 
 ### Schema Validation
-
+Mamy 3 poziomy walidacji: off - wyłączona, strict - domyślnia - każdy insert i update, moderate - stare - mogą nie spełniać warunku, a nowe, lub te dlaa których było poprawnie już nie
+Mamy 2 akcje dla dokumentów niespełniających: error - dokument nie zostanie zapisany, warn - zostanie zapisany, ale jest ostrzerzenie.
+W starej konsoli jest wyjaśnienie czego dotyczy błąd, a w nowej jest tylko info, że jest błędne 
 ```json
-db.runCommand({   //zmina walidacji
+//zmina walidacji istniejącej kolekcji
+db.runCommand({   
   collMod: 'posts',
   validator: { (jak niżej) },
   validationAction: 'warn'  // będzie ostrzerzenie a nie błąd przy dodawaniu
 })
 
-// Dodanie walidacji
+// Dodanie walidacji do kolekcji
+
+db.createCollection("products3", {
+    validator: {
+    $and: [
+        { name: { $type: "string"}},
+        { price: { $gt: 10 }}, 
+        { price: { $type: "numeric" }}, 
+    ]
+}
+});
+
+//albo
+
 db.createCollection("posts", {
     validator: {
-        $jsonSchema: {
+        $jsonSchema: { //tu może być np. $and
             bsonType: "object",
             required: ["title", "comments"],
             properties: {
@@ -421,7 +437,15 @@ Rozdzielenie danych na kilka serwerów (shard). Jest Query router - wie gdzie s�
 sh.
 
 ### GridFS
-Służy do przechowywania plików w mongoDB, raczej dla małych rozwiązań. Są one dzielone na 256kB
+Służy do przechowywania plików w mongoDB, raczej dla małych rozwiązań. Są one dzielone na 256kB.
+```
+ściągnąć mongodb-database-tools-ubuntu2004-x86_64-100.6 
+
+mongofiles put <nazwa_pliku>   //dodanie pliku
+db.fs.files.find()  // tu jest plik, dodają się 2 kolekcje fs.files i fs.chunks do aktualnej bazy danych
+mongofiles get <nazwa_pliku> --local <nowa_nazwa_pliku>  // tak można pobrać
+mongofiles find 
+```
 
 # NoSQL
 
