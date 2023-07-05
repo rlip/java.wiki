@@ -357,7 +357,7 @@ db.createView(
 )
 ```
 ### mapReduce
-raczej zaleca się agregacje, choć można użyć do dużych agregacji
+depricated, raczej zaleca się agregacje, choć można użyć do dużych agregacji
 ```javascript
 var map = function(){
     emit(this.original_language, 1)
