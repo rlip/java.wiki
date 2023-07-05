@@ -356,7 +356,28 @@ db.createView(
 ]   
 )
 ```
+### mapReduce
+```javascript
+var map = function(){
+    emit(this.original_language, 1)
+}
+//en : [1,1,1,1,1,1,1,1,1..........]
+//fr : [1,1,1,1,1,1,1,1,1..........]
+var reduce = function(key, values){
+    var multi = 1
+    if(key = 'fr'){
+        multi = 4
+    }
+    return Array.sum(values) * multi
+}
 
+db.movies.mapReduce(
+map,
+reduce,
+{
+  out : {inline : 1}  
+})
+```
 
 ### Indexy
 zapytanie, które zwraca większość wyników kolekcji, jest z indexem wolniejsze niż bez,
