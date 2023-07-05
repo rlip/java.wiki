@@ -609,6 +609,15 @@ db.fs.files.find()  // tu jest plik, dodają się 2 kolekcje fs.files i fs.chunk
 mongofiles get <nazwa_pliku> --local <nowa_nazwa_pliku>  // tak można pobrać
 mongofiles find 
 ```
+### Monitoring
+można użyć mongostats z `mongodb-database-tools`
+```
+db.aggregate([  //na bazie admin
+{$currentOp : {}},
+{$sort : {microsecs_running : -1}}
+])
+```
+
 
 # NoSQL
 
