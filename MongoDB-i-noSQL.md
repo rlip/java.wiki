@@ -216,8 +216,8 @@ $match = WHERE
 $group = GROUP BY
 $match = HAVING
 $project = SELECT
-$addFields = ~Select
-$sort = ORDER BY
+$addFields = porzuca jakieś pola
+$sort = ORDER BY  np. `{$sort : {liczbFilmow : -1}}`
 $limit = LIMIT
 $sum = SUM
 $count = COUNT
@@ -228,11 +228,27 @@ $sample - próbka losowych danych
 ```javascript
 { $unwind: "hobbies" }, // wypłaszcza tablicę - daje każdy element - kopiując resztę
 // $push - dodaje elementy do array, addToSet - dodaje tylko unikalne
+
 { $group: { _id: { age: "$age" }, allHobbies: { $push: "$hobbies" } } }
+//średni czas dla każfego z języków
+db.movies.aggregate(
+[
+    {$group :
+        {
+                _id : "$original_language",
+                średniaDługośćFilmu : {$avg : "$runtime"}
+//liczbaFilmów: {$count: 1} //albo $sum: 1 w starszej wersji
+        }
+    }
+])
+
+
 // $slice - wycina z array,
  { $project: { _id: 0, examScore: { $slice: ["$examScores", 2, 1] } } }
+
 //filter - ogranicza
 scores: { $filter: { input: '$examScores', as: 'sc', cond: { $gt: ["$$sc.score", 60] } } }
+
 // bucket - grupuje w podanych zakresach
 // jest też sort, skip i limit
 // $out - mozna zapisac od razu w nowej kolekcji
@@ -242,6 +258,33 @@ db.persons.aggregate([
     { $group: { _id: { state: "$location.state" }, totalPersons: { $sum: 1 } } },
     { $sort: { totalPersons: -1 } }
 ]).pretty();
+
+//wyświetla tytuł i pierwszy element z tablicy genres
+db.movies.aggregate([
+{ $match: {directed_by: "George Lucas"}},
+{ $project: {title: "$title", main : {$arrayElemAt : ["$genres", 0]}}} 
+]
+, {explain: true} // z tą linijką plan zapytania
+
+)
+//sredni zysk per reżyser plus sortowanie i limit
+db.movies.aggregate(
+[
+    {$project : {directed_by : 1, zysk : {$subtract : ["$revenue.Amount","$budget.Amount"]}, revenue : 1, budget : 1}},
+//tym rozbijemy tablicę reżyserów i będzie osobna kopia całości dla każdej pozycji w tabeli
+{$unwind: "$directed_by"}, 
+    {$group :
+        {
+            _id : "$directed_by",
+            średniZysk : {$avg : "$zysk"}
+        }
+    },
+    {$sort : {średniZysk : -1}},
+    {$limit: 5}
+])
+
+
+
 // konwersje - działają od wersji 4
 db.persons.aggregate([
     {
