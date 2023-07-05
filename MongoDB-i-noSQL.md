@@ -342,6 +342,18 @@ db.movies.aggregate(
 
 ```
 ![lookup](https://raw.githubusercontent.com/rlip/java/master/images/lookUp.png)
+#### widoki
+```javascript
+db.createView(
+"unikalneGatunki",    
+"movies",
+[
+    {$unwind : "$genres"},
+    {$group : {_id : "$genres"}}
+]   
+)
+```
+
 
 ### Indexy
 zapytanie, które zwraca większość wyników kolekcji, jest z indexem wolniejsze niż bez,
