@@ -377,6 +377,55 @@ reduce,
 {
   out : {inline : 1}  
 })
+
+//--------------------
+// Policzyć sumę przychodu per gatunek filmowy
+var map = function(){
+    var me = this;
+    this.genres.forEach(function(genre){
+	emit(genre, me.revenue.Amount)
+})
+}
+
+var reduce = function(key, values){
+    return Array.sum(values)
+}
+
+db.movies.mapReduce(
+map,
+reduce,
+{
+  out : {inline : 1}  
+})
+```
+można też użyć finalize
+```javascript
+var map = function(){
+    var self = this;
+    this.genres.forEach(function(genre){
+        emit(genre, { przychod: self.revenue.Amount, count : 1})
+    })
+}
+var reduce = function(key, values){
+    var sumaPrzychodu = 0;
+    var sumaCount = 0
+    values.forEach( x=> {
+      sumaPrzychodu = sumaPrzychodu + x.przychod,
+      sumaCount = sumaCount + x.count  
+    })
+    
+    return { przychod: sumaPrzychodu, count : sumaCount}
+}
+var finalizer = function(key,reducedValue){
+    return reducedValue.przychod / reducedValue.count
+}
+db.movies.mapReduce(
+map,
+reduce,
+{
+  finalize : finalizer,
+  out : {inline : 1}  
+})
 ```
 
 ### Indexy
