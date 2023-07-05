@@ -342,7 +342,10 @@ db.movies.aggregate(
 
 ```
 ![lookup](https://raw.githubusercontent.com/rlip/java/master/images/lookUp.png)
+
 #### widoki
+`db.getCollectionInfos({type : "view"})` tak można je znaleźć. W pipeline można podejrzewć jak został stworzony.
+
 ```javascript
 db.createView(
 "unikalneGatunki",    
