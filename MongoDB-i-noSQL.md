@@ -224,13 +224,14 @@ $count = COUNT
 $unwind - rozbijanie tablic
 $facet - podagregacje
 $sample - próbka losowych danych
+$lookup - left outer join
 
 ```javascript
 { $unwind: "hobbies" }, // wypłaszcza tablicę - daje każdy element - kopiując resztę
 // $push - dodaje elementy do array, addToSet - dodaje tylko unikalne
 
 { $group: { _id: { age: "$age" }, allHobbies: { $push: "$hobbies" } } }
-//średni czas dla każfego z języków
+//średni czas dla każdego z języków
 db.movies.aggregate(
 [
     {$group :
@@ -282,8 +283,16 @@ db.movies.aggregate(
     {$sort : {średniZysk : -1}},
     {$limit: 5}
 ])
-
-
+// dwie agregacje w 1 zapytaniu
+db.movies.aggregate(
+[
+{$facet : 
+    {
+       unikalneJęzyki : [{$group : {_id : "$original_language"}}],
+       unikalneGatunki :  [{$unwind : "$genres"},{$group : {_id : "$genres"}}]
+    }
+}
+])
 
 // konwersje - działają od wersji 4
 db.persons.aggregate([
@@ -317,6 +326,18 @@ db.persons.aggregate([
       }
     }
   ]).pretty();
+
+//Lista unikalnych gatunków posortowanych malejąco po ilości filmów w każdym gatunku
+db.movies.aggregate(
+[
+    {$unwind : "$genres"},
+    {$group : {
+            _id : "$genres",
+            liczbaFilmow : {$sum : 1}
+        }},
+    {$sort : {liczbaFilmow : -1}}
+])
+// Lista występów aktorów per gatunek filmowy posortowana malejąco
 
 
 ```
