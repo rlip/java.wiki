@@ -392,7 +392,7 @@ db.createCollection("products3", {
 
 db.createCollection("posts", {
     validator: {
-        $jsonSchema: { //tu może być np. $and
+        $jsonSchema: { 
             bsonType: "object",
             required: ["title", "comments"],
             properties: {
