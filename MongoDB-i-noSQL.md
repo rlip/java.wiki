@@ -212,6 +212,19 @@ do.persons.insertOne({age: NumberInt("29")}) //int32, zależy od języka, w js d
 ```
 
 ### Agregacje
+$match = WHERE
+$group = GROUP BY
+$match = HAVING
+$project = SELECT
+$addFields = ~Select
+$sort = ORDER BY
+$limit = LIMIT
+$sum = SUM
+$count = COUNT
+$unwind - rozbijanie tablic
+$facet - podagregacje
+$sample - próbka losowych danych
+
 ```javascript
 { $unwind: "hobbies" }, // wypłaszcza tablicę - daje każdy element - kopiując resztę
 // $push - dodaje elementy do array, addToSet - dodaje tylko unikalne
