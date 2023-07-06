@@ -28,6 +28,8 @@ use snacktime // przełączenie na baz snacktime
 show collections // lista kolekcji
 db.companies.drop() // usuwa baze companies
 db.stats() // statystki
+mongosh --port 27017 // połaczenie z konsola
+sudo systemctl stop mongodb// w ubuntu
 
 mongod --help //można m.in. zmienić path do danych i loga, za pomocą eval można wykonać jakis js lub coś zwrócić
 
@@ -595,6 +597,42 @@ Obie techniki można łączyć
 #### Replica set
 Proces posiadania tych samych danych na kilku serwerach i synchronizacji. Mamy serwer primary i serwery secondary.
 rs.
+* ustawiamy priorytet - w jakiej kolejności ma być wybierany primary server
+* jest arbiter - taki będzeł, który nie ma danych - więc może być słaby, mniejsze bezpieczeństwo
+* można ustawić, które serwery są liczone do kworum (większości) czyli mają vote, a które nie. Może być max 7 serwerów co mają vote. A 50 w całym replika secie.
+* węzeł hidden - można jak np., chcemy wydzielić jeden do jakiiś raportów, a żeby aplikacja tam n ie uderzała
+ 
+```
+// Wyłączyć działające mongod
+// Przygotować katalogi na dane:
+- db
+- db2
+- db3
+
+//Uruchimić 3 instancje mongod
+mongod --port 27017 --dbpath db --replSet rs1 --oplogSize 3
+mongod --port 27018 --dbpath db2 --replSet rs1 --oplogSize 3
+mongod --port 27019 --dbpath db3 --replSet rs1 --oplogSize 3
+mongosh --port 27017
+rs.initiate()
+rs.status()
+rs.config()
+rs.printReplicationInfo()
+rs.printSecondaryReplicationInfo()
+rs.add("localhost:27018")
+rs.add("localhost:27019")
+
+/// zmiana priority
+var cfg = rs.config()
+4. Zmienić priorytet na 10 dla serwer od indeksie 0
+
+cfg.members[0].priority = 10
+
+5. Wczytać konfiguracje ze zmiennej
+
+rs.reconfig(cfg)
+```
+
 
 #### Sharding
 Rozdzielenie danych na kilka serwerów (shard). Jest Query router - wie gdzie są dane
@@ -618,6 +656,10 @@ db.aggregate([  //na bazie admin
 {$sort : {microsecs_running : -1}}
 ])
 ```
+```
+db.oplog.rs.find({op : {$ne : "n"}}) // oplog bez pustej komendy do mognor robi co 10 sekund
+```
+
 #### Profilowanie
 db.system.profile ma domyślnie 1 mb, ale można to sobie zwiększyć
 ```
