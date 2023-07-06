@@ -635,8 +635,40 @@ rs.reconfig(cfg)
 
 
 #### Sharding
-Rozdzielenie danych na kilka serwerów (shard). Jest Query router - wie gdzie są dane
+Rozdzielenie danych na kilka serwerów (shard). Jest Query router - wie gdzie są dane. Można zrobić ręcznie, albo automatycznie.
 sh.
+```
+Uruchomić z flagą shardsvr
+mongod --port 27017 --dbpath db --replSet rs1 --oplogSize 3 --shardsvr
+mongod --port 27018 --dbpath db2 --replSet rs1 --oplogSize 3 --shardsvr
+mongod --port 27019 --dbpath db3 --replSet rs1 --oplogSize 3 --shardsvr
+
+------------------------------
+rs2:
+1. Stworzyć katalog na dane "rs2db"
+2. Uruchimić instancje rs2
+mongod --port 27027 --dbpath rs2db --replSet rs2 --oplogSize 3 --shardsvr
+3. Zainicjalizować repl set
+rs.initiate()
+
+------------------------------
+cfg:
+1. Stworzyć katalog na dane "cfgdb"
+2. Uruchimić instancje cfgrs
+mongod --port 27037 --dbpath cfgdb --replSet cfgrs --oplogSize 3 --configsvr
+3. Zainicjalizować repl set
+rs.initiate()
+------------------------------
+mongos
+
+mongos --port 27050 --configdb "cfgrs/localhost:27037"
+
+------------------------------
+Połączyć się z mongosem (QR):
+mongosh --port 27050
+sh.status()
+
+```
 
 ### GridFS
 Służy do przechowywania plików w mongoDB, raczej dla małych rozwiązań. Są one dzielone na 256kB.
