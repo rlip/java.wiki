@@ -591,10 +591,9 @@ db.createCollection("posts", {
 ```
 ![schemaVallidation](https://raw.githubusercontent.com/rlip/java/master/images/schemaVallidation.png)
 
-### Skalowanie
-Obie techniki można łączyć
 
-#### Replica set
+
+### Replica set
 Proces posiadania tych samych danych na kilku serwerach i synchronizacji. Mamy serwer primary i serwery secondary.
 rs.
 * ustawiamy priorytet - w jakiej kolejności ma być wybierany primary server
@@ -634,7 +633,7 @@ rs.reconfig(cfg)
 ```
 
 
-#### Sharding
+### Sharding
 Rozdzielenie danych na kilka serwerów (shard). Jest Query router - wie gdzie są dane. Można zrobić ręcznie, albo automatycznie.
 sh.
 ```
@@ -667,6 +666,9 @@ mongos --port 27050 --configdb "cfgrs/localhost:27037"
 Połączyć się z mongosem (QR):
 mongosh --port 27050
 sh.status()
+
+sh.shardCollection("test.indexTest",{a:1}) //shardowanie po polu a 
+sh.status() /// tu można zobaczyć wynik, trzeba poczekań aż balancing porozrzuca dane
 
 ```
 
