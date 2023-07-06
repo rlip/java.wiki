@@ -467,9 +467,10 @@ db.sessions.createIndex({jakaesPole: 1}, {expireAfterSeconds: 10})
 //text index - przydatny do szukania - rozdziela słowa, usuwa mało znaczne i przyspiesza szukanie
 // może być tylko jeden na kolekcję, ale może być na więcej niż 1 polu
 db.products.createIndex({description: "text"})
+db.movies.createIndex("$**" : "text"} // wildcard na wszystkiepola
 db.products.find({$text: {$search: "book"}})
 db.products.find({$text: {$search: "book -t-shirt"}}) //book, ale bez t-sirt
-db.products.find({$text: {$search: "\"awesome book\""}})
+db.products.find({$text: {$search: "\"awesome book\""}}, score: {$meta: "textScore"}).sort({ score: { $meta: "textScore" }})
 
 db.products.find({$text: {$search: "awesome book"}, {score: {$meta: "textScore"}}})
 .sort({score: {$meta: "textScore"}) //wyszukuje i daje punkty, jak bardzo się zgadza
@@ -617,7 +618,13 @@ db.aggregate([  //na bazie admin
 {$sort : {microsecs_running : -1}}
 ])
 ```
-
+#### Profilowanie
+db.system.profile ma domyślnie 1 mb, ale można to sobie zwiększyć
+```
+db.setProfilingLevel(2)
+db.system.profile.find()
+db.setProfilingLevel(0) // wyłaczenie
+```
 
 # NoSQL
 
