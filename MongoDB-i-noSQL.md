@@ -666,9 +666,15 @@ mongos --port 27050 --configdb "cfgrs/localhost:27037"
 Połączyć się z mongosem (QR):
 mongosh --port 27050
 sh.status()
+//dodajemy shardy
+sh.addShard("rs1/localhost:27017,localhost:27018,localhost:27019")
+sh.addShard("rs2/localhost:27027")
 
 sh.shardCollection("test.indexTest",{a:1}) //shardowanie po polu a 
 sh.status() /// tu można zobaczyć wynik, trzeba poczekań aż balancing porozrzuca dane
+
+-----
+sh.splitAt("test.indexTest", {a : 66})  // tak można ręczenie rodzielić dane
 
 ```
 
