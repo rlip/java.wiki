@@ -17,6 +17,8 @@ dump($tracks);
 {{ dump(tracks) }}
 {{ dump() }}
 
+
+//lista tras
 symfony console debug:router
 symfony console router:match /api/songs/11 --method=POST
 
@@ -29,6 +31,18 @@ symfony console debug:twig
 php bin/console debug:config twig
 // przykładowa konfiguracja
 php bin/console config:dump twig
+
+// maker bundle
+composer require --dev symfony/maker-bundle
+
+php bin/console list make
+php bin/console make:controller --help
+
+// konsola
+composer require --dev symfony/profiler-pack
+
+//taki helper do parametrów
+composer require sensio/framework-extra-bundle
 
 ```
 Zawsze można wejść na `domena\_profiler` żeby zobaczyć profiler
@@ -114,7 +128,12 @@ php bin/console make:controller --help
 
 # Doctrine
 ```
+composer require symfony/orm-pack
+
 symfony console make:entity
+symfony console make:migration
+symfony console make:migration:status
+
 symfony console doctrine:migration:migrate
 symfony console doctrine:migration:migrate prev
 symfony console doctrine:migration:migrate status
@@ -142,3 +161,4 @@ https://symfony.com/bundles/SensioFrameworkExtraBundle/current/annotations/conve
     public function show(MicroPost $microPost): Response
     {
 ```
+# docker 
