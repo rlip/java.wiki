@@ -161,4 +161,33 @@ https://symfony.com/bundles/SensioFrameworkExtraBundle/current/annotations/conve
     public function show(MicroPost $microPost): Response
     {
 ```
-# docker 
+
+### flash messages
+```php
+            $this->addFlash('success', 'Your micropost has been added');
+      
+
+        {% for message in app.flashes('success') %}
+            <div class="rounded-md p-2 border-green-300 bg-green-50 border dark:border-green-600 dark:bg-green-700 dark:text-white mb-4">{{ message }}</div>
+        {% endfor %}
+
+```
+
+# Styling
+tailindcss.com
+
+#Validacja
+```
+composer require symfony/validator
+
+// twig.yaml
+twig:
+    default_path: 
+    form_themes:
+        - 'form/fields.html.twig'
+
+// framework.yaml
+framework:
+    form:
+        legacy_error_messages: false
+```
