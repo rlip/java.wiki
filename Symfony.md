@@ -190,4 +190,9 @@ twig:
 framework:
     form:
         legacy_error_messages: false
+
+// w entity:
+use Symfony\Component\Validator\Constraints as Assert;
+
+
 ```
