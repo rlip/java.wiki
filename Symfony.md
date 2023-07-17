@@ -77,6 +77,62 @@ class VinylController extends AbstractController
     }
 ```
 
+# Forms
+```php
+    #[Route('/micro-post/add', name: 'app_micro_post_add', priority: 2)]
+    public function add(Request $request, MicroPostRepository $posts): Response
+    {
+// można zadeklarować formulary inline, ale zalecane jest zrobić to w osobnym pliku
+     //   $form = $this->createFormBuilder($post)
+     //       ->add('title')
+     //       ->add('text')
+     //      ->getForm();
+
+        $form = $this->createForm(
+            MicroPostType::class,
+            new MicroPost()
+        );
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $post = $form->getData();
+            $post->setCreated(new \DateTime());
+            $posts->save($post, true);
+
+            $this->addFlash('success', 'Your micropost has been added');
+            return $this->redirectToRoute('app_micro_post');
+        }
+
+        return $this->render(
+            'micro_post/add.html.twig',
+            [
+                'form' => $form
+            ]
+        );
+    }
+--------- From/MicroPostType.php
+class MicroPostType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('title')
+            ->add('text', TextareaType::class)
+            ->add('extraPrivacy');
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => MicroPost::class,
+        ]);
+    }
+}
+
+```
+
+
 # Webpack & Bootstrap
 ```
 composer require encore
