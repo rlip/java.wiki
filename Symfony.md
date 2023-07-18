@@ -252,3 +252,18 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 
 ```
+
+# Relacje i Urzytkownicy
+```php
+composer require security
+symfony console make:user
+symfony console make:migration
+symfony console doctrine:migration:migrate
+
+//tworzymy userProfile
+symfony console make:entity
+
+//żeby zrobić relację dajemy tym pola i tam np. oneToOne
+
+
+
