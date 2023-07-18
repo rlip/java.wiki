@@ -272,5 +272,7 @@ symfony console make:command
 //edycja w Command/CreateUserCommand.php
 //odpalenie:
 symfony console app:create-user
+
+//można w trakcie komendy zadawać pytania, żeby nie zapisywać np. hasła w histori
 ```
 
