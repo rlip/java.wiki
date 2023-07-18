@@ -265,5 +265,12 @@ symfony console make:entity
 
 //żeby zrobić relację dajemy tym pola i tam np. oneToOne
 
-
+# Komendy
+```php
+symfony console make:command
+//zaleca sie dodać nazwę z jakimś przedrostkiem np. app:create-user
+//edycja w Command/CreateUserCommand.php
+//odpalenie:
+symfony console app:create-user
+```
 
