@@ -309,6 +309,11 @@ class LoginController extends AbstractController
             logout:
                 path: app_logout
                 target: app_login
+//można też tam dodać hierarhię ról:
+    role_hierarchy:
+        ROLE_ADMIN: [ROLE_EDITOR] # can do everything what ROLE_EDITOR can do
+        ROLE_EDITOR: [ROLE_COMMENTER] # can do everything what ROLE_COMMENTER can do
+        ROLE_COMMENTER: [ROLE_USER]
 //////
 // potem można ograniczać dostęp za pomocą annotacji, albo funkcji
 #[IsGranted('IS_AUTHENTICATED_FULLY')] 
