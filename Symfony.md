@@ -265,7 +265,7 @@ symfony console make:entity
 
 //żeby zrobić relację dajemy tym pola i tam np. oneToOne
 
-# Komendy
+# Własne komendy
 ```php
 symfony console make:command
 //zaleca sie dodać nazwę z jakimś przedrostkiem np. app:create-user
@@ -275,4 +275,52 @@ symfony console app:create-user
 
 //można w trakcie komendy zadawać pytania, żeby nie zapisywać np. hasła w histori
 ```
+# Security
+Trzeba mieć user entity, login controller, ustawić w security config:
+```php
+class LoginController extends AbstractController
+{
+    #[Route('/login', name: 'app_login')]
+    public function index(AuthenticationUtils $utils): Response
+    {
+        $lastUserName = $utils->getLastUsername();
+        $error = $utils->getLastAuthenticationError();
+        return $this->render('login/index.html.twig', [
+            'lastUsername' => $lastUserName,
+            'error' => $error
+        ]);
+    }
 
+    #[Route('/logout', name: 'app_logout')]
+    public function logout()
+    {
+        // Do nothing Symfony do the logout
+    }
+}
+//// security.yml
+
+    firewalls:
+        main:
+            lazy: true
+            provider: app_user_provider
+            form_login:
+                login_path: app_login
+                check_path: app_login
+            logout:
+                path: app_logout
+                target: app_login
+//////
+// potem można ograniczać dostęp za pomocą annotacji, albo funkcji
+#[IsGranted('IS_AUTHENTICATED_FULLY')] 
+    public function add(Request $request, MicroPostRepository $posts): Response
+    {
+//        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+//albo w security.yml ograniczyć an raz do całej ścieżki
+    access_control:
+        # - { path: ^/admin, roles: ROLE_ADMIN }
+        # - { path: ^/profile, roles: ROLE_USER }
+
+// w twig goraniczamy tak:
+{% if is_granted('IS_AUTHENTICATED_FULLY') %}
+
+```
