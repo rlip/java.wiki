@@ -329,3 +329,49 @@ class LoginController extends AbstractController
 {% if is_granted('IS_AUTHENTICATED_FULLY') %}
 
 ```
+## Voters
+```php
+symfony console make:voter
+
+//////
+class MicroPostVoter extends Voter
+{
+    public function __construct(private Security $security)
+    {
+    }
+// jeśli funkcja `supports(..)` zwróci true to wykona się `voteOnAttribute()`
+    protected function supports(string $attribute, mixed $subject): bool
+    {
+        return in_array($attribute, [MicroPost::EDIT, MicroPost::VIEW])
+            && $subject instanceof MicroPost;
+    }
+
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool
+    {
+        /** @var User $user */
+        $user = $token->getUser();
+        $isAuth = $user instanceof UserInterface;
+
+        if ($this->security->isGranted('ROLE_ADMIN')) {
+            return true;
+        }
+
+        return match ($attribute) {
+            MicroPost::EDIT => ($isAuth && $subject->getAuthor()->getId() == $user->getId())
+                || ($this->security->isGranted('ROLE_EDITOR')),
+            MicroPost::VIEW => true,
+            default => false,
+        };
+    }
+}
+/////////////
+// później w kontrolerze można zrobić
+    #[Route('/micro-post/{post}/edit', name: 'app_micro_post_edit', priority: 2)]
+    #[IsGranted(MicroPost::EDIT, 'post')] // tu nazwa paramertu
+    public function edit(MicroPost $post, Request $request, MicroPostRepository $posts): Response
+    
+
+
+```
+
+
