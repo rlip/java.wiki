@@ -352,7 +352,7 @@ class MicroPostVoter extends Voter
         $user = $token->getUser();
         $isAuth = $user instanceof UserInterface;
 
-        if ($this->security->isGranted('ROLE_ADMIN')) {
+        if ($this->security->isGranted('ROLE_ADMIN')) {  //to też można używć w innych miejscach
             return true;
         }
 
@@ -370,7 +370,8 @@ class MicroPostVoter extends Voter
     #[IsGranted(MicroPost::EDIT, 'post')] // tu nazwa paramertu
     public function edit(MicroPost $post, Request $request, MicroPostRepository $posts): Response
     
-
+// można też użyć wewnątrz metody:
+$this->denyAccessUnlessGranted(MicroPost::EDIT, $post);
 
 ```
 
