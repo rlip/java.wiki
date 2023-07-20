@@ -374,5 +374,10 @@ class MicroPostVoter extends Voter
 $this->denyAccessUnlessGranted(MicroPost::EDIT, $post);
 
 ```
+# Registration
+```php
+symfony console make:registration-form
+composer require symfonycasts/verify-email-bundle
+```
 
 
