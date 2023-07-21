@@ -1,12 +1,4 @@
-# Nowy projekt
 
-```
-symfony new licenseserv //create project
-composer require symfony/twig-pack //teplates
-composer require symfony/debugger
-composer require symfony/asset
-composer require symfony/http-client
-```
 
 # Komendy i debugowanie
 
@@ -46,6 +38,16 @@ composer require sensio/framework-extra-bundle
 
 ```
 Zawsze można wejść na `domena\_profiler` żeby zobaczyć profiler
+
+# Nowy projekt
+
+```
+symfony new licenseserv //create project
+composer require symfony/twig-pack //teplates
+composer require symfony/debugger
+composer require symfony/asset
+composer require symfony/http-client
+```
 
 # Controller
 ```php
