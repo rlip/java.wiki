@@ -195,7 +195,10 @@ symfony console make:migration:status
 symfony console doctrine:migration:migrate
 symfony console doctrine:migration:migrate prev
 symfony console doctrine:migration:migrate status
+
 ```
+Można zrobić funkcję która zwraca queryBuildiera. Żeby dodstać sql to `qb->getQuery()->getSql()`
+
 ### fixtures
 ```php
 composer require --dev orm-fixtures
