@@ -79,6 +79,16 @@ class VinylController extends AbstractController
     }
 ```
 
+# Params
+```php
+///config/settings.yml
+parameters: // tu dodajemy
+    profiles: '/uploads/profiles/'
+    profiles_directory: '%kernel.project_dir%/public%profiles%'
+//// odczyt w kontolearze:
+$this->getParameter('profiles_directory'),
+```
+
 # Forms
 ```php
     #[Route('/micro-post/add', name: 'app_micro_post_add', priority: 2)]
