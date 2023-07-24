@@ -84,9 +84,16 @@ class VinylController extends AbstractController
 ///config/settings.yml
 parameters: // tu dodajemy
     profiles: '/uploads/profiles/'
-    profiles_directory: '%kernel.project_dir%/public%profiles%'
+    profiles_directory: '%kernel.project_dir%/public%profiles%' // tu użymamy profiles z linijki wyżej
 //// odczyt w kontolearze:
 $this->getParameter('profiles_directory'),
+```
+w `config/packages/twig` też można użyć paraetru z `services`:
+
+```php
+twig:
+    globals:
+        profiles: '%profiles'
 ```
 
 # Forms
