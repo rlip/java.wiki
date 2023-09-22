@@ -69,6 +69,9 @@ docker run -d -e MYSQL_ROOT_PASSWORD=db_pass123 --name mysql-db --network wp-mys
 // ustawia env vriable DB_Host i dołącza do sieci wp-mysql-network
 docker run -d -p 38080:38080 -e DB_Host=mysql-db --network wp-mysql-network --name webapp kodekloud/simple-webapp-mysql
 
+// uruchomia z ustawieniem hosta ﻿
+docker run -dit--name nginx-with-explicit-hosts --add-host=facebook.com:127.0.0.1 nginx: latest
+
 ```
 ### Dockerfile
 ```Dockerfile
