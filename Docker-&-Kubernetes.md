@@ -233,6 +233,9 @@ docker network create --driver overlay --subnet 10.0.9.0/24 my-overlay-network
 //tworzenie klastra i przypisanie go do sieci overlay
 docker service create --replicas 2 --network my-overlay-network nginx
 
+
+//łączenie z siecią
+docker network connect (...)
 ```
 
 ### Docker swarm
