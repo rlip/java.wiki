@@ -131,6 +131,7 @@ https://docs.docker.com/compose/install/
 Zainstalować, stworzyć plik docker-compose.yml i:
 ```java
 docker-compose up -d
+docker-compose -f compose2.yml up -d  # z inną nazwą pliku
 ```
 
 ```java
