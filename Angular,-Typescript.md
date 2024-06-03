@@ -82,6 +82,7 @@ Mamy:
 * null, undefinied
 * any
 * void  // do zwracania
+Mamy typy generyczne.
 Można deklarować zmienne jako 
 ```javascript
 let x: string | Boolean
