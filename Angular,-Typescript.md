@@ -83,6 +83,16 @@ Mamy:
 * any
 * void  // do zwracania
 Mamy typy generyczne.
+* tuple - czyli tablica z zadelkarowanymi typami
+* enum
+```typescript
+enum Color {
+Red, // można zrobić Red = 'R' wtedy c (niżej) będzie miało wartość 'R' a nie 1
+Green,
+Blue
+}
+let c: Color = Color.Red;
+```
 Można deklarować zmienne jako 
 ```javascript
 let x: string | Boolean
