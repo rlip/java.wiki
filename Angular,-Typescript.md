@@ -1,5 +1,5 @@
 # Angular
-## komendy
+## Komendy
 ```
 npm -i - instaluje zgodnie z package-lock - żeby wersje były takie same
 npm ci - wszystko usuwa i instaluje wszystko od nowa
