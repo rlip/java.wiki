@@ -5,6 +5,7 @@ npm -i - instaluje zgodnie z package-lock - żeby wersje były takie same
 npm ci - wszystko usuwa i instaluje wszystko od nowa
 
 ng generate component home/home --type=page //z nazwą page zamiast component
+ng generate module contact --routing -d // d - to zawsze dry run
 ```
 ## package.json
 - można dodać np. prebuild, postbuild, postinstall script, żeby coś odpalić przed budowaniem
