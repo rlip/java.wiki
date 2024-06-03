@@ -86,7 +86,13 @@ Można deklarować zmienne jako
 let x: string | Boolean
 let names: string | string[]
 ```
+Można
+```javascript
+class User {
+ fullName: string | undefinied  // w javascript trzeba by deklarować w konstruktorze
 
+}
+```
 
 ```javascript
 kompilacja:
