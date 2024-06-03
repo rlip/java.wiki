@@ -41,7 +41,39 @@ uruchomienie
 ng serve
 
 ```
-## Typescript
+
+# Java script
+```
+
+// z tablicy
+const [a, b] = [1,2,3];
+// z obiektu
+const {rename, path, join } = require('fs')
+const {one, two, three} = {one: 'vall', two: 'val2', three: 'val3'}
+// parametry funkcji
+function parse({name: x}) {
+}
+console.log(x);
+parse({name: 5})
+
+// Default,...spreed, ...rest
+function f(x, y = 12) {
+}
+// domyślna wartość y (jeśli y === == undefined) return x + y;
+f(3) == === 15;
+function f(x,
+}
+y) {
+// y jest tablicą pozostałych wartości return xy.length;
+f(3, "hello", true) === 6;
+function f(x, y, z) {
+}
+return x + y + z;
+// przekazanie każdego elementu tablicy osobno
+f(... [1, 2, 3]) === = 6;
+```
+
+# Typescript
 Mamy:
 * number
 * string
