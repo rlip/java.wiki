@@ -43,7 +43,25 @@ ng serve
 ```
 
 # Java script
+
+Mamy
+* Klasy z możliwością dziedziczenia i interfejsy
 ```javascript
+//Gettery i Settery
+class Employee {
+private _fullName: string;
+get fullName(): string {
+return this._fullName;
+}
+}
+set fullName(newName: string) {
+}
+if (!newName) {
+}
+throw new Error('empty value not allowed')
+this._fullName = newName;
+let employee = new Employee(); employee. fullName = "Bob Smith";
+```
 
 // z tablicy
 const [a, b] = [1,2,3];
@@ -93,20 +111,21 @@ Blue
 }
 let c: Color = Color.Red;
 ```
-Można deklarować zmienne jako 
+* Można deklarować zmienne jako 
 ```javascript
 let x: string | Boolean
 let names: string | string[]
 ```
-Można
+* Można
 ```javascript
 class User {
  private fullName: string | undefined  // w javascript trzeba by deklarować w konstruktorze
 // i nie ma private
-
 }
 ```
-W konfiguracji `tsconfig.json` możemy ustalić do jakiej wersji js ma być kompilowany, ustawiamy też strict - będzie zgłaszał będy jak typ nie może być nullem anbo undefinied a jest
+
+* Można też w konstuktorze podać tylko nazwę zmiennej i to czy jest np. private, a nie trzeba jesj ani deklarowac ani przypisywać jej warości
+* W konfiguracji `tsconfig.json` możemy ustalić do jakiej wersji js ma być kompilowany, ustawiamy też strict - będzie zgłaszał będy jak typ nie może być nullem anbo undefinied a jest
 
 ## Kompilacja
 ```javascript
