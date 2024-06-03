@@ -95,7 +95,7 @@ class User {
 
 }
 ```
-W konfiguracji możemy ustalić do jakiej wersji js ma być kompilowany
+W konfiguracji `tsconfig.json` możemy ustalić do jakiej wersji js ma być kompilowany, ustawiamy też strict - będzie zgłaszał będy jak typ nie może być nullem anbo undefinied a jest
 
 ## Kompilacja
 ```javascript
