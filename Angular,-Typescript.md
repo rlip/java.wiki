@@ -18,6 +18,8 @@ route = inject(ActiveRoute);
 // albo
 @Injext(TemplateRef)
 templateRef: TemplateRef<any> | undefinied
+/////
+Injector.ge-t(User)
 ```
 
 ## binding
