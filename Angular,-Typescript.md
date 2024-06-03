@@ -12,7 +12,15 @@ npm ci - wszystko usuwa i instaluje wszystko od nowa
     "prebuild": "pwd"
 ...
 ```
-#### binding
+## wstrzykywanie
+```
+route = inject(ActiveRoute);
+// albo
+@Injext(TemplateRef)
+templateRef: TemplateRef<any> | undefinied
+```
+
+## binding
 ```javascript
 <h1 class="{{ use_dark_background ? 'darkbg' : ''}}">lorem</h1> // to samo co:
 <h1 [class.darkbg]="use_dark_background">lorem</h1> 
@@ -125,6 +133,12 @@ class User {
 ```
 
 * Można też w konstuktorze podać tylko nazwę zmiennej i to czy jest np. private, a nie trzeba jesj ani deklarowac ani przypisywać jej warości
+```
+constructor(
+    private router: Router
+) {}
+```
+
 * W konfiguracji `tsconfig.json` możemy ustalić do jakiej wersji js ma być kompilowany, ustawiamy też strict - będzie zgłaszał będy jak typ nie może być nullem anbo undefinied a jest
 
 ## Kompilacja
