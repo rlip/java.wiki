@@ -43,7 +43,7 @@ ng serve
 ```
 
 # Java script
-```
+```javascript
 
 // z tablicy
 const [a, b] = [1,2,3];
