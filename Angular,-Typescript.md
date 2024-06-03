@@ -55,6 +55,9 @@ ng serve
 
 ```
 
+# Tailwind
+do stylowania, nawet fajny
+
 # Java script
 
 Mamy
