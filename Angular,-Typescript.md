@@ -78,6 +78,7 @@ Mamy:
 * number
 * string
 * Bollean
+* symbol
 * null, undefinied
 * any
 * void  // do zwracania
@@ -89,11 +90,14 @@ let names: string | string[]
 Można
 ```javascript
 class User {
- fullName: string | undefinied  // w javascript trzeba by deklarować w konstruktorze
+ private fullName: string | undefined  // w javascript trzeba by deklarować w konstruktorze
+// i nie ma private
 
 }
 ```
+W konfiguracji możemy ustalić do jakiej wersji js ma być kompilowany
 
+## Kompilacja
 ```javascript
 kompilacja:
 tsc ts1.ts
