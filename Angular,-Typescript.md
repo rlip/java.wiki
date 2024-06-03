@@ -61,7 +61,6 @@ if (!newName) {
 throw new Error('empty value not allowed')
 this._fullName = newName;
 let employee = new Employee(); employee. fullName = "Bob Smith";
-```
 
 // z tablicy
 const [a, b] = [1,2,3];
@@ -73,8 +72,9 @@ function parse({name: x}) {
 }
 console.log(x);
 parse({name: 5})
-
-// Default,...spreed, ...rest
+```
+* Default,...spreed, ...rest
+```
 function f(x, y = 12) {
 }
 // domyślna wartość y (jeśli y === == undefined) return x + y;
@@ -92,17 +92,17 @@ f(... [1, 2, 3]) === = 6;
 ```
 
 # Typescript
-Mamy:
-* number
-* string
-* Bollean
-* symbol
-* null, undefinied
-* any
-* void  // do zwracania
-Mamy typy generyczne.
-* tuple - czyli tablica z zadelkarowanymi typami
-* enum
+* Mamy:
+> * number
+> * string
+> * Bollean
+> * symbol
+> * null, undefinied
+> * any
+> * void  // do zwracania
+* Mamy typy generyczne.
+> * tuple - czyli tablica z zadelkarowanymi typami
+> * enum
 ```typescript
 enum Color {
 Red, // można zrobić Red = 'R' wtedy c (niżej) będzie miało wartość 'R' a nie 1
