@@ -1,4 +1,17 @@
-## Angular
+# Angular
+## komendy
+```
+npm -i - instaluje zgodnie z package-lock - żeby wersje były takie same
+npm ci - wszystko usuwa i instaluje wszystko od nowa
+```
+## package.json
+- można dodać np. prebuild, postbuild, postinstall script, żeby coś odpalić przed budowaniem
+```
+...
+  "scripts": {
+    "prebuild": "pwd"
+...
+```
 #### binding
 ```javascript
 <h1 class="{{ use_dark_background ? 'darkbg' : ''}}">lorem</h1> // to samo co:
