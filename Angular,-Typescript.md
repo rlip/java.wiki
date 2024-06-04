@@ -49,6 +49,16 @@ this.zoomIn.emit(this.recipe)
 // i napisać tą funkcję już w ts/js
 ```
 
+## ustawianie title i meta
+```javascript
+    metaService = inject(Meta);
+    titleService = inject(Title);
+// i potem
+    this.titleService.setTitle(contact.name);
+    this.metaService.removeTag('description')
+    this.metaService.addTag({name: 'description', content: contact.name})
+```
+
 ```javascript
 uruchomienie
 ng serve
