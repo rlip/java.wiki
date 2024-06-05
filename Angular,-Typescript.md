@@ -13,7 +13,7 @@ ng g component --type=dialog auth/login
 
 ```
 ## Dyrektywy
-```
+```javascript
 ng g directive directives/highlite
 ng g directive directives/has-role
 //
