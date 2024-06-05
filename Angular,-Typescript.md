@@ -15,6 +15,7 @@ ng g component --type=dialog auth/login
 ## dyrektywy
 ```
 ng g directive directives/highlite
+ng g directive directives/has-role
 //
 export class HasRoleDirective {
   @HostBinding('style.text-decoration')
@@ -30,8 +31,26 @@ export class HasRoleDirective {
     this.decoration = ''
   }
 }
-// 
-<a routerLink="/contact/admin" routerLinkActive="font-bold" appHighlite>Admin</a>
+/////
+export class HasRoleDirective {
+
+auth = inject(AuthStore)
+  templateRef = inject(TemplateRef)
+  viewContainerRef = inject(ViewContainerRef);
+
+  constructor() {
+    effect(() => {
+      if(this.auth.user()) {
+        this.viewContainerRef.createEmbeddedView(this.templateRef);
+      } else {
+        this.viewContainerRef.clear()
+      }
+    })
+
+  }
+}
+// podkreslenie i pojawia się tylko po zalogowaniu
+<a routerLink="/contact/admin" routerLinkActive="font-bold" appHighlite *appHasRole>Admin</a>
 ```
 
 ## package.json
