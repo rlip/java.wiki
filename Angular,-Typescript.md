@@ -1,6 +1,6 @@
 # Angular
 ## Komendy
-```
+```javascript
 npm -i - instaluje zgodnie z package-lock - żeby wersje były takie same
 npm ci - wszystko usuwa i instaluje wszystko od nowa
 
@@ -12,7 +12,7 @@ ng g c --standalone=false --type=page contact/contact-admin
 ng g component --type=dialog auth/login
 
 ```
-## dyrektywy
+## Dyrektywy
 ```
 ng g directive directives/highlite
 ng g directive directives/has-role
@@ -51,6 +51,30 @@ auth = inject(AuthStore)
 }
 // podkreslenie i pojawia się tylko po zalogowaniu
 <a routerLink="/contact/admin" routerLinkActive="font-bold" appHighlite *appHasRole>Admin</a>
+```
+
+## Pipe
+
+```
+ ng g pipe auth/user-photo
+//
+@Pipe({
+  name: 'userPhoto',
+  standalone: true
+})
+export class UserPhotoPipe implements PipeTransform {
+
+  transform(user: User | undefined | null, ...args: unknown[]): unknown {
+    if (user) {
+      return `https://randomuser.me/api/portraits/men/${user.id}.jpg`
+    }
+    return `https://randomuser.me/api/portraits/lego/7.jpg`;
+  }
+
+}
+//
+ <img [src]="auth.user() | userPhoto: 'jpg':'large'" class="rounded-full h-6">
+
 ```
 
 ## package.json
