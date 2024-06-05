@@ -9,6 +9,8 @@ ng generate module contact --routing -d // d - to zawsze dry run
 
 npm i  @ngrx/signals@latest --force
 ng g c --standalone=false --type=page contact/contact-admin
+ng g component --type=dialog auth/login
+
 ```
 ## package.json
 - można dodać np. prebuild, postbuild, postinstall script, żeby coś odpalić przed budowaniem
