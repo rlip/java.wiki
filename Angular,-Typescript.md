@@ -12,6 +12,28 @@ ng g c --standalone=false --type=page contact/contact-admin
 ng g component --type=dialog auth/login
 
 ```
+## dyrektywy
+```
+ng g directive directives/highlite
+//
+export class HasRoleDirective {
+  @HostBinding('style.text-decoration')
+  decoration = ''
+
+  @HostListener('mouseover')
+  mouseOver() {
+    this.decoration = 'underline'
+  }
+  
+  @HostListener('mouseout')
+  mouseOut() {
+    this.decoration = ''
+  }
+}
+// 
+<a routerLink="/contact/admin" routerLinkActive="font-bold" appHighlite>Admin</a>
+```
+
 ## package.json
 - można dodać np. prebuild, postbuild, postinstall script, żeby coś odpalić przed budowaniem
 ```
