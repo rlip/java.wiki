@@ -34,6 +34,11 @@ sudo systemctl stop mongodb// w ubuntu
 mongod --help //można m.in. zmienić path do danych i loga, za pomocą eval można wykonać jakis js lub coś zwrócić
 
 ```
+### Impoer i export
+```
+mongorestore --uri="mongodb://localhost:27017/collection" collectionExportDirecotry
+```
+
 ### Find
 ```javascript
 
