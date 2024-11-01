@@ -130,6 +130,8 @@ CMD["5"] // domyśny paramert do entrypoint
 https://docs.docker.com/compose/install/
 Zainstalować, stworzyć plik docker-compose.yml i:
 ```java
+teraz instaluje się docker-compose-plugin i odpala przez docker compose up -d
+LEGACY:
 docker-compose up -d
 docker-compose -f compose2.yml up -d  # z inną nazwą pliku
 ```
