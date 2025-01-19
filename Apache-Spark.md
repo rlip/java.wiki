@@ -13,8 +13,29 @@ JavaRDD<String> airportsNameAndCityNames = airportsInUSA.map(line -> {
         );
 airportsNameAndCityNames.saveAsTextFile("out/airports_by_latitude.text");
 ```
+# Transformations
+zwracają nowy RDD - jak map czy filer
+
 # Actions
-## collect
+Operacje zwracające rezultat
+- collect
 nie można użyć na dużych kolekcjach bo wszystko musi się zmieścić w pamięci
-## count, cloutByValue
-## take
+- count, cloutByValue
+- take - zwraca tylko określoną liczbę elementów z przodu
+- saveAsTextFile - może zapisać też w AMAZON S3
+- reduce - z 2 elementów zwraca 1
+
+# caching and persistance
+jak używamy danego rdd wiele razy
+```
+        Logger.getLogger("org").setLevel(Level.ERROR);
+        SparkConf conf = new SparkConf().setAppName("reduce").setMaster("local[*]");
+        JavaSparkContext sc = new JavaSparkContext(conf);
+
+        List<Integer> inputIntegers = Arrays.asList(1, 2, 3, 4, 5);
+        JavaRDD<Integer> integerRdd = sc.parallelize(inputIntegers);
+        integerRdd.persist(StorageLevel.MEMORY_ONLY()); jest więcej możliwości
+        integerRdd.reduce((x, y) -> x * y);
+        integerRdd.count();
+```
+# Architektura
