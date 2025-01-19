@@ -84,4 +84,4 @@ Zmienne służace zliczaniu czegoś podczas procesu
         System.out.println("Count of responses missing salary middle point: " + missingSalaryMidPoint.value());
 ```
 # Broadcast Variables
-zmienne, które bęą przekazane do każdego noda, np. kopia dużego zestawu danych
+zmienne, które bęą przekazane do każdego noda, np. kopia dużego zestawu danych. Jest to efektywniejsze niż czytanie wszystkiego od zera.
