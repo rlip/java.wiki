@@ -39,3 +39,4 @@ jak używamy danego rdd wiele razy
         integerRdd.count();
 ```
 # Architektura
+![arch](https://github.com/rlip/java/blob/master/images/spark-architecture.png)
