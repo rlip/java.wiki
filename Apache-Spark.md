@@ -16,3 +16,5 @@ airportsNameAndCityNames.saveAsTextFile("out/airports_by_latitude.text");
 # Actions
 ## collect
 nie można użyć na dużych kolekcjach bo wszystko musi się zmieścić w pamięci
+## count, cloutByValue
+## take
