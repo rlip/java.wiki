@@ -1,4 +1,13 @@
 ```
+spring:
+    application:
+        name: PatientBatchLoader
+    batch:
+        job:
+            enabled: false
+```
+
+```java
 @Component
 @EnableBatchProcessing
 public class BatchConfiguration implements BatchConfigurer {
