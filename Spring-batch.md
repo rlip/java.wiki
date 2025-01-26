@@ -6,7 +6,55 @@
 - Writer:
  alowStartCompleted - pozwala na restar stepu nawet jak ma status completed
 
-- Można robić @BeforeScript i @AeforeScript
+- Można robić @BeforeScript i @AfterScript
+```java
+    @Bean
+    @Qualifier("fillBalanceStep")
+    public Step fillBalanceStep(JobRepository jobRepository, PlatformTransactionManager transactionManager,
+                                @Qualifier("sourceDataSource") DataSource sourceDataSource) {
+        FillBalanceProcessor processor = new FillBalanceProcessor();
+        return new StepBuilder("fill-balance", jobRepository)
+                // Writing in chunks of size 10
+                .<BankTransaction, BalanceUpdate>chunk(10, transactionManager)
+                // Reading from source db using cursor-based technique
+                .reader(new JdbcCursorItemReaderBuilder<BankTransaction>()
+                            .dataSource(sourceDataSource)
+                            .name("bankTransactionReader")
+                            .sql(BankTransaction.SELECT_ALL_QUERY)
+                            .rowMapper(BankTransaction.ROW_MAPPER)
+                            .build())
+                // Using instance of the processor, such that step execution is set properly
+                .processor(processor)
+                // Writer needs to update record's information by writing 'balance' column
+                .writer(new JdbcBatchItemWriterBuilder<BalanceUpdate>()
+                            .dataSource(sourceDataSource)
+                            .itemPreparedStatementSetter((item, ps) -> {
+                                ps.setBigDecimal(1, item.getBalance());
+                                ps.setLong(2, item.getId());
+                            })
+                            .sql("update bank_transaction_yearly set balance = ? where id = ?")
+                            .build())
+                // Step execution listener to alter schema before step, and plug and unplug step execution for processor
+                .listener(new StepExecutionListener() {
+                    @Override
+                    public void beforeStep(StepExecution stepExecution) {
+                        SourceManagementUtils.addBalanceColumn(sourceDataSource);
+                        processor.setStepExecution(stepExecution);
+                    }
+
+                    @Override
+                    public ExitStatus afterStep(StepExecution stepExecution) {
+                        double totalBalance = processor.getLatestTransactionBalance();
+                        processor.setStepExecution(null); // Clear step execution when step is executed
+                        return new ExitStatus(totalBalance >= 0 ? POSITIVE : NEGATIVE);
+                    }
+                })
+                // Always run step, regardless of whether same parameters step was completed
+                .allowStartIfComplete(true)
+                .build();
+    }
+
+```
 
 ```
 spring:
