@@ -6,7 +6,7 @@
 - Writer:
  alowStartCompleted - pozwala na restar stepu nawet jak ma status completed
 
-- Można robić @BeforeScript i @AfterScript
+- Można robić beforeStep i afterStep, jak również za pomocą anotacji
 ```java
     @Bean
     @Qualifier("fillBalanceStep")
