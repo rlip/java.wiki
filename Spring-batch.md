@@ -1,4 +1,4 @@
-- ChunkSize - określa ile naraz przetwarza, w przypadku bładu całość będzie przetwarzana
+- ChunkSize - określa ile naraz przetwarza, w przypadku błędu całość będzie przetwarzana
 
 - Reader:
  saveStep: false - w przypadku błedu przetwarza od nowa ten step, a nie pomija jak jest domyślnie
