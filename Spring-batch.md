@@ -1,3 +1,13 @@
+- ChunkSize - określa ile naraz przetwarza, w przypadku bładu całość będzie przetwarzana
+
+- Reader:
+ saveStep: false - w przypadku błedu przetwarza od nowa ten step, a nie pomija jak jest domyślnie
+
+- Writer:
+ alowStartCompleted - pozwala na restar stepu nawet jak ma status completed
+
+- Można robić @BeforeScript i @AeforeScript
+
 ```
 spring:
     application:
